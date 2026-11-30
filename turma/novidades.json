@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "15:24",
+    "titulo": "Encaixe dos Ângulos: fase espacial igual às molduras 3D",
+    "texto": "A fase de figuras espaciais foi refeita: o cubo, a pirâmide e o prisma hexagonal giram em 3D e o aluno encaixa peças vermelhas (internas) e verdes (externas) nos cantos da face destacada. No final, as peças verdes vão para o anel e fecham 360°.",
+    "link": "/catalogo/encaixe-dos-angulos.html",
+    "jogo": "encaixe-dos-angulos"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "15:20",
     "titulo": "Encaixe dos Ângulos: correção do botão Continuar",
     "texto": "Clicar várias vezes na peça certa não cria mais vários botões \"Continuar\", e um clique duplo no Continuar não pula pergunta.",
