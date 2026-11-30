@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "09:15",
+    "titulo": "Notas em azul e vermelho",
+    "texto": "Nos resultados das atividades, no ranking da TV e no relatório em Word, as notas iguais ou maiores que 5,0 aparecem em azul e as menores que 5,0 em vermelho. O resumo da turma agora conta quem tirou nota ≥ 5,0."
+  },
+  {
+    "data": "2026-11-30",
     "hora": "08:51",
     "titulo": "Novo: copiar o QR code com um clique",
     "texto": "O QR code das atividades, do acesso por login e do Mural Eletrônico ganhou o botão \"📋 Copiar QR\" e agora também pode ser copiado com o botão direito (Copiar imagem). É só colar no Word, nos slides ou no WhatsApp Web, sem precisar baixar."

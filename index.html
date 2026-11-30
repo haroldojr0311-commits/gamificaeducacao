@@ -171,8 +171,8 @@
   th,td{padding:9px 10px;border-bottom:1px solid var(--linha);text-align:left;font-size:.93rem}
   th{background:var(--cartao2);font-weight:800;position:sticky;top:0}
   td.n,th.n{text-align:center}
-  .nota-alta{color:var(--verde);font-weight:800}
-  .nota-baixa{color:var(--coral);font-weight:800}
+  .nota-alta{color:var(--azul);font-weight:800}
+  .nota-baixa{color:#d62828;font-weight:800}
   .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
   .resumo div{background:var(--n-amarelo);color:var(--tinta-nota);border-radius:12px;padding:10px 14px;font-weight:700}
   .resumo div:nth-child(2){background:var(--n-azul)}
@@ -415,7 +415,7 @@
 .tv-lista .quem b{display:block;font-size:clamp(18px,2vw,32px)}.tv-lista .quem small{color:#c6cfee;font-size:clamp(13px,1.2vw,18px)}
 .tv-lista .prog{height:16px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}.tv-lista .prog i{display:block;height:100%;background:#12c08a;border-radius:999px;transition:width .8s}
 .tv-lista li.fim .prog i{background:#ffd23f}
-.tv-lista .nt{font-family:var(--f-display);font-size:clamp(26px,3vw,48px);text-align:right}.tv-lista .nt.alta{color:#7df0bf}.tv-lista .nt.baixa{color:#ffb4a6}
+.tv-lista .nt{font-family:var(--f-display);font-size:clamp(26px,3vw,48px);text-align:right}.tv-lista .nt.alta{color:#8ec5ff}.tv-lista .nt.baixa{color:#ff6b6b}
 .tv-vazio{font-size:28px;text-align:center;margin-top:20vh;color:#c6cfee}
 @media (max-width:700px){.tv-lista li{grid-template-columns:44px 1fr 70px}.tv-lista .prog{grid-column:2/4}}
 </style>
@@ -2229,7 +2229,7 @@ function desenharTV(a){
         el('span', {class:'pos'}, alfa ? String(i + 1) : ({0:'🥇', 1:'🥈', 2:'🥉'}[i] || (i + 1) + 'º')),
         el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + x.total : 'começou agora') : 'concluiu'))),
         el('span', {class:'prog'}, el('i', {style:'width:' + (x.vivo ? pct : 100) + '%'})),
-        el('span', {class:'nt ' + (x.nota !== null && x.nota >= 6 ? 'alta' : 'baixa')}, x.nota === null ? '—' : fmtNota(x.nota)));
+        el('span', {class:'nt ' + (x.nota !== null && x.nota >= 5 ? 'alta' : 'baixa')}, x.nota === null ? '—' : fmtNota(x.nota)));
     }))
   );
 }
@@ -2267,7 +2267,7 @@ function desenharResultados(a){
   var linhas = consolidar(resultadosBrutos);
   var notas = linhas.map(function(l){ return Number(l.escolhido.nota); });
   var media = notas.length ? notas.reduce(function(s, n){ return s + n; }, 0) / notas.length : 0;
-  var acima = notas.filter(function(n){ return n >= 6; }).length;
+  var acima = notas.filter(function(n){ return n >= 5; }).length;
 
   var selModo = el('select', {style:'width:auto', onchange: function(){ modo = this.value; desenharResultados(a); }},
     el('option', {value:'melhor'}, 'Contar a melhor tentativa'),
@@ -2294,7 +2294,7 @@ function desenharResultados(a){
           return el('tr', {},
             el('td', {class:'n'}, posicaoDe(i) + ' ' + ({1:'🥇', 2:'🥈', 3:'🥉'}[posicaoDe(i)] || '')), el('td', {}, l.nome), el('td', {}, l.turma || '—'),
             el('td', {class:'n'}, e.acertos + '/' + e.total_questoes),
-            el('td', {class:'n ' + (n >= 6 ? 'nota-alta' : 'nota-baixa')}, fmtNota(n)),
+            el('td', {class:'n ' + (n >= 5 ? 'nota-alta' : 'nota-baixa')}, fmtNota(n)),
             el('td', {class:'n'}, l.tentativas), el('td', {class:'n'}, fmtTempo(e.tempo_segundos)),
             el('td', {class:'n ' + (Number(e.saidas || 0) > 0 ? 'nota-baixa' : '')}, String(Number(e.saidas || 0))),
             el('td', {}, fmtData(e.enviado_em)));
@@ -2305,7 +2305,7 @@ function desenharResultados(a){
     el('div', {class:'resumo'},
       el('div', {}, el('b', {}, linhas.length), 'alunos'),
       el('div', {}, el('b', {}, linhas.length ? fmtNota(media) : '—'), 'média da turma'),
-      el('div', {}, el('b', {}, linhas.length ? acima + '/' + linhas.length : '—'), 'com nota ≥ 6,0')),
+      el('div', {}, el('b', {}, linhas.length ? acima + '/' + linhas.length : '—'), 'com nota ≥ 5,0')),
     el('div', {class:'linha', style:'margin-bottom:10px'},
       selModo,
       el('button', {class:'peq', onclick: function(){ baixarWord(a, linhas, media); }, disabled: linhas.length ? null : 'disabled'}, '📄 Baixar Word (.docx)'),
@@ -2367,7 +2367,7 @@ async function baixarWord(a, linhas, media){
       margins: {top: 70, bottom: 70, left: 100, right: 100},
       children: [new D.Paragraph({
         alignment: opt.centro ? D.AlignmentType.CENTER : D.AlignmentType.LEFT,
-        children: [new D.TextRun({text: String(texto), bold: !!opt.cabecalho || !!opt.negrito, size: 22, font: 'Arial'})]
+        children: [new D.TextRun({text: String(texto), bold: !!opt.cabecalho || !!opt.negrito, size: 22, font: 'Arial', color: opt.cor})]
       })]
     });
   }
@@ -2384,7 +2384,7 @@ async function baixarWord(a, linhas, media){
     var e = l.escolhido;
     return new D.TableRow({cantSplit:true, children:[
       celula(i+1,0,{centro:true}), celula(l.nome,1), celula(l.turma || '—',2),
-      celula(e.acertos + '/' + e.total_questoes,3,{centro:true}), celula(fmtNota(e.nota),4,{centro:true,negrito:true}),
+      celula(e.acertos + '/' + e.total_questoes,3,{centro:true}), celula(fmtNota(e.nota),4,{centro:true,negrito:true,cor: Number(e.nota) >= 5 ? '1F4FD1' : 'D62828'}),
       celula(l.tentativas,5,{centro:true})]});
   });
 
