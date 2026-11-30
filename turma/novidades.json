@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "11:25",
+    "titulo": "Enquete ao Vivo: exemplo, respostas e filtro de palavrões",
+    "texto": "A Nuvem de Palavras ganhou o botão \"👀 Ver exemplo\" (simulação sem precisar de alunos), o botão \"📋 Mostrar respostas\" para abrir e fechar a lista das respostas a qualquer momento, a contagem de quantos alunos responderam em destaque e um filtro de palavrões e besteiras (kkkk, asdf...) que barra a palavra já no celular do aluno e pode ser ligado ou desligado no telão.",
+    "link": "/catalogo/enquete-ao-vivo.html",
+    "jogo": "enquete-ao-vivo"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "09:15",
     "titulo": "Notas em azul e vermelho",
     "texto": "Nos resultados das atividades, no ranking da TV e no relatório em Word, as notas iguais ou maiores que 5,0 aparecem em azul e as menores que 5,0 em vermelho. O resumo da turma agora conta quem tirou nota ≥ 5,0."

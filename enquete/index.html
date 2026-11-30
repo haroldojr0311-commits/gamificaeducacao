@@ -169,6 +169,31 @@ function mostrarEnviada(p){
   $('#enviadaTxt').textContent = q.tipo === 'nuvem' ? `Você enviou: ${ja.join(', ')}. Veja a nuvem na tela do professor!` : 'Olhe o resultado na tela do professor.';
   if (!document.getElementById('tEnviada').classList.contains('on')) { mostrar('tEnviada'); vibrar(40); }
 }
+
+/* ---------- filtro de palavrões e besteiras ---------- */
+const FILTRO_BLOQ = ['porra','caralho','merda','puta','puto','putaria','buceta','boceta','xoxota','fdp','viado','bosta','piroca','foda','fodase','foder','fuder','fodido','fudido','arrombado','arrombada','otario','otaria','cuzao','vagabundo','vagabunda','vadia','corno','chifrudo','pqp','krl','crl','vsf','vtnc','tnc','tmnc','fds','prr','bct','cu','rola','punheta','piranha','safado','safada','desgraca','desgracado','desgracada','babaca','retardado','retardada','idiota','imbecil','burro','burra','lixo humano','vai se foder','vai tomar no cu','pau no cu','filho da puta','toma no cu','nazista','escroto','escrota','biscate','rapariga','quenga','cacete','bunda','peido','mongoloide'];
+const FILTRO_RAIZ = ['porr','caralh','merd','buce','bocet','xoxot','piroc','fod','fud','arromb','cuza','punhet','desgrac','escrot','vagabund','putari','cacet'];
+const filtroNorm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[$5]/g, 's').replace(/7/g, 't').replace(/\*/g, 'o');
+const filtroJunta = s => s.replace(/(.)\1+/g, '$1');
+const FILTRO_SET = new Set(FILTRO_BLOQ.flatMap(b => [b, filtroJunta(b)]));
+function filtroImproprio(s){
+  const n = filtroNorm(s), limpo = n.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!limpo) return 'vazio';
+  const pal = limpo.split(' '), junto = filtroJunta(limpo), semEsp = junto.replace(/ /g, '');
+  if (pal.some(w => FILTRO_SET.has(w) || FILTRO_SET.has(filtroJunta(w)))) return 'palavrão';
+  if (FILTRO_BLOQ.some(b => b.includes(' ') && (limpo.includes(b) || junto.includes(filtroJunta(b))))) return 'palavrão';
+  if (pal.some(w => FILTRO_RAIZ.some(r => w.includes(r)))) return 'palavrão';
+  /* besteiras (sem trocar números por letras): risadas, letras repetidas, teclado batido, sem vogais */
+  const b = String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), bJ = b.replace(/ /g, '');
+  if (!bJ) return '';
+  if (/^(k|ha|he|hi|rs|ks)+$/.test(bJ) && bJ.length >= 3) return 'besteira';
+  if (/([a-z])\1{3,}/.test(bJ)) return 'besteira';
+  if (/(asdf|qwer|zxcv|sdfg|dfgh|fghj|ghjk|hjkl|wert|erty|uiop|xcvb|cvbn|vbnm|lkjh|poiu|mnbv)/.test(bJ)) return 'besteira';
+  if (b.split(' ').some(w => w.length >= 5 && /^[a-z]+$/.test(w) && !/[aeiouy]/.test(w))) return 'besteira';
+  if (b.split(' ').some(w => /[bcdfghjklmnpqrstvwxz]{5,}/.test(w))) return 'besteira';
+  return '';
+}
 $('#btnMais').onclick = () => { A.extra = true; montar(A.est); };
 function montar(p){
   const q = p.q; $('#pTexto').textContent = q.t; $('#pTexto').dataset.id = q.id; $('#erroResp').textContent = '';
@@ -199,9 +224,10 @@ function enviar(){
     const w = $('#inPal').value.trim().replace(/\s+/g, ' ');
     if (w.length < 1){ $('#erroResp').textContent = 'Digite uma palavra.'; return; }
     if (w.split(' ').length > 3){ $('#erroResp').textContent = 'Use no máximo 3 palavras.'; return; }
+    if (filtroImproprio(w)){ $('#erroResp').textContent = '🚫 Essa palavra não é permitida. Escreva uma palavra sobre a pergunta.'; return; }
     v = [...(A.enviados[q.id] || []), w].slice(0, q.max || 3);
   } else {
-    const t = $('#inTxt').value.trim(); if (t.length < 1){ $('#erroResp').textContent = 'Escreva sua resposta.'; return; } v = t;
+    const t = $('#inTxt').value.trim(); if (t.length < 1){ $('#erroResp').textContent = 'Escreva sua resposta.'; return; } if (filtroImproprio(t) === 'palavrão'){ $('#erroResp').textContent = '🚫 Sua resposta tem palavras não permitidas. Reescreva, por favor.'; return; } v = t;
   }
   A.enviados[q.id] = v; guardarEnv(); A.extra = false;
   const pacote = {pid: A.pid, qi: p.qi, id: q.id, v};
