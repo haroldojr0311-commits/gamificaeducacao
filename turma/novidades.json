@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "12:34",
+    "titulo": "Encaixe dos Ângulos: soma escondida e peças maiores",
+    "texto": "Ao juntar as peças, a soma agora só aparece depois que o aluno responde (antes aparecia pronta). Os ângulos pequenos (como o de 40° do triângulo isósceles) ganharam peças maiores e mais fáceis de ver.",
+    "link": "/catalogo/encaixe-dos-angulos.html",
+    "jogo": "encaixe-dos-angulos"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "12:09",
     "titulo": "Novo jogo: Encaixe dos Ângulos",
     "texto": "Inspirado nas peças de ângulos impressas em 3D: o aluno encaixa peças nos cantos das figuras planas (regulares e especiais), junta tudo no centro e descobre a soma dos ângulos internos e externos. 5 fases, do encaixe à fórmula, com chefão final.",
