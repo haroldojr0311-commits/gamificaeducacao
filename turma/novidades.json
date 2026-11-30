@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "12:42",
+    "titulo": "Encaixe dos Ângulos: nova fase de figuras espaciais",
+    "texto": "O jogo ganhou a fase \"Figuras espaciais\": cubo, tetraedro e pirâmide girando em 3D, com as faces de cada vértice destacadas. O aluno conta as faces, encaixa os ângulos em volta do vértice e descobre por que precisa sobrar uma folga (menos de 360°) para formar a ponta do sólido. Agora são 6 fases.",
+    "link": "/catalogo/encaixe-dos-angulos.html",
+    "jogo": "encaixe-dos-angulos"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "12:38",
     "titulo": "Encaixe dos Ângulos: figura certa em cada pergunta",
     "texto": "Nas fases 4 e 5, cada pergunta agora mostra a sua própria figura (octógono, decágono, pentágono com os ângulos dados, triângulo isósceles, canto com ângulo externo…) no lugar do transferidor que se repetia.",

@@ -163,11 +163,11 @@ window.JOGOS = {
     conteudo: "Proporção e porcentagem"
   },
   "encaixe-dos-angulos": {
-    bncc: ["EF07MA24", "EF07MA27"],
+    bncc: ["EF07MA24", "EF07MA27", "EF06MA17"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Encaixe dos Ângulos",
-    tema: "Ângulos internos e externos de polígonos",
-    desc: "Como as peças impressas em 3D: o aluno escolhe a peça de ângulo que encaixa no canto de triângulos, quadriláteros, pentágonos e hexágonos (regulares e especiais), junta todas no centro e descobre que a soma dos internos é (n − 2) · 180° e a dos externos é sempre 360°. Cinco fases, pontos, estrelas, medalhas, chefão final e atividade de fixação.",
+    tema: "Ângulos de figuras planas e espaciais",
+    desc: "Como as molduras impressas em 3D: o aluno encaixa peças de ângulo nos cantos de figuras planas (triângulos, quadriláteros, pentágonos, hexágonos) e nos vértices de sólidos (cubo, tetraedro, pirâmide), junta tudo no centro e descobre que a soma dos internos é (n − 2) · 180°, a dos externos é sempre 360° e por que as faces de um sólido precisam de folga para formar a ponta. Seis fases, pontos, estrelas, medalhas, chefão final e atividade de fixação.",
     emoji: "📐", cor: "coral",
     conteudo: "Geometria"
   },
