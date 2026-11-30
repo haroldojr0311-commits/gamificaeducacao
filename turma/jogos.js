@@ -162,6 +162,15 @@ window.JOGOS = {
     emoji: "👾", cor: "azul",
     conteudo: "Proporção e porcentagem"
   },
+  "encaixe-dos-angulos": {
+    bncc: ["EF07MA24", "EF07MA27"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Encaixe dos Ângulos",
+    tema: "Ângulos internos e externos de polígonos",
+    desc: "Como as peças impressas em 3D: o aluno escolhe a peça de ângulo que encaixa no canto de triângulos, quadriláteros, pentágonos e hexágonos (regulares e especiais), junta todas no centro e descobre que a soma dos internos é (n − 2) · 180° e a dos externos é sempre 360°. Cinco fases, pontos, estrelas, medalhas, chefão final e atividade de fixação.",
+    emoji: "📐", cor: "coral",
+    conteudo: "Geometria"
+  },
   "missao-moda-media-mediana": {
     bncc: ["EF08MA25", "EM13MAT316"],
     nivel: ["Fundamental 2", "Ensino Médio"],
