@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "11:37",
+    "titulo": "Gerador de Provas: menu de linhas corrigido",
+    "texto": "O menu \"Linhas (discursivas)\" agora muda todas as questões discursivas da prova de uma vez (2, 3, 4, 5, 6, 8 linhas ou espaço em branco), inclusive as que tinham [linhas:N] escrito no texto.",
+    "link": "/catalogo/montador-de-provas.html",
+    "jogo": "montador-de-provas"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "11:25",
     "titulo": "Enquete ao Vivo: exemplo, respostas e filtro de palavrões",
     "texto": "A Nuvem de Palavras ganhou o botão \"👀 Ver exemplo\" (simulação sem precisar de alunos), o botão \"📋 Mostrar respostas\" para abrir e fechar a lista das respostas a qualquer momento, a contagem de quantos alunos responderam em destaque e um filtro de palavrões e besteiras (kkkk, asdf...) que barra a palavra já no celular do aluno e pode ser ligado ou desligado no telão.",
