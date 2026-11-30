@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "13:58",
+    "titulo": "Gerador de QR Code: botão Copiar QR",
+    "texto": "Agora dá para copiar o QR Code com um toque e colar direto em slides, documentos, Word, WhatsApp ou onde quiser, sem precisar baixar o arquivo.",
+    "link": "/catalogo/gerador-qrcode.html",
+    "jogo": "gerador-qrcode"
+  },
+  {
+    "data": "2026-11-30",
     "hora": "12:42",
     "titulo": "Encaixe dos Ângulos: nova fase de figuras espaciais",
     "texto": "O jogo ganhou a fase \"Figuras espaciais\": cubo, tetraedro e pirâmide girando em 3D, com as faces de cada vértice destacadas. O aluno conta as faces, encaixa os ângulos em volta do vértice e descobre por que precisa sobrar uma folga (menos de 360°) para formar a ponta do sólido. Agora são 6 fases.",
