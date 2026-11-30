@@ -155,7 +155,7 @@
   .tag.aberta{color:var(--verde)}
   .tag.enc{color:var(--coral)}
   .qr-caixa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border:2px dashed var(--linha);border-radius:12px;background:#fff}
-  .qr-caixa canvas{width:100%;max-width:200px;height:auto;image-rendering:pixelated}
+  .qr-caixa canvas,.qr-caixa img{width:100%;max-width:200px;height:auto;image-rendering:pixelated}
   .qr-caixa small{color:#444;font-weight:800;text-align:center}
   .link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;background:var(--cartao2);border:1.5px solid var(--linha);border-radius:10px;padding:7px 10px;word-break:break-all}
 
@@ -2101,10 +2101,13 @@ function cartaoAtividade(a){
   var btnQr = el('button', {class:'peq sec', onclick: function(){
     if(qrCaixa.firstChild){ qrCaixa.replaceChildren(); btnQr.textContent = '📱 Mostrar QR code'; return; }
     try{
-      var cv = window.QRMini.canvas(link, 520), baixa = el('button', {class:'peq', onclick: function(){
+      var cv = window.QRMini.canvas(link, 520), baixa = el('button', {class:'peq sec', onclick: function(){
         cv.toBlob(function(b){ baixar(b, 'qr-' + slug(a.titulo) + '.png'); });
-      }}, '⬇ Baixar QR (PNG)');
-      qrCaixa.replaceChildren(el('div', {class:'qr-caixa'}, cv, el('small', {}, 'Aponte a câmera do celular para abrir a atividade'), baixa));
+      }}, '⬇ Baixar');
+      var copia = el('button', {class:'peq'}, '📋 Copiar QR');
+      copia.addEventListener('click', function(){ copiarQR(cv, copia); });
+      var img = el('img', {src: cv.toDataURL('image/png'), alt:'QR code da atividade ' + a.titulo, title:'Clique com o botão direito para copiar'});
+      qrCaixa.replaceChildren(el('div', {class:'qr-caixa'}, img, el('small', {}, 'Aponte a câmera do celular para abrir a atividade'), el('div', {class:'linha', style:'justify-content:center'}, copia, baixa)));
       btnQr.textContent = '🙈 Ocultar QR code';
     }catch(e){ qrCaixa.replaceChildren(msg('erro', 'Não foi possível gerar o QR code.')); }
   }}, '📱 Mostrar QR code');
@@ -2443,6 +2446,16 @@ function lerAcessoDoLink(){
     return {login: t.slice(0, i), senha: t.slice(i + 1)};
   }catch(e){ return null; }
 }
+/* Copia a imagem do QR para a área de transferência (colar no Word, WhatsApp Web, slides) */
+function copiarQR(cv, btn){
+  var volta = btn.textContent, ok = function(){ btn.textContent = '✅ QR copiado!'; setTimeout(function(){ btn.textContent = volta; }, 1800); },
+      falha = function(){ btn.textContent = '⚠️ Use o botão direito › Copiar imagem'; setTimeout(function(){ btn.textContent = volta; }, 3000); };
+  if(!(navigator.clipboard && window.ClipboardItem)){ falha(); return; }
+  try{
+    var item = new ClipboardItem({'image/png': new Promise(function(res){ cv.toBlob(res, 'image/png'); })});
+    navigator.clipboard.write([item]).then(ok, falha);
+  }catch(e){ falha(); }
+}
 function mostrarQR(url, titulo, explica){
   var cv;
   try{ cv = window.QRMini.canvas(url, 520); }
@@ -2456,7 +2469,8 @@ function mostrarQR(url, titulo, explica){
     el('h2', {}, titulo), el('p', {class:'sub2'}, explica || ''),
     el('img', {src: img, alt:'QR Code de acesso', style:'width:100%;max-width:300px;display:block;margin:12px auto;background:#fff;padding:10px;border-radius:12px'}),
     el('div', {class:'linha', style:'justify-content:center'},
-      el('button', {class:'peq', type:'button', onclick: function(){ var a = document.createElement('a'); a.href = img; a.download = 'qr-acesso.png'; a.click(); }}, '⬇️ Baixar imagem'),
+      (function(){ var b = el('button', {class:'peq', type:'button'}, '📋 Copiar QR'); b.addEventListener('click', function(){ copiarQR(cv, b); }); return b; })(),
+      el('button', {class:'peq sec', type:'button', onclick: function(){ var a = document.createElement('a'); a.href = img; a.download = 'qr-acesso.png'; a.click(); }}, '⬇️ Baixar imagem'),
       el('button', {class:'peq sec', type:'button', onclick: fechar}, 'Fechar'))));
   document.body.append(fundo);
 }

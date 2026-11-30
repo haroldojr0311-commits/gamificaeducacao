@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-11-30",
+    "hora": "08:51",
+    "titulo": "Novo: copiar o QR code com um clique",
+    "texto": "O QR code das atividades, do acesso por login e do Mural Eletrônico ganhou o botão \"📋 Copiar QR\" e agora também pode ser copiado com o botão direito (Copiar imagem). É só colar no Word, nos slides ou no WhatsApp Web, sem precisar baixar."
+  },
+  {
+    "data": "2026-11-30",
     "hora": "08:33",
     "titulo": "Ajuste: Missão Cidadão Consciente",
     "texto": "Nas questões do comparador de empréstimos e do gráfico das compras não planejadas, a tabela e o gráfico agora aparecem na mesma tela da pergunta, sem precisar voltar. Vale para as Partes 1, 2 e 3 e para a versão completa.",

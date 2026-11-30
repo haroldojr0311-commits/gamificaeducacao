@@ -747,6 +747,16 @@ async function vistaMural(id){
       el('p', {class:'ajuda'}, 'Quem ler o QR Code entra direto no mural, ' + NOMES_NIVEL[tipoN] + '.'),
       el('img', {src: imagem, alt:'QR Code para abrir o mural', style:'width:100%;max-width:320px;display:block;margin:12px auto;background:#fff;padding:10px;border-radius:12px'}),
       el('div', {class:'acoes', style:'justify-content:flex-end'},
+        el('button', {class:'btn sec', type:'button', onclick(ev){
+          const b = ev.currentTarget, volta = b.textContent;
+          const avisa = (t, ms) => { b.textContent = t; setTimeout(() => b.textContent = volta, ms); };
+          try {
+            const item = new ClipboardItem({'image/png': fetch(imagem).then(r => r.blob()).then(bl => createImageBitmap(bl)).then(bm => {
+              const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0);
+              return new Promise(res => c.toBlob(res, 'image/png')); })});
+            navigator.clipboard.write([item]).then(() => avisa('✅ QR copiado!', 1800), () => avisa('⚠️ Use o botão direito › Copiar imagem', 3000));
+          } catch (e) { avisa('⚠️ Use o botão direito › Copiar imagem', 3000); }
+        }}, '📋 Copiar QR'),
         el('a', {class:'btn sec', href: imagem, download:'qr-mural-' + tipoN + '.png'}, '⬇️ Baixar imagem'),
         el('button', {class:'btn', onclick: () => fecharModal()}, 'Fechar'))));
   }
