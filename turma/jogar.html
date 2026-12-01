@@ -172,6 +172,11 @@ document.addEventListener('fullscreenchange', function(){
   });
 });
 
+function nomeProfessorExibir(n){
+  var s = String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  if(s.indexOf('haroldo aleixo de lima junior') >= 0) return 'Prof. Dr. Haroldo Aleixo de Lima Junior';
+  return n;
+}
 function el(tag, props){
   var e = document.createElement(tag);
   props = props || {};
@@ -400,7 +405,10 @@ function telaNome(){
     comecar();
   }},
     el('label', {for: nomeSel ? 'nome-sel' : 'nome'}, nomeSel ? 'Escolha o seu nome *' : 'Seu nome completo *'), caixaNome,
-    turmaFixa ? el('p', {class:'muted', style:'margin:8px 0 12px'}, '🏫 Série/turma: ' + normalizaTurma(atividade.turma) + (atividade.professor ? ' · 👩‍🏫 Professor(a): ' + atividade.professor : '')) : null,
+    turmaFixa ? el('div', {class:'muted', style:'margin:8px 0 12px'},
+      el('p', {style:'margin:0'}, '🏫 Série/turma: ' + normalizaTurma(atividade.turma)),
+      atividade.professor ? el('p', {style:'margin:4px 0 0'}, '👩‍🏫 Professor(a): ', el('em', {}, nomeProfessorExibir(atividade.professor))) : null
+    ) : null,
     turmaFixa ? null : el('label', {for:'turma'}, 'Sua série e turma *'), turmaFixa ? null : turma,
     el('button', {type:'submit'}, '🚀 Começar'), aviso);
   var J = window.JOGOS[atividade.jogo];
