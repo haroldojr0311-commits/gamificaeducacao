@@ -681,7 +681,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Gamifica Cards",
     tema: "Ferramenta do professor",
-    desc: "Quiz com cartões impressos: o celular do professor lê as respostas da turma (alunos sem celular e sem internet). Anexe perguntas do Word, Excel ou texto e a app monta os slides e os relatórios. Projete pelo celular ou pelo computador (gamificaeducacao.com.br/tela).",
+    desc: "A alternativa brasileira ao Plickers: quiz com cartões impressos em que o celular do professor lê as respostas da turma (alunos sem celular e sem internet). Anexe perguntas do Word, Excel ou texto e a app monta os slides e os relatórios. Projete pelo celular ou pelo computador (gamificaeducacao.com.br/tela).",
     emoji: "🃏", cor: "lilas", ferramenta: true,
     tipo: "ferramenta"
   },
@@ -704,7 +704,7 @@ window.JOGOS = {
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Gamifica Live (Quiz ao vivo)",
     tema: "Quiz em tempo real",
-    desc: "Você projeta, os alunos respondem pelo celular em gamificaeducacao.com.br/vivo com um código. Cinco tipos de pergunta (múltipla escolha, verdadeiro ou falso, resposta numérica, ordenar etapas e enquete), fórmulas como no livro, música, ranking animado, pódio e relatório da turma. Crie seus quizzes ou importe de planilha.",
+    desc: "Toda a emoção do Kahoot, feita para a sua sala: você projeta, os alunos respondem pelo celular em gamificaeducacao.com.br/vivo com um código. Cinco tipos de pergunta (múltipla escolha, verdadeiro ou falso, resposta numérica, ordenar etapas e enquete), fórmulas como no livro, música, ranking animado, pódio e relatório da turma. Crie seus quizzes ou importe de planilha.",
     emoji: "⚡", cor: "lilas", ferramenta: true
   },
   "calculadora-grafica": {
