@@ -6,6 +6,14 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "missao-fgv-ciencias-see-sp": {
+    nivel: ["Superior"],
+    nome: "Missão FGV Ciências: Trilha SEE-SP 2026",
+    tema: "Concurso SEDUC-SP 2026 · Professor de Ciências",
+    desc: "Game de estudo para o concurso SEE-SP (Edital 01/2026, Professor de Ensino Fundamental e Médio – Ciências, banca FGV), cobrindo toda a apostila em 8 módulos: Planejamento e Gestão, Metodologias e Inclusão, Bibliografia obrigatória (Weinstein, Wiggins & McTighe, Willingham e Lemov), Matéria, Energia, Vida e Saúde, Ecologia e Terra e Universo. São 100 questões inéditas estilo FGV com gabarito comentado e pegadinhas, XP, níveis, ofensiva e medalhas, Revisão Turbo com repetição espaçada (1 e 3 dias), diagnóstico com alerta de foco e páginas da apostila, simulado de 30 questões em 90 minutos e relatório exportável.",
+    emoji: "🧪", cor: "azul",
+    conteudo: "Formação docente e concursos"
+  },
   "missao-pefm-lingua-portuguesa": {
     nivel: ["Superior"],
     nome: "Missão PEFM-SP: Desafio FGV Língua Portuguesa",
