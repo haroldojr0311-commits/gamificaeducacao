@@ -494,7 +494,9 @@ for k, v in J_TODOS.items():
         elif c not in ICONES or c not in ORDEM: pend.append(f'{k}: conteúdo "{c}" sem ícone/ordem no index.html (ICONE_CONTEUDO e ORDEM_CONTEUDOS)')
     if v.get('tema') in NIVEIS: pend.append(f'{k}: o tema não pode ser a etapa ("{v["tema"]}")')
     if k not in prot and k not in SEM_ARQUIVO: pend.append(f'{k}: falta protegido/{k}.json (rode proteger.mjs)')
-for k in sorted(prot - set(J_TODOS)): pend.append(f'protegido/{k}.json sem item no catálogo (turma/jogos.js)')
+# ids antigos mantidos só para links já compartilhados (o jogo foi incorporado a outro)
+APELIDOS = {'missao-pefm-sp-ciencias': 'missao-fgv-ciencias-see-sp'}
+for k in sorted(prot - set(J_TODOS) - set(APELIDOS)): pend.append(f'protegido/{k}.json sem item no catálogo (turma/jogos.js)')
 for n in json.load(open(os.path.join(RAIZ, 'turma', 'novidades.json'), encoding='utf-8')):
     jid = n.get('jogo') or n.get('id')
     if jid and jid not in J_TODOS: pend.append(f'novidade "{n.get("titulo")}" aponta para jogo inexistente "{jid}"')

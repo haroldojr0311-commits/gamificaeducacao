@@ -10,7 +10,7 @@ window.JOGOS = {
     nivel: ["Superior"],
     nome: "Missão FGV Ciências: Trilha SEE-SP 2026",
     tema: "Concurso SEDUC-SP 2026 · Professor de Ciências",
-    desc: "Game de estudo para o concurso SEE-SP (Edital 01/2026, Professor de Ensino Fundamental e Médio – Ciências, banca FGV), cobrindo toda a apostila em 8 módulos: Planejamento e Gestão, Metodologias e Inclusão, Bibliografia obrigatória (Weinstein, Wiggins & McTighe, Willingham e Lemov), Matéria, Energia, Vida e Saúde, Ecologia e Terra e Universo. São 100 questões inéditas estilo FGV com gabarito comentado e pegadinhas, XP, níveis, ofensiva e medalhas, Revisão Turbo com repetição espaçada (1 e 3 dias), diagnóstico com alerta de foco e páginas da apostila, simulado de 30 questões em 90 minutos e relatório exportável.",
+    desc: "Game completo para o concurso SEE-SP (Edital 01/2026, Professor de Ensino Fundamental e Médio – Ciências, banca FGV), agora unindo os dois games de Ciências: 193 questões inéditas estilo FGV com gabarito comentado, pegadinhas, dicas e gráficos, em 8 planetas que cobrem toda a apostila (Gestão, Metodologias e Inclusão, Bibliografia obrigatória, Matéria, Energia, Vida e Saúde, Ecologia, Terra e Universo). Visual espacial com XP, patentes, ofensiva e medalhas, Desafio Relâmpago de 60 s, Revisão Turbo com repetição espaçada, diagnóstico com alerta de foco, simulado de 30 questões em 90 min com nota de corte e relatório exportável.",
     emoji: "🧪", cor: "azul",
     conteudo: "Formação docente e concursos"
   },
@@ -28,14 +28,6 @@ window.JOGOS = {
     tema: "Concurso SEDUC-SP 2026 · Bloco I",
     desc: "Game para professores estudarem a parte comum do concurso SEDUC-SP (edital 01/2026, banca FGV): Lemov (Aula nota 10 3.0), Willingham, Wiggins & McTighe e Weinstein. Trilha com mini-aulas e macetes, 227 questões no estilo FGV (o game prioriza as que você ainda não viu), simulado cronometrado com relatório por autor, 44 cenas para identificar a técnica e 56 flashcards.",
     emoji: "🎓", cor: "lilas",
-    conteudo: "Formação docente e concursos"
-  },
-  "missao-pefm-sp-ciencias": {
-    nivel: ["Superior"],
-    nome: "Missão PEFM-SP: Desafio FGV Ciências",
-    tema: "Concurso SEDUC-SP 2026 · PEFM Ciências",
-    desc: "Game para o concurso SEDUC-SP (Edital 01/2026, PEFM – Ciências, banca FGV): 94 questões inéditas no estilo FGV, sendo 75 de Ciências (15 por eixo, nível de licenciatura, com cálculos, gráficos e afirmativas I-II-III) e 19 de Gestão de Sala de Aula. Simulado oficial de 30 questões com nota de corte e desempate, Campanha por eixos com medalhas, Cultura do Erro, Desafio Relâmpago, Raio-X do distrator e relatório de estudo.",
-    emoji: "🔬", cor: "verde",
     conteudo: "Formação docente e concursos"
   },
   "missao-pefm-sp-matematica": {

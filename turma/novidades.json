@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-01",
+    "hora": "11:48",
+    "titulo": "Missão FGV Ciências: os dois games de Ciências viraram um só, com visual novo",
+    "texto": "O Desafio FGV Ciências foi incorporado à Missão FGV Ciências: agora são 193 questões comentadas (com gráficos e dicas) em um mapa de 8 planetas, visual espacial, Desafio Relâmpago de 60 segundos, Revisão Turbo, diagnóstico e simulado de 30 questões com nota de corte.",
+    "link": "/catalogo/missao-fgv-ciencias-see-sp.html",
+    "jogo": "missao-fgv-ciencias-see-sp"
+  },
+  {
+    "data": "2026-12-01",
     "hora": "10:36",
     "titulo": "Tarefas: link curto e modo lousa",
     "texto": "O link das tarefas ficou bem curto (ex.: gamificaeducacao.com.br/66YWDZ), fácil de escrever na lousa. Ao criar a tarefa abre a janela Enviar aos alunos, com copiar link, mensagem pronta, WhatsApp, QR code e o botão Mostrar na lousa, que projeta o link enorme e o QR code em tela cheia.",
@@ -128,7 +136,7 @@
     "titulo": "Missão PEFM-SP: foco na prova objetiva",
     "texto": "O Treino Discursivo foi retirado. O game agora se concentra na prova objetiva do Edital 01/2026: Simulado Oficial, Campanha por eixos, Cultura do Erro e Desafio Relâmpago.",
     "link": "/?jogo=missao-pefm-sp-ciencias",
-    "jogo": "missao-pefm-sp-ciencias"
+    "jogo": "missao-fgv-ciencias-see-sp"
   },
   {
     "data": "2026-11-28",
@@ -136,7 +144,7 @@
     "titulo": "Missão PEFM-SP: 75 questões de Ciências e treino discursivo",
     "texto": "O game do concurso SEDUC-SP (Ciências) agora segue o Edital 01/2026: 15 questões por eixo em nível de licenciatura (cálculos, gráficos, heredograma, curvas de solubilidade e de CO₂, afirmativas I-II-III), novo Treino Discursivo com 2 questões, padrão de resposta e os 5 critérios de correção, e Desafio Relâmpago com 7 questões de Ciências.",
     "link": "/?jogo=missao-pefm-sp-ciencias",
-    "jogo": "missao-pefm-sp-ciencias"
+    "jogo": "missao-fgv-ciencias-see-sp"
   },
   {
     "data": "2026-11-28",
@@ -144,7 +152,7 @@
     "titulo": "Novo game: Missão PEFM-SP – Desafio FGV Ciências",
     "texto": "Preparação para a prova objetiva do concurso SEDUC-SP (PEFM – Ciências, banca FGV): 52 questões inéditas, Simulado Oficial de 30 questões com nota de corte (15 pontos) e desempate, Campanha por eixos com medalhas, Cultura do Erro, Desafio Relâmpago, esquemas em SVG, Raio-X do distrator e relatório de estudo em CSV.",
     "link": "/?jogo=missao-pefm-sp-ciencias",
-    "jogo": "missao-pefm-sp-ciencias"
+    "jogo": "missao-fgv-ciencias-see-sp"
   },
   {
     "data": "2026-11-28",
