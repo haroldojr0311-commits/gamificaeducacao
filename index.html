@@ -2236,16 +2236,21 @@ function rankingAoVivo(linhas){
     mapa[k] = {nome: p.aluno_nome, turma: p.aluno_turma || '', vivo: true, nota: p.total_previsto ? Math.round(p.acertos * 100 / p.total_previsto) / 10 : null,
       acertos: p.acertos, total: p.total_previsto, resp: p.respondidas, quando: t, recente: Date.now() - t < 120000};
   });
-  return Object.keys(mapa).map(function(k){ return mapa[k]; }).sort(function(a, b){
-    return ((b.nota === null ? -1 : b.nota) - (a.nota === null ? -1 : a.nota)) || (a.quando - b.quando) || a.nome.localeCompare(b.nome, 'pt-BR');
+  /* Ranking justo: conta os acertos em relação ao MAIOR total de atividades da turma.
+     Quem fez 2 e acertou 2 (nota 10) não passa na frente de quem fez 20 e acertou 14 (nota 7). */
+  var lista = Object.keys(mapa).map(function(k){ return mapa[k]; }), T = 1;
+  lista.forEach(function(x){ T = Math.max(T, Number(x.total) || 0, Number(x.resp) || 0, Number(x.acertos) || 0); });
+  lista.forEach(function(x){ x.aprov = (Number(x.acertos) || 0) / T; });
+  return lista.sort(function(a, b){
+    return (b.aprov - a.aprov) || ((Number(b.acertos) || 0) - (Number(a.acertos) || 0)) ||
+      ((b.nota === null ? -1 : b.nota) - (a.nota === null ? -1 : a.nota)) || (a.quando - b.quando) || a.nome.localeCompare(b.nome, 'pt-BR');
   });
 }
-/* Ordem da lista ao vivo: 'nota' (maior nota primeiro) ou 'alfa' (ordem alfabética). Fica salva neste navegador. */
-var ordemVivo = 'nota';
-try{ if(localStorage.getItem('gm_ordem_vivo') === 'alfa') ordemVivo = 'alfa'; }catch(e){}
+/* Ordem da lista ao vivo: 'nota' (acertos em relação ao total) ou 'alfa' (ordem alfabética, só enquanto a tela estiver aberta). */
+var ordemVivo = 'nota';   /* sempre abre na ordem das notas */
+try{ localStorage.removeItem('gm_ordem_vivo'); }catch(e){}
 function mudarOrdemVivo(v, a){
   ordemVivo = v === 'alfa' ? 'alfa' : 'nota';
-  try{ localStorage.setItem('gm_ordem_vivo', ordemVivo); }catch(e){}
   if(tvAberta === a.id) desenharTV(a);
   if(document.getElementById('area-resultados')) desenharResultados(a);
 }
@@ -2291,7 +2296,7 @@ function desenharTV(a){
       var pct = x.total ? Math.min(100, Math.round(x.resp * 100 / x.total)) : 0;
       return el('li', {class:(x.vivo ? 'vivo' : 'fim') + (mudou ? ' mudou' : '') + (!alfa && i < 3 ? ' top' + (i + 1) : '')},
         el('span', {class:'pos'}, alfa ? String(i + 1) : ({0:'🥇', 1:'🥈', 2:'🥉'}[i] || (i + 1) + 'º')),
-        el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + x.total : 'começou agora') : 'concluiu'))),
+        el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + x.total : (x.acertos ? x.acertos + ' acertos até agora' : 'começou agora')) : 'concluiu' + (x.total ? ' · acertou ' + x.acertos + ' de ' + x.total : '')))),
         el('span', {class:'prog'}, el('i', {style:'width:' + (x.vivo ? pct : 100) + '%'})),
         el('span', {class:'nt ' + (x.nota !== null && x.nota >= 5 ? 'alta' : 'baixa')}, x.nota === null ? '—' : fmtNota(x.nota)));
     }))
