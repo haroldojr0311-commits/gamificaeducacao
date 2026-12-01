@@ -599,7 +599,55 @@ function fmtData(iso){ return iso ? new Date(iso).toLocaleString('pt-BR', {dateS
 function fmtDia(d){ if(!d) return ''; var p = String(d).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
 function hojeISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function slug(t){ return (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase() || 'relatorio'; }
-function linkDe(a){ return new URL('turma/jogar.html?a=' + encodeURIComponent(a.codigo), location.href).href; }
+/* Link curto da tarefa: gamificaeducacao.com.br/CODIGO (o 404.html redireciona para a página do aluno) */
+var DOMINIO = 'gamificaeducacao.com.br';
+function linkDe(a){ var h = location.hostname; return (/(^|\.)gamificaeducacao\.com\.br$/.test(h) ? 'https://' + DOMINIO : location.origin) + '/' + String(a.codigo).toUpperCase(); }
+function linkCurto(a){ return linkDe(a).replace(/^https?:\/\/(www\.)?/, ''); }
+/* Janela "Enviar aos alunos": link curto grande, copiar, WhatsApp, QR e modo lousa (tela cheia) */
+function enviarAtividade(a, nova){
+  var link = linkDe(a), curto = linkCurto(a), j = window.JOGOS[a.jogo] || {nome: a.jogo, emoji: '🎮'};
+  var texto = '🎮 Atividade: ' + a.titulo + (a.turma ? ' (' + a.turma + ')' : '') + '\nEntre pelo link: ' + link;
+  var fundo = el('div', {role:'dialog', 'aria-modal':'true', 'aria-label':'Enviar atividade aos alunos', style:'position:fixed;inset:0;z-index:9999;background:rgba(29,43,83,.72);display:grid;place-items:center;padding:14px;overflow:auto'});
+  function fechar(){ fundo.remove(); document.removeEventListener('keydown', esc); }
+  function esc(ev){ if(ev.key === 'Escape') fechar(); }
+  document.addEventListener('keydown', esc);
+  fundo.addEventListener('click', function(ev){ if(ev.target === fundo) fechar(); });
+  var qr = el('div', {style:'margin:10px auto 0'});
+  try{ var cv = window.QRMini.canvas(link, 420); qr.append(el('img', {src: cv.toDataURL('image/png'), alt:'QR code da atividade', style:'width:190px;height:190px;image-rendering:pixelated'})); }catch(e){}
+  var bC = el('button', {class:'peq', type:'button'}, '📋 Copiar link'); bC.addEventListener('click', function(){ copiar(link, bC); });
+  var bM = el('button', {class:'peq sec', type:'button'}, '💬 Copiar mensagem'); bM.addEventListener('click', function(){ copiar(texto, bM); });
+  var caixa = el('div', {class:'card', style:'max-width:560px;width:100%;margin:0;text-align:center;position:relative'},
+    el('button', {type:'button', class:'peq sec', 'aria-label':'Fechar', style:'position:absolute;top:10px;right:10px', onclick: fechar}, '✕'),
+    el('h2', {style:'margin-top:4px'}, nova ? '✅ Atividade criada!' : '📤 Enviar aos alunos'),
+    el('p', {class:'sub', style:'margin:0'}, j.emoji + ' ' + a.titulo + (a.turma ? ' · ' + a.turma : '')),
+    el('p', {style:'margin:14px 0 4px;font-weight:800'}, 'Link para os alunos:'),
+    el('div', {style:'font-family:var(--f-display);font-size:clamp(1.25rem,5vw,1.9rem);font-weight:700;background:#fff8d6;border:2px dashed var(--marca-borda);border-radius:14px;padding:10px;word-break:break-all;user-select:all'}, curto),
+    qr,
+    el('div', {class:'linha', style:'justify-content:center;margin-top:12px;flex-wrap:wrap'},
+      bC, bM,
+      el('a', {class:'peq sec', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'text-decoration:none;display:inline-flex;align-items:center'}, '📲 WhatsApp'),
+      el('button', {class:'peq', type:'button', onclick: function(){ projetarLousa(a); }}, '📺 Mostrar na lousa')),
+    el('p', {class:'sub2', style:'margin:12px 0 0'}, 'Os alunos digitam o link no navegador do celular (sem login) ou apontam a câmera para o QR code.'));
+  fundo.append(caixa); document.body.append(fundo);
+}
+/* Tela cheia para projetar: link enorme + QR code */
+function projetarLousa(a){
+  var link = linkDe(a), curto = linkCurto(a);
+  var tela = el('div', {style:'position:fixed;inset:0;z-index:10000;background:#1d2b53;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;text-align:center;cursor:pointer'});
+  function sair(){ tela.remove(); document.removeEventListener('keydown', esc); if(document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
+  function esc(ev){ if(ev.key === 'Escape') sair(); }
+  document.addEventListener('keydown', esc); tela.addEventListener('click', sair);
+  var img = null;
+  try{ var cv = window.QRMini.canvas(link, 600); img = el('img', {src: cv.toDataURL('image/png'), alt:'QR code', style:'width:min(38vh,60vw);height:min(38vh,60vw);background:#fff;padding:12px;border-radius:16px;image-rendering:pixelated'}); }catch(e){}
+  tela.append(
+    el('div', {style:'font-family:var(--f-display);font-size:clamp(1.3rem,3.5vw,2.6rem);font-weight:600'}, '📱 ' + a.titulo),
+    el('div', {style:'font-size:clamp(1rem,2.2vw,1.6rem);opacity:.85'}, 'Abra o navegador do celular e digite:'),
+    el('div', {style:'font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,7vw,6.5rem);line-height:1.05;color:#ffd23f;word-break:break-all'}, curto),
+    img,
+    el('div', {style:'font-size:clamp(.9rem,1.6vw,1.2rem);opacity:.7'}, 'ou aponte a câmera para o QR code · toque para fechar'));
+  document.body.append(tela);
+  if(tela.requestFullscreen) tela.requestFullscreen().catch(function(){});
+}
 function msg(tipo, texto){ return el('div', {class:'msg ' + tipo, role:'alert'}, texto); }
 function corDe(id){ var j = window.JOGOS[id]; return '--n:var(--n-' + ((j && j.cor) || 'amarelo') + ')'; }
 function baixar(blob, nome){
@@ -2050,6 +2098,7 @@ function desenharAtribuir(){
     aba = 'turmas'; history.replaceState(null, '', '#turmas'); desenharAbas();
     await carregarAtividades(); desenharTurmas();
     var lista = document.getElementById('minhas'); if(lista) lista.scrollIntoView({behavior:'smooth', block:'start'});
+    enviarAtividade(r.data, true);
   }},
     el('div', {class:'passo'}, el('b', {}, '1'), 'Escolha o jogo'),
     el('div', {class:'busca'}, campoBuscaA), filtrosBox, contador, grade, barraEscolha,
@@ -2122,10 +2171,12 @@ function cartaoAtividade(a){
         el('span', {class:'tag'}, '👥 ' + alunos + (alunos === 1 ? ' aluno' : ' alunos')),
         a.abre_em  ? el('span', {class:'tag', title:'Data/hora de abertura'}, '🟢 ' + fmtDtHr(a.abre_em)) : null,
         a.fecha_em ? el('span', {class:'tag', title:'Data/hora de encerramento'}, '🔴 ' + fmtDtHr(a.fecha_em)) : null),
-      el('div', {class:'link'}, link),
+      el('div', {class:'link', style:'font-size:1rem;font-weight:800'}, linkCurto(a)),
       qrCaixa,
       el('div', {class:'linha'},
+        el('button', {class:'peq', onclick: function(){ enviarAtividade(a); }}, '📤 Enviar aos alunos'),
         btnCopiar, btnQr,
+        el('button', {class:'peq sec', onclick: function(){ projetarLousa(a); }}, '📺 Lousa'),
         el('button', {class:'peq sec', onclick: function(){ abertaId = a.id; mostrarResultados(a.id, true); }}, '📊 Ver notas'),
         el('button', {class:'peq sec', onclick: async function(){
           var r = await sb.from('atividades').update({ativa: !a.ativa}).eq('id', a.id);
