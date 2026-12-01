@@ -171,6 +171,16 @@ window.JOGOS = {
     emoji: "📐", cor: "coral",
     conteudo: "Geometria"
   },
+  "sete-leis-fundamentais": {
+    bncc: ["EF07MA04", "EF08MA02", "EF09MA03"],
+    nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
+    nome: "7 Leis Fundamentais da Matemática",
+    tema: "Sinais, potências, raízes e ordem das operações",
+    desc: "Laboratório com simuladores ao vivo das 7 leis (sinais, expoentes, distributiva, raízes, comutativa, associativa e hierarquia das operações), Arena de Treino com questões que nunca se repetem, feedback que mostra o erro do aluno, modo Sobrevivência, diagnóstico por lei e folha A4 com gabarito.",
+    emoji: "⚖️", cor: "azul",
+    conteudo: "Números e operações",
+    tipo: "simulador"
+  },
   "missao-moda-media-mediana": {
     bncc: ["EF08MA25", "EM13MAT316"],
     nivel: ["Fundamental 2", "Ensino Médio"],

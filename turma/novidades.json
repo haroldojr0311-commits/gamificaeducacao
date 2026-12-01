@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-01",
+    "hora": "14:00",
+    "titulo": "Novo: 7 Leis Fundamentais da Matemática",
+    "texto": "Simulador com as 7 leis (sinais, expoentes, distributiva, raízes, comutativa, associativa e ordem das operações): controles deslizantes que mostram cada lei ao vivo, Arena de Treino com questões sempre novas, feedback que aponta o erro do aluno, modo Sobrevivência, diagnóstico por lei e folha A4 com gabarito.",
+    "link": "/catalogo/sete-leis-fundamentais.html",
+    "jogo": "sete-leis-fundamentais"
+  },
+  {
+    "data": "2026-12-01",
     "hora": "11:48",
     "titulo": "Missão FGV Ciências: os dois games de Ciências viraram um só, com visual novo",
     "texto": "O Desafio FGV Ciências foi incorporado à Missão FGV Ciências: agora são 193 questões comentadas (com gráficos e dicas) em um mapa de 8 planetas, visual espacial, Desafio Relâmpago de 60 segundos, Revisão Turbo, diagnóstico e simulado de 30 questões com nota de corte.",
