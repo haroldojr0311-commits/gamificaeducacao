@@ -2232,6 +2232,7 @@ function rankingAoVivo(linhas){
     var k = chaveAluno(p), atual = mapa[k], t = Date.parse(p.atualizado_em);
     if(p.concluido) return;
     if(atual && atual.final && atual.quando >= t) return;
+    if(atual && atual.final && !(Number(p.respondidas) > 0)) return;   // já terminou e só reabriu o link: continua como "concluiu"
     if(Date.now() - t > 3 * 3600 * 1000) return;   // parou há mais de 3 horas: não aparece como "jogando"
     mapa[k] = {nome: p.aluno_nome, turma: p.aluno_turma || '', vivo: true, nota: p.total_previsto ? Math.round(p.acertos * 100 / p.total_previsto) / 10 : null,
       acertos: p.acertos, total: p.total_previsto, resp: p.respondidas, quando: t, recente: Date.now() - t < 120000};
