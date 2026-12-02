@@ -409,6 +409,8 @@ corpo = ('<div class="card hero" style="text-align:center"><div style="font-size
          '<p class="sub">O endereço pode estar errado ou a página mudou de lugar. Vamos voltar para um lugar conhecido?</p>'
          '<p><a class="bt" href="/">🏠 Voltar ao início</a><a class="bt sec" href="/catalogo/">📚 Ver o catálogo</a><a class="bt sec" href="/mural/">📌 Mural Eletrônico</a></p></div>')
 open(os.path.join(RAIZ, '404.html'), 'w').write(pagina('Página não encontrada · Gamifica Educação', 'A página procurada não foi encontrada. Volte ao início ou veja o catálogo de jogos, simuladores e ferramentas.', corpo, '404.html',
+    # link curto de tarefa (gamificaeducacao.com.br/CODIGO) → página do aluno; NÃO remover
+    '<script>(function(){var m=location.pathname.match(/^\\/([A-Za-z0-9]{4,12})\\/?$/);if(m)location.replace(\'/turma/jogar.html?a=\'+m[1].toUpperCase()+location.hash);})();</script>'
     '<meta name="robots" content="noindex"><meta name="estat" content="off">', absoluto=True))
 
 # ---------- privacidade e termos ----------
