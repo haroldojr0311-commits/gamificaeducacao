@@ -1231,7 +1231,15 @@ function desenharLogin(aviso){
   var form = el('form', {onsubmit: async function(ev){
     ev.preventDefault(); caixa.replaceChildren(); botao.disabled = true; botao.textContent = 'Entrando…';
     try{
-      var r = await sb.auth.signInWithPassword({email: emailDe(login.value), password: senha.value.trim()});
+      /* Tenta a senha como foi digitada e, se não der, com a 1ª letra trocada (maiúscula/minúscula) e toda em minúsculas:
+         o celular muda a 1ª letra sozinho, e a pessoa nem percebe. */
+      var sd = senha.value.trim(), tent = [sd, sd.charAt(0).toUpperCase() + sd.slice(1), sd.charAt(0).toLowerCase() + sd.slice(1), sd.toLowerCase()]
+        .filter(function(x, i, arr){ return arr.indexOf(x) === i; });
+      var r;
+      for(var ti = 0; ti < tent.length; ti++){
+        r = await sb.auth.signInWithPassword({email: emailDe(login.value), password: tent[ti]});
+        if(!r.error || !/invalid/i.test(r.error.message || '')) break;
+      }
       if(r.error) throw r.error;
       sessao = r.data.session;
       var sid = novoSid();
