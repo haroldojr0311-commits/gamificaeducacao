@@ -634,13 +634,30 @@ function enviarAtividade(a, nova){
 function projetarLousa(a){
   var link = linkDe(a), curto = linkCurto(a);
   var tela = el('div', {style:'position:fixed;inset:0;z-index:10000;background:#1d2b53;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;text-align:center;cursor:pointer'});
-  function sair(){ tela.remove(); document.removeEventListener('keydown', esc); if(document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
+  var fechada = false, entrouFS = false;
+  function sair(viaVoltar){
+    if(fechada) return; fechada = true;
+    tela.remove(); document.removeEventListener('keydown', esc);
+    document.removeEventListener('fullscreenchange', fsMudou); window.removeEventListener('popstate', voltou);
+    if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
+    /* Desfaz o passo extra do histórico, para o botão Voltar do navegador seguir normal */
+    if(viaVoltar !== true && history.state && history.state.gmLousa) history.back();
+  }
   function esc(ev){ if(ev.key === 'Escape') sair(); }
+  function voltou(){ sair(true); }
+  /* Saiu da tela cheia (Esc, gesto ou botão do aparelho) → fecha a lousa também */
+  function fsMudou(){ if(document.fullscreenElement) entrouFS = true; else if(entrouFS) sair(); }
   document.addEventListener('keydown', esc); tela.addEventListener('click', sair);
+  /* Botão Voltar do navegador/celular fecha a lousa em vez de sair do site */
+  try{ history.pushState({gmLousa:1}, ''); window.addEventListener('popstate', voltou); }catch(e){}
+  document.addEventListener('fullscreenchange', fsMudou);
+  var btVoltar = el('button', {type:'button', 'aria-label':'Voltar', style:'position:absolute;top:2vh;left:2vw;background:#ffd23f;color:#1d2b53;border:0;border-radius:999px;padding:.6em 1.2em;font:700 clamp(1rem,1.8vw,1.3rem) var(--f-corpo);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)'}, '← Voltar');
+  btVoltar.addEventListener('click', function(ev){ ev.stopPropagation(); sair(); });
   var img = null;
   var linkEl = el('div', {style:'font-family:var(--f-display);font-weight:700;line-height:1.05;color:#ffd23f;white-space:nowrap;display:inline-block;max-width:none'}, curto);
   try{ var cv = window.QRMini.canvas(link, 600); img = el('img', {src: cv.toDataURL('image/png'), alt:'QR code', style:'width:min(38vh,60vw);height:min(38vh,60vw);background:#fff;padding:12px;border-radius:16px;image-rendering:pixelated'}); }catch(e){}
   tela.append(
+    btVoltar,
     el('div', {style:'font-family:var(--f-display);font-size:clamp(1.3rem,3.5vw,2.6rem);font-weight:600'}, '📱 ' + a.titulo),
     el('div', {style:'font-size:clamp(1rem,2.2vw,1.6rem);opacity:.85'}, 'Abra o navegador do celular e digite:'),
     linkEl,
