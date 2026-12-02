@@ -200,6 +200,85 @@
     bt.addEventListener('click', seguir);
     setTimeout(function(){ try{ bt.focus(); }catch(e){} }, 1200);
   }
+  /* Voltar para a tela anterior dentro de qualquer jogo (menu → área → nível...).
+     Percebe quando um clique troca a tela grande visível, guarda a tela anterior e mostra "← Voltar".
+     O Voltar do navegador/celular também volta uma tela, sem sair do jogo. */
+  function navegacaoTelas(){
+    try{
+      var RX = /(^|[\s_-])(tela|telas|screen|view|pagina|página|secao|seção|section|fase|menu|nivel|nível|niveis|níveis|arena|estudio|estúdio|modo|painel|inicio|início|home|selecao|seleção|etapa|area|área|cena|scene|page|app)/i;
+      var pilha = [], ignora = false, btn = null;
+      function candidatos(){
+        var lista = [], vistos = new Set();
+        function add(e){ if(e && e.nodeType === 1 && !vistos.has(e) && !/^(SCRIPT|STYLE|LINK|META|svg|CANVAS|BUTTON|INPUT)$/i.test(e.tagName) && e.id !== 'gm-voltar'){ vistos.add(e); lista.push(e); } }
+        Array.prototype.forEach.call(document.body ? document.body.children : [], add);
+        Array.prototype.forEach.call(document.querySelectorAll('main > *, #app > *, .app > *, [id],[class]'), function(e){
+          if(RX.test((e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : ''))) add(e);
+        });
+        return lista;
+      }
+      function grande(e){
+        if(!e.isConnected) return false;
+        var cs = getComputedStyle(e);
+        if(cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
+        var r = e.getBoundingClientRect(), W = innerWidth || 1, H = innerHeight || 1;
+        return r.width >= W * .5 && r.height >= Math.min(H * .35, 260);
+      }
+      function foto(){
+        var cs = candidatos(), est = [], vis = [];
+        cs.forEach(function(e){
+          est.push({e: e, c: e.getAttribute('class'), h: e.hidden, d: e.style.display, a: e.getAttribute('aria-hidden')});
+          if(grande(e)) vis.push(e);
+        });
+        /* só as telas "de fora": tira as que estão dentro de outra tela visível */
+        var topo = vis.filter(function(e){ return !vis.some(function(o){ return o !== e && o.contains(e); }); });
+        return {est: est, vis: topo, assin: topo.map(function(e){ return e.id || e.className || e.tagName; }).join('|')};
+      }
+      function restaura(f){
+        f.est.forEach(function(x){
+          if(!x.e.isConnected) return;
+          if(x.c === null) x.e.removeAttribute('class'); else x.e.setAttribute('class', x.c);
+          x.e.hidden = x.h; x.e.style.display = x.d;
+          if(x.a === null) x.e.removeAttribute('aria-hidden'); else x.e.setAttribute('aria-hidden', x.a);
+        });
+        try{ scrollTo(0, 0); }catch(e){}
+      }
+      function mostraBtn(){ if(btn) btn.style.display = pilha.length ? 'flex' : 'none'; }
+      function criaBtn(){
+        btn = document.createElement('button');
+        btn.id = 'gm-voltar'; btn.type = 'button'; btn.textContent = '← Voltar';
+        btn.setAttribute('aria-label', 'Voltar para a tela anterior');
+        btn.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483600;display:none;align-items:center;gap:6px;padding:10px 16px;border:2px solid #1d2b53;border-radius:999px;background:#ffd23f;color:#1d2b53;font:800 15px Nunito,system-ui,Arial,sans-serif;box-shadow:0 6px 18px -6px rgba(29,43,83,.55);cursor:pointer';
+        btn.addEventListener('click', function(e){ e.stopPropagation(); voltar(true); });
+        document.body.appendChild(btn);
+      }
+      function voltar(peloBotao){
+        var f = pilha.pop(); if(!f) return;
+        restaura(f.foto); mostraBtn();
+        if(peloBotao && f.hist){ ignora = true; try{ history.back(); }catch(e){ ignora = false; } }
+      }
+      window.addEventListener('popstate', function(){
+        if(ignora){ ignora = false; return; }
+        if(pilha.length) voltar(false);
+      });
+      document.addEventListener('click', function(e){
+        if(btn && btn.contains(e.target)) return;
+        var antes = foto();
+        if(!antes.vis.length) return;
+        function confere(){
+          var depois = foto();
+          if(!depois.vis.length || depois.assin === antes.assin) return false;
+          var topo = pilha[pilha.length - 1];
+          if(topo && topo.foto.assin === depois.assin){ /* o próprio jogo voltou */ pilha.pop(); if(topo.hist){ ignora = true; try{ history.back(); }catch(_){ ignora = false; } } mostraBtn(); return true; }
+          var h = false; try{ history.pushState({gmTela: pilha.length + 1}, ''); h = true; }catch(_){}
+          pilha.push({foto: antes, hist: h}); if(pilha.length > 30) pilha.shift();
+          mostraBtn(); return true;
+        }
+        setTimeout(function(){ if(!confere()) setTimeout(confere, 450); }, 30);
+      }, true);
+      if(document.body) criaBtn(); else document.addEventListener('DOMContentLoaded', criaBtn);
+    }catch(e){}
+  }
+
   window.ResultadoJogo = window.ResultadoJogo || {};
   window.ResultadoJogo.festaVitoria = festaVitoria;
   window.ResultadoJogo.temFesta = function(id){ return !!FESTA_VITORIA[id]; };
@@ -449,7 +528,7 @@
   }
 
   window.ResultadoJogo.preparar = function(html, tema, seed){
-    var tag = '<script>window.__gamificaTema=' + JSON.stringify(String(tema || '')) + ';(' + jogoPatch.toString() + ')();(' + somTematico.toString() + ')();(' + protecaoTela.toString() + ')();(' + sincronia.toString() + ')(' + JSON.stringify(seed || {ativo: false}).replace(/</g, '\\u003c') + ');</script>';
+    var tag = '<script>window.__gamificaTema=' + JSON.stringify(String(tema || '')) + ';(' + jogoPatch.toString() + ')();(' + somTematico.toString() + ')();(' + protecaoTela.toString() + ')();(' + navegacaoTelas.toString() + ')();(' + sincronia.toString() + ')(' + JSON.stringify(seed || {ativo: false}).replace(/</g, '\\u003c') + ');</script>';
     /* Gamifica Cards: folha de impressão 1 mm menor que o A4 (com 297 mm exatos sobrava uma folha em branco entre os cartões) */
     if(html.indexOf('folhaC') > -1 && /<\/head>/i.test(html)) html = html.replace(/<\/head>/i, function(m){
       return '<style>@media print{.folhaC{height:296mm!important;overflow:hidden!important;break-inside:avoid;page-break-inside:avoid}.folhaC svg{height:148mm!important}}</style>' + m;

@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-02",
+    "hora": "15:10",
+    "titulo": "Botão Voltar dentro dos jogos",
+    "texto": "Agora, ao trocar de tela dentro de um jogo (por exemplo, Arena → nível no Parque das Formas), aparece o botão ← Voltar, que leva à tela anterior sem sair do jogo. O Voltar do celular e do navegador também volta uma tela.",
+    "link": "/catalogo/parque-das-formas-areas.html",
+    "jogo": "parque-das-formas-areas"
+  },
+  {
+    "data": "2026-12-02",
     "hora": "12:26",
     "titulo": "Detetive da Parábola: mais simples",
     "texto": "Agora o gráfico já aparece com as perguntas, uma de cada vez e com alternativas para clicar: o c, o a e o b de cada parábola. A lei da função vai se montando a cada acerto, o gráfico mostra só a parábola e cada erro vem com a explicação.",
