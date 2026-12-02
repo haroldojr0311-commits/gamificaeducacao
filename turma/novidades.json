@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-02",
+    "hora": "11:08",
+    "titulo": "Parque das Formas: Estúdio melhorado",
+    "texto": "Agora as figuras crescem e diminuem de verdade ao mudar as medidas. Novos tipos: triângulo equilátero e triângulo retângulo, trapézio retângulo. O círculo mostra também o diâmetro (d = 2 · r) e as diagonais do losango ficaram bem mais fáceis de ler.",
+    "link": "/catalogo/parque-das-formas-areas.html",
+    "jogo": "parque-das-formas-areas"
+  },
+  {
+    "data": "2026-12-02",
     "hora": "08:31",
     "titulo": "Novo: Parque das Formas · Áreas de Figuras Planas",
     "texto": "Simulador com Estúdio das 7 figuras planas (mexa nas medidas e veja a fórmula e o cálculo ao vivo, com malha e comparação visual que mostra por que cada fórmula funciona) e Arena com 10 desafios em 3 níveis: básico, pegadinhas (lado inclinado e diâmetro) e avançado (conversão de unidades, medida que falta e problemas do dia a dia). Feedback que explica o erro, XP, combo, medalhas e diagnóstico por figura.",
