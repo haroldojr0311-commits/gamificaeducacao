@@ -404,7 +404,10 @@
 .faixa-nov .nov-jogo:hover{color:var(--roxo)}
 .faixa-nov .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .faixa-nov .ctrl a{font-weight:700}
-.barra-filtros{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:4px 0 8px}
+.barra-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;align-items:end;margin:4px 0 8px}
+.barra-filtros .campo-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.barra-filtros .campo-f select{width:100%}
+.barra-filtros > button{justify-self:start;min-height:44px}
 .barra-filtros .rot{font-weight:800;font-size:14px;color:#64748b}
 .barra-filtros select{font:inherit;font-weight:700;font-size:15px;padding:8px 10px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:inherit;min-height:44px;max-width:100%}
 .barra-filtros select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
@@ -1620,7 +1623,7 @@ function barraFiltros(qual){
   }));
   selEtapa.value = filtroNivel;
   selEtapa.onchange = function(){ filtroNivel = selEtapa.value; filtroConteudo = 'todos'; desenharJogos(qual); };
-  var linha = [el('label', {class:'rot', 'for':'selEtapa'}, 'Etapa'), selEtapa];
+  var linha = [el('div', {class:'campo-f'}, el('label', {class:'rot', 'for':'selEtapa'}, 'Etapa'), selEtapa)];
   if(true){
     var dentro = base.filter(function(id){ return filtroNivel === 'todos' || nivelDe(id).indexOf(filtroNivel) >= 0; });
     var conts = {};
@@ -1635,7 +1638,7 @@ function barraFiltros(qual){
     })));
     selCont.value = filtroConteudo;
     selCont.onchange = function(){ filtroConteudo = selCont.value; desenharJogos(qual); };
-    linha.push(el('label', {class:'rot', 'for':'selConteudo'}, qual === 'ferramentas' ? 'Para quê' : 'Conteúdo'), selCont);
+    linha.push(el('div', {class:'campo-f'}, el('label', {class:'rot', 'for':'selConteudo'}, qual === 'ferramentas' ? 'Para quê' : 'Conteúdo'), selCont));
   }
   var ativo = filtroNivel !== 'todos' || filtroConteudo !== 'todos';
   if(ativo) linha.push(el('button', {type:'button', class:'sec peq', onclick: function(){ filtroNivel = 'todos'; filtroConteudo = 'todos'; desenharJogos(qual); }}, '✕ Limpar filtros'));
@@ -2094,7 +2097,7 @@ function desenharAtribuir(){
   function sel(id, rotulo, opcoes, valor, aoMudar){
     var s = el('select', {id:id, 'aria-label':rotulo}, opcoes.map(function(o){ return el('option', {value:o[0]}, o[1]); }));
     s.value = valor; s.onchange = function(){ aoMudar(s.value); };
-    return [el('label', {class:'rot', 'for':id}, rotulo), s];
+    return [el('div', {class:'campo-f'}, el('label', {class:'rot', 'for':id}, rotulo), s)];
   }
   var filtrosBox = el('div', {class:'barra-filtros', role:'group', 'aria-label':'Filtros'});
   function filtrar(){
