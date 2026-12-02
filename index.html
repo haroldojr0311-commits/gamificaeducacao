@@ -1216,7 +1216,7 @@ function desenharLogin(aviso){
   var av = document.getElementById('aviso-venc'); if(av) av.remove();
   abasBox.hidden = true; usuarioBox.replaceChildren();
   var login = el('input', {type:'text', id:'login', autocomplete:'username', autocapitalize:'none', spellcheck:'false', placeholder:'Seu login ou e-mail', required:'required'});
-  var senha = el('input', {type:'password', id:'senha', autocomplete:'current-password', placeholder:'Sua senha', required:'required'});
+  var senha = el('input', {type:'password', id:'senha', autocomplete:'current-password', autocapitalize:'none', autocorrect:'off', spellcheck:'false',  placeholder:'Sua senha', required:'required'});
   var olho = el('button', {type:'button', class:'olho', 'aria-label':'Mostrar senha', onclick: function(){ senha.type = senha.type === 'password' ? 'text' : 'password'; }}, '👁');
   var caixa = el('div');
   var botao = el('button', {type:'submit', class:'grande', style:'width:100%;margin-top:14px'}, '🚀 Entrar');
@@ -1231,7 +1231,7 @@ function desenharLogin(aviso){
   var form = el('form', {onsubmit: async function(ev){
     ev.preventDefault(); caixa.replaceChildren(); botao.disabled = true; botao.textContent = 'Entrando…';
     try{
-      var r = await sb.auth.signInWithPassword({email: emailDe(login.value), password: senha.value});
+      var r = await sb.auth.signInWithPassword({email: emailDe(login.value), password: senha.value.trim()});
       if(r.error) throw r.error;
       sessao = r.data.session;
       var sid = novoSid();
@@ -2686,7 +2686,7 @@ function cartaoItens(){
 function desenharAdmin(){
   var nome = el('input', {type:'text', id:'cNome', maxlength:'80', placeholder:'Ex.: Maria da Silva'});
   var login = el('input', {type:'text', id:'cLogin', maxlength:'80', autocapitalize:'none', spellcheck:'false', placeholder:'Ex.: maria.silva'});
-  var senha = el('input', {type:'text', id:'cSenha', maxlength:'60', value: gerarSenha()});
+  var senha = el('input', {type:'text', id:'cSenha', maxlength:'60', autocapitalize:'none', autocorrect:'off', spellcheck:'false', autocomplete:'off', value: gerarSenha()});
   var validade = el('input', {type:'date', id:'cVal'});
   var obs = el('input', {type:'text', id:'cObs', maxlength:'300', placeholder:'Ex.: pagou via Pix em 26/10 (opcional)'});
   var valorNovo = el('input', {type:'number', id:'cValor', min:'0', step:'0.01', placeholder:'Ex.: 49,90'});
@@ -2700,7 +2700,7 @@ function desenharAdmin(){
   login.addEventListener('input', function(){ login.dataset.mexeu = '1'; });
   var form = el('form', {onsubmit: async function(ev){
     ev.preventDefault(); aviso.replaceChildren(); botao.disabled = true;
-    var corpo = {acao:'criar', nome: nome.value.trim(), login: login.value.trim().toLowerCase(), senha: senha.value, validade: validade.value || null, papel: tipo.value};
+    var corpo = {acao:'criar', nome: nome.value.trim(), login: login.value.trim().toLowerCase(), senha: senha.value.trim(), validade: validade.value || null, papel: tipo.value};
     var r = await chamarFuncao('admin-contas', corpo);
     var d = await r.json().catch(function(){ return {}; });
     botao.disabled = false;
@@ -2770,7 +2770,7 @@ function cartaoConta(c){
     var o = el('input', {type:'text', value: c.observacao || '', maxlength:'300'});
     var vl = el('input', {type:'number', min:'0', step:'0.01', value: c.valor_pago != null ? String(c.valor_pago) : ''});
     var lg = el('input', {type:'text', value: loginMostrado || '', maxlength:'80', autocapitalize:'none', spellcheck:'false'});
-    var sn = el('input', {type:'text', maxlength:'60', autocomplete:'off', placeholder:'Deixe vazio para manter a atual'});
+    var sn = el('input', {type:'text', maxlength:'60', autocomplete:'off', autocapitalize:'none', autocorrect:'off', spellcheck:'false', placeholder:'Deixe vazio para manter a atual'});
     var tp = el('select', {disabled: eu ? 'disabled' : null}, el('option', {value:'assinante'}, '👤 Professor (assinante)'), el('option', {value:'admin'}, '🛡️ Administrador'));
     tp.value = c.papel === 'admin' ? 'admin' : 'assinante';
     extra.replaceChildren(el('div', {class:'editar-conta'},
@@ -2783,7 +2783,7 @@ function cartaoConta(c){
       el('div', {class:'linha', style:'margin-top:10px'},
         el('button', {class:'peq', onclick: async function(){
           var erro = function(t){ extra.querySelector('.editar-conta').append(msg('erro', t)); };
-          var novoLogin = lg.value.trim().toLowerCase(), novaSenha = sn.value;
+          var novoLogin = lg.value.trim().toLowerCase(), novaSenha = sn.value.trim();
           if(novaSenha && novaSenha.length < 6){ erro('A senha precisa ter pelo menos 6 caracteres.'); return; }
           async function fn(corpo){ var r = await chamarFuncao('admin-contas', corpo); var d = await r.json().catch(function(){ return {}; }); if(!r.ok){ erro(d.erro || 'Não foi possível salvar.'); return false; } return true; }
           if(novoLogin && novoLogin !== (loginMostrado || '').toLowerCase() && !(await fn({acao:'login', id: c.id, login: novoLogin}))) return;
@@ -2803,7 +2803,7 @@ function cartaoConta(c){
   }}, '✏️ Editar'));
   /* Compartilhar: mensagem pronta (WhatsApp, copiar, link e QR Code). A senha não fica guardada no sistema; digite a que a pessoa usa ou gere uma nova. */
   botoes.push(el('button', {class:'peq', onclick: function(){
-    var campoSenha = el('input', {type:'text', maxlength:'60', placeholder:'Digite a senha desta pessoa (opcional)', autocomplete:'off', style:'flex:1;min-width:200px'});
+    var campoSenha = el('input', {type:'text', maxlength:'60', autocapitalize:'none', autocorrect:'off', spellcheck:'false', placeholder:'Digite a senha desta pessoa (opcional)', autocomplete:'off', style:'flex:1;min-width:200px'});
     var saida = el('div', {style:'margin-top:10px'});
     function montar(){
       var sn = campoSenha.value.trim();
