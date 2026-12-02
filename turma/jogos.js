@@ -171,6 +171,16 @@ window.JOGOS = {
     emoji: "📐", cor: "coral",
     conteudo: "Geometria"
   },
+  "parque-das-formas-areas": {
+    bncc: ["EF07MA31", "EF07MA32", "EF07MA33", "EF08MA19"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Parque das Formas: Áreas de Figuras Planas",
+    tema: "Áreas de figuras planas",
+    desc: "Estúdio com 7 figuras (quadrado, retângulo, triângulo, paralelogramo, trapézio, losango e círculo): mexa nas medidas e veja a fórmula e o cálculo ao vivo, com malha de quadradinhos e comparação visual que mostra por que cada fórmula funciona. Arena com 10 desafios em 3 níveis (básico, pegadinhas e avançado com conversão de unidades e medida que falta), feedback que explica o erro do aluno, combo, XP, medalhas e diagnóstico por figura.",
+    emoji: "🎡", cor: "amarelo",
+    conteudo: "Geometria",
+    tipo: "simulador"
+  },
   "sete-leis-fundamentais": {
     bncc: ["EF07MA04", "EF08MA02", "EF09MA03"],
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
