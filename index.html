@@ -85,6 +85,19 @@
   button:hover{transform:translateY(-1px)}
   button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--marca-borda)}
   button.sec{background:var(--cartao);border-color:var(--linha);color:var(--tinta);box-shadow:none}
+  .cx-fundo{position:fixed;inset:0;background:rgba(29,43,83,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999;animation:cxF .18s ease}
+  .cx-caixa{background:var(--cartao);border-radius:18px;max-width:420px;width:100%;padding:24px 22px 20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);text-align:center;animation:cxS .22s ease}
+  .cx-caixa .cx-ico{font-size:46px;line-height:1}
+  .cx-caixa h3{font-family:var(--f-display);margin:10px 0 6px;color:var(--tinta);font-size:1.3rem}
+  .cx-caixa p{color:var(--tinta2);margin:0 0 18px;line-height:1.45}
+  .cx-caixa .cx-nome{display:block;font-weight:800;color:var(--tinta);margin:4px 0}
+  .cx-bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cx-bts button{min-width:130px}
+  .cx-bts button.cx-del{background:var(--coral);border-color:var(--coral);color:#fff}
+  .cx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--verde);color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);z-index:10000;max-width:92vw;text-align:center;animation:cxS .25s ease}
+  @keyframes cxF{from{opacity:0}to{opacity:1}}
+  @keyframes cxS{from{opacity:0;transform:translate(var(--tx,0),12px) scale(.97)}to{opacity:1;transform:translate(var(--tx,0),0)}}
+  .cx-toast{--tx:-50%}
   button.perigo{background:transparent;border-color:var(--coral);color:var(--coral);box-shadow:none}
   button.peq{padding:7px 12px;font-size:.9rem;border-radius:10px}
   button.grande{padding:13px 22px;font-size:1.08rem}
@@ -677,6 +690,29 @@ function projetarLousa(a){
   ajustar(); requestAnimationFrame(ajustar);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
   if(tela.requestFullscreen) tela.requestFullscreen().catch(function(){});
+}
+function confirmarExclusao(nome){
+  return new Promise(function(ok){
+    var fundo = el('div', {class:'cx-fundo', role:'dialog', 'aria-modal':'true'});
+    function fechar(v){ fundo.remove(); document.removeEventListener('keydown', tecla); ok(v); }
+    function tecla(e){ if(e.key === 'Escape') fechar(false); }
+    var bNao = el('button', {class:'sec', onclick: function(){ fechar(false); }}, 'Cancelar');
+    var bSim = el('button', {class:'cx-del', onclick: function(){ fechar(true); }}, '🗑 Sim, excluir');
+    fundo.appendChild(el('div', {class:'cx-caixa'},
+      el('div', {class:'cx-ico'}, '⚠️'),
+      el('h3', {}, 'Excluir esta atividade?'),
+      el('p', {}, 'Você quer mesmo excluir a atividade', el('span', {class:'cx-nome'}, '“' + nome + '”'), 'e todas as notas dela? Isso não pode ser desfeito.'),
+      el('div', {class:'cx-bts'}, bNao, bSim)));
+    fundo.addEventListener('click', function(e){ if(e.target === fundo) fechar(false); });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(fundo); bNao.focus();
+  });
+}
+function avisoRapido(texto, erro){
+  var t = el('div', {class:'cx-toast', role:'status'}, texto);
+  if(erro) t.style.background = 'var(--coral)';
+  document.body.appendChild(t);
+  setTimeout(function(){ t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function(){ t.remove(); }, 450); }, 3500);
 }
 function msg(tipo, texto){ return el('div', {class:'msg ' + tipo, role:'alert'}, texto); }
 function corDe(id){ var j = window.JOGOS[id]; return '--n:var(--n-' + ((j && j.cor) || 'amarelo') + ')'; }
@@ -2213,9 +2249,11 @@ function cartaoAtividade(a){
           if(!r.error){ await carregarAtividades(); desenharTurmas(); }
         }}, a.ativa ? '⏸ Encerrar' : '▶ Reabrir'),
         el('button', {class:'peq perigo', onclick: async function(){
-          if(!window.confirm('Excluir "' + a.titulo + '" e todas as notas dela? Isso não pode ser desfeito.')) return;
+          if(!(await confirmarExclusao(a.titulo))) return;
           var r = await sb.from('atividades').delete().eq('id', a.id);
-          if(!r.error){ if(abertaId === a.id) abertaId = null; await carregarAtividades(); desenharTurmas(); }
+          if(r.error){ avisoRapido('Não foi possível excluir “' + a.titulo + '”. Tente de novo.', true); return; }
+          if(abertaId === a.id) abertaId = null; await carregarAtividades(); desenharTurmas();
+          avisoRapido('✅ A atividade “' + a.titulo + '” foi excluída.');
         }}, '🗑 Excluir'))));
 }
 
