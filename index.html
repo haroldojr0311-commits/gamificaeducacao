@@ -600,8 +600,8 @@ function fmtDia(d){ if(!d) return ''; var p = String(d).split('-'); return p[2] 
 function hojeISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function slug(t){ return (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase() || 'relatorio'; }
 /* Link curto da tarefa: gamificaeducacao.com.br/CODIGO (o 404.html redireciona para a página do aluno) */
-var DOMINIO = 'gamificaeducacao.com.br';
-function linkDe(a){ var h = location.hostname; return (/(^|\.)gamificaeducacao\.com\.br$/.test(h) ? 'https://' + DOMINIO : location.origin) + '/' + String(a.codigo).toUpperCase(); }
+var DOMINIO_SITE = 'gamificaeducacao.com.br';
+function linkDe(a){ var h = location.hostname; return (/(^|\.)gamificaeducacao\.com\.br$/.test(h) ? 'https://' + DOMINIO_SITE : location.origin) + '/' + String(a.codigo).toUpperCase(); }
 function linkCurto(a){ return linkDe(a).replace(/^https?:\/\/(www\.)?/, ''); }
 /* Janela "Enviar aos alunos": link curto grande, copiar, WhatsApp, QR e modo lousa (tela cheia) */
 function enviarAtividade(a, nova){
