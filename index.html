@@ -2690,6 +2690,7 @@ function desenharAdmin(){
   var validade = el('input', {type:'date', id:'cVal'});
   var obs = el('input', {type:'text', id:'cObs', maxlength:'300', placeholder:'Ex.: pagou via Pix em 26/10 (opcional)'});
   var valorNovo = el('input', {type:'number', id:'cValor', min:'0', step:'0.01', placeholder:'Ex.: 49,90'});
+  var tipo = el('select', {id:'cTipo'}, el('option', {value:'assinante'}, '👤 Professor (assinante)'), el('option', {value:'admin'}, '🛡️ Administrador'));
   var aviso = el('div'), botao = el('button', {type:'submit', class:'grande'}, '➕ Criar conta');
   nome.addEventListener('input', function(){
     if(login.dataset.mexeu) return;
@@ -2699,7 +2700,7 @@ function desenharAdmin(){
   login.addEventListener('input', function(){ login.dataset.mexeu = '1'; });
   var form = el('form', {onsubmit: async function(ev){
     ev.preventDefault(); aviso.replaceChildren(); botao.disabled = true;
-    var corpo = {acao:'criar', nome: nome.value.trim(), login: login.value.trim().toLowerCase(), senha: senha.value, validade: validade.value || null};
+    var corpo = {acao:'criar', nome: nome.value.trim(), login: login.value.trim().toLowerCase(), senha: senha.value, validade: validade.value || null, papel: tipo.value};
     var r = await chamarFuncao('admin-contas', corpo);
     var d = await r.json().catch(function(){ return {}; });
     botao.disabled = false;
@@ -2722,6 +2723,7 @@ function desenharAdmin(){
         el('button', {type:'button', class:'peq sec', onclick: function(){ senha.value = gerarSenha(); }, title:'Gerar outra senha'}, '🎲'))),
       el('div', {}, el('label', {for:'cVal'}, 'Acesso válido até (opcional)'), validade)),
     el('div', {class:'duas'}, el('div', {}, el('label', {for:'cObs'}, 'Observação (só você vê)'), obs), el('div', {}, el('label', {for:'cValor'}, 'Valor pago (R$, opcional)'), valorNovo)),
+    el('div', {class:'duas'}, el('div', {}, el('label', {for:'cTipo'}, 'Tipo de conta'), tipo), el('div')),
     el('div', {style:'margin-top:14px'}, botao), aviso);
 
   var lista = contas.filter(function(c){
@@ -2736,8 +2738,10 @@ function desenharAdmin(){
   }, id:'buscaC'});
 
   app.replaceChildren(
-    cartaoVisitas(), cartaoDepoimentos(), cartaoAvisos(), cartaoItens(),
-    el('div', {class:'card'}, el('h2', {}, '👥 Contas'),
+    el('div', {class:'card'}, el('h2', {}, '➕ Criar usuário (login e senha)'),
+      el('p', {class:'sub'}, 'Escolha o login e a senha e envie para a pessoa. Para mudar login ou senha de quem já tem conta, use ✏️ Editar na lista abaixo.'), form),
+    el('div', {id:'entrega'}),
+    el('div', {class:'card'}, el('h2', {}, '👥 Usuários e contas'),
       contas.erro ? msg('erro', 'Erro ao carregar: ' + contas.erro) : null,
       el('div', {class:'resumo'},
         el('div', {}, el('b', {}, contas.length), 'contas'),
@@ -2747,8 +2751,7 @@ function desenharAdmin(){
       el('div', {class:'linha', style:'margin-bottom:12px'}, busca,
         el('button', {class:'peq sec', onclick: async function(){ await carregarContas(); desenharAdmin(); }}, '🔄 Atualizar')),
       lista.length ? el('div', {class:'contas'}, lista.map(cartaoConta)) : el('p', {class:'vazio'}, 'Nenhuma conta encontrada.')),
-    el('div', {class:'card'}, el('h2', {}, '➕ Nova conta para quem comprou'),
-      el('p', {class:'sub'}, 'Crie o login e a senha e envie para a pessoa. Cada login funciona em um aparelho por vez.'), form, el('div', {id:'entrega'})));
+    cartaoVisitas(), cartaoDepoimentos(), cartaoAvisos(), cartaoItens());
 }
 function cartaoConta(c){
   var s = situacao(c), eu = c.id === sessao.user.id, extra = el('div');
@@ -2766,14 +2769,35 @@ function cartaoConta(c){
     var v = el('input', {type:'date', value: c.validade || ''});
     var o = el('input', {type:'text', value: c.observacao || '', maxlength:'300'});
     var vl = el('input', {type:'number', min:'0', step:'0.01', value: c.valor_pago != null ? String(c.valor_pago) : ''});
+    var lg = el('input', {type:'text', value: loginMostrado || '', maxlength:'80', autocapitalize:'none', spellcheck:'false'});
+    var sn = el('input', {type:'text', maxlength:'60', autocomplete:'off', placeholder:'Deixe vazio para manter a atual'});
+    var tp = el('select', {disabled: eu ? 'disabled' : null}, el('option', {value:'assinante'}, '👤 Professor (assinante)'), el('option', {value:'admin'}, '🛡️ Administrador'));
+    tp.value = c.papel === 'admin' ? 'admin' : 'assinante';
     extra.replaceChildren(el('div', {class:'editar-conta'},
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Nome'), n), el('div', {}, el('label', {}, 'Acesso válido até (vazio = sem prazo)'), v)),
+      el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Login'), lg),
+        el('div', {}, el('label', {}, 'Nova senha (mín. 6 caracteres)'), el('div', {class:'linha', style:'flex-wrap:nowrap'}, sn,
+          el('button', {type:'button', class:'peq sec', title:'Gerar senha', onclick: function(){ sn.value = gerarSenha(); }}, '🎲')))),
+      el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Tipo de conta'), tp), el('div')),
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Observação'), o), el('div', {}, el('label', {}, 'Valor pago (R$)'), vl)),
       el('div', {class:'linha', style:'margin-top:10px'},
         el('button', {class:'peq', onclick: async function(){
+          var erro = function(t){ extra.querySelector('.editar-conta').append(msg('erro', t)); };
+          var novoLogin = lg.value.trim().toLowerCase(), novaSenha = sn.value;
+          if(novaSenha && novaSenha.length < 6){ erro('A senha precisa ter pelo menos 6 caracteres.'); return; }
+          async function fn(corpo){ var r = await chamarFuncao('admin-contas', corpo); var d = await r.json().catch(function(){ return {}; }); if(!r.ok){ erro(d.erro || 'Não foi possível salvar.'); return false; } return true; }
+          if(novoLogin && novoLogin !== (loginMostrado || '').toLowerCase() && !(await fn({acao:'login', id: c.id, login: novoLogin}))) return;
+          if(novaSenha && !(await fn({acao:'senha', id: c.id, senha: novaSenha}))) return;
+          if(!eu && tp.value !== (c.papel === 'admin' ? 'admin' : 'assinante') && !(await fn({acao:'papel', id: c.id, papel: tp.value}))) return;
           var rv = await sb.rpc('admin_definir_valor', {p_id: c.id, p_valor: vl.value === '' ? null : Number(vl.value)});
-          if(rv.error){ extra.replaceChildren(msg('erro', rv.error.message)); return; }
-          atualizar({p_nome: n.value.trim() || c.nome, p_validade: v.value || null, p_observacao: o.value});
+          if(rv.error){ erro(rv.error.message); return; }
+          var ok = await atualizar({p_nome: n.value.trim() || c.nome, p_validade: v.value || null, p_observacao: o.value});
+          if(ok && (novaSenha || novoLogin !== (loginMostrado || '').toLowerCase())){
+            var area = document.getElementById('entrega');
+            var lgFinal = novoLogin || loginMostrado;
+            var texto = 'Seus dados de acesso ao Gamifica Educação foram atualizados:\n👤 Login: ' + lgFinal + (novaSenha ? '\n🔑 Senha: ' + novaSenha : '');
+            if(area){ area.replaceChildren(msg('ok', '✅ Conta de ' + (n.value.trim() || c.nome) + ' atualizada. Envie os dados novos:'), blocoEntrega(texto, lgFinal, novaSenha)); area.scrollIntoView({behavior:'smooth', block:'center'}); }
+          }
         }}, '💾 Salvar'),
         el('button', {class:'peq sec', onclick: function(){ extra.replaceChildren(); }}, 'Cancelar'))));
   }}, '✏️ Editar'));
