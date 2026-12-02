@@ -789,6 +789,14 @@ window.JOGOS = {
     emoji: "🧊", cor: "azul", ferramenta: false,
     tipo: "simulador", conteudo: "Geometria espacial"
   },
+  "ilha-tesouros-matematicos": {
+    nivel: ["Fundamental 1", "Fundamental 2"],
+    bncc: ["EF03MA06", "EF03MA07", "EF03MA08", "EF04MA03"],
+    nome: "Aventura na Ilha dos Tesouros Matemáticos",
+    tema: "Problemas das 4 operações",
+    desc: "Situações do dia a dia com adição, subtração, multiplicação e divisão: 8 praias com desenhos para contar, dica, leitura em voz alta e explicação de cada erro, e o Desafio do Baú com resposta digitada. 3 níveis, estrelas, alto contraste e resolução com conta armada.",
+    emoji: "🏝️", cor: "verde", ferramenta: false, conteudo: "Números e operações"
+  },
   "lojinha-troco": {
     nivel: ["Fundamental 1", "Fundamental 2"],
     bncc: ["EF02MA20", "EF03MA24", "EF05MA07"],
