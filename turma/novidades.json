@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-02",
+    "hora": "12:14",
+    "titulo": "Novo: Detetive da Parábola",
+    "texto": "Jogo para descobrir a lei da função f(x) = ax² + bx + c olhando o gráfico. São 4 aulas guiadas: o c pelo corte no eixo y, o a pela boca e pelo degrau do vértice, e o b trocando um ponto na fórmula. Depois vêm a prática em 3 níveis, com roteiro passo a passo, dicas e resolução comentada, e o Desafio Final com 6 gráficos e nota para a turma.",
+    "link": "/catalogo/detetive-da-parabola.html",
+    "jogo": "detetive-da-parabola"
+  },
+  {
+    "data": "2026-12-02",
     "hora": "11:08",
     "titulo": "Parque das Formas: Estúdio melhorado",
     "texto": "Agora as figuras crescem e diminuem de verdade ao mudar as medidas. Novos tipos: triângulo equilátero e triângulo retângulo, trapézio retângulo. O círculo mostra também o diâmetro (d = 2 · r) e as diagonais do losango ficaram bem mais fáceis de ler.",

@@ -209,6 +209,15 @@ window.JOGOS = {
     emoji: "📊", cor: "amarelo",
     conteudo: "Estatística e probabilidade"
   },
+  "detetive-da-parabola": {
+    bncc: ["EM13MAT402", "EM13MAT503"],
+    nivel: ["Ensino Médio", "Superior"],
+    nome: "Detetive da Parábola",
+    tema: "Função do 2º grau",
+    desc: "Do gráfico à lei da função f(x) = ax² + bx + c: 4 aulas guiadas (c pelo corte no eixo y, a pela boca e pelo degrau do vértice, b trocando um ponto na fórmula), prática em 3 níveis com roteiro passo a passo, dicas e resolução comentada, e Desafio Final com 6 gráficos e nota de 0 a 10.",
+    emoji: "🔎", cor: "lilas",
+    conteudo: "Funções e trigonometria"
+  },
   "laboratorio-de-funcoes": {
     bncc: ["EM13MAT302", "EM13MAT402", "EM13MAT503"],
     nivel: ["Ensino Médio", "Superior"],
