@@ -214,7 +214,7 @@ window.JOGOS = {
     nivel: ["Ensino Médio", "Superior"],
     nome: "Detetive da Parábola",
     tema: "Função do 2º grau",
-    desc: "Do gráfico à lei da função f(x) = ax² + bx + c: 4 aulas guiadas (c pelo corte no eixo y, a pela boca e pelo degrau do vértice, b trocando um ponto na fórmula), prática em 3 níveis com roteiro passo a passo, dicas e resolução comentada, e Desafio Final com 6 gráficos e nota de 0 a 10.",
+    desc: "Olhe o gráfico e responda: onde a parábola corta o eixo y (c), para onde abre a boca e quanto sobe no degrau do vértice (a) e quanto vale o b trocando um ponto na fórmula. São 6 gráficos com 3 perguntas cada, alternativas para clicar, explicação de cada erro e nota de 0 a 10.",
     emoji: "🔎", cor: "lilas",
     conteudo: "Funções e trigonometria"
   },
