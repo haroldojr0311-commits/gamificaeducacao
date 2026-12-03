@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-03",
+    "hora": "12:51",
+    "titulo": "Novo: Missão PEFM-SP – Desafio FGV Arte",
+    "texto": "Game para professores de Arte do concurso SEDUC-SP 2026 (banca FGV): 55 questões inéditas nos 5 eixos do edital, com diagramas, Autópsia do Distrator, simulado de 20 questões, Ateliê com selos, Laboratório Cultura do Erro, Desafio Relâmpago e relatório CSV.",
+    "link": "/catalogo/missao-pefm-arte.html",
+    "jogo": "missao-pefm-arte"
+  },
+  {
     "data": "2026-12-02",
     "hora": "15:10",
     "titulo": "Botão Voltar dentro dos jogos",

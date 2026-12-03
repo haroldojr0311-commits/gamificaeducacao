@@ -6,6 +6,14 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "missao-pefm-arte": {
+    nivel: ["Superior"],
+    nome: "Missão PEFM-SP: Desafio FGV Arte",
+    tema: "Concurso SEDUC-SP 2026 · PEFM Arte",
+    desc: "Game para professores de Arte estudarem as 20 questões específicas (Bloco II) do concurso SEDUC-SP (Edital 01/2026, banca FGV): 55 questões inéditas nos 5 eixos do edital (Artes Visuais, Dança, Música, Teatro e Sistema das Artes/Pedagogia), com diagramas (círculo cromático, kinesfera, palcos, ondas sonoras, partitura gráfica, Abordagem Triangular) e Autópsia do Distrator. Simulado de 20 questões com cronômetro e marcação de revisão, Ateliê com 5 selos, Laboratório Cultura do Erro, Desafio Relâmpago com combo e painel com radar e relatório CSV.",
+    emoji: "🎨", cor: "laranja",
+    conteudo: "Formação docente e concursos"
+  },
   "missao-fgv-ciencias-see-sp": {
     nivel: ["Superior"],
     nome: "Missão FGV Ciências: Trilha SEE-SP 2026",
