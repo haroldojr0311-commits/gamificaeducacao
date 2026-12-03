@@ -1747,10 +1747,22 @@ async function compartilharJogo(id, caixa){
     var url = new URL('turma/compartilhado.html?l=' + d.token, location.href).href;
     caixa.innerHTML = '';
     caixa.append(el('p', {style:'margin:0 0 4px'}, '🔗 Link de teste: vale 1 hora a partir de quando a pessoa abrir. Nesse prazo ela não precisa de login.'));
-    await compartilharLink(url, 'Gamifica Educação: teste de jogo', 'Teste este jogo por 1 hora, sem login.',
+    var j = (window.JOGOS || {})[id] || {};
+    var tipoNome = j.tipo === 'simulador' ? 'simulador' : (j.tipo === 'ferramenta' || j.ferramenta) ? 'ferramenta' : 'jogo';
+    var msg = (j.emoji ? j.emoji + ' ' : '') + '*' + (j.nome || 'Gamifica Educação') + '*' + (j.tema ? '\n' + j.tema : '') +
+      (j.desc ? '\n\n' + j.desc : '') +
+      '\n\n🔗 Link de teste do ' + tipoNome + ': vale 1 hora a partir da primeira vez que você abrir, sem precisar de login.' +
+      '\n\nGamifica Educação · jogos, simuladores e ferramentas para aprender de forma lúdica.';
+    await compartilharLink(url, (j.nome || 'Gamifica Educação') + ': link de teste', msg,
       function(painel){
         caixa.append(painel);
       });
+    caixa.append(el('button', {class:'sec peq', style:'margin:4px 0', onclick: function(){
+      var tudo = msg + '\n' + url, b = this;
+      var ok = function(){ b.textContent = '✅ Mensagem copiada'; };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tudo).then(ok).catch(function(){ prompt('Copie a mensagem:', tudo); });
+      else prompt('Copie a mensagem:', tudo);
+    }}, '📋 Copiar mensagem com descrição e link'));
   }catch(e){
     caixa.innerHTML = '';
     caixa.append(el('p', {style:'margin:0;color:#dc2626'}, '😕 ' + (e.message || 'Não consegui gerar o link.')));
