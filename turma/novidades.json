@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "17:54",
+    "titulo": "Novo: Ponto de Encontro, sistemas lineares",
+    "texto": "Game de sistemas lineares 2×2 com explicação interativa e trilha de 6 níveis, do básico ao avançado (verificar solução, gráfico, substituição, adição e classificação). No fim, um desafio com problemas no estilo Saeb, SARESP, Prova Paulista e Enem, com resolução comentada.",
+    "link": "/catalogo/sistemas-lineares.html",
+    "jogo": "sistemas-lineares"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "17:14",
     "titulo": "Elevador dos Inteiros 3D: novo visual",
     "texto": "O jogo ganhou tela de game: prédio de frente com os números pintados em cada andar, botoeira de elevador de verdade (maior em cima, negativos embaixo, como no prédio) e resposta dentro do cartão da pergunta, sem tampar a cena. Também ficou melhor no celular.",

@@ -600,6 +600,14 @@ window.JOGOS = {
     desc: "Jogo de Torre de Hanói em 3D, com a história da lenda, a matemática por trás (recursão e 2ⁿ − 1), gráfico e desafios com pontuação.",
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
+  "sistemas-lineares": {
+    bncc: ["EF08MA08", "EM13MAT301"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Ponto de Encontro: Sistemas Lineares",
+    tema: "Sistemas lineares 2×2",
+    desc: "Duas retas, duas equações: a solução é o ponto de encontro. Explicação interativa (equação, sistema, gráfico, substituição, adição e classificação) e trilha de 6 níveis do básico ao avançado: é solução?, encontro no gráfico, substituição, adição direta, adição com multiplicação e SPD/SPI/SI. Desafio final com problemas no estilo Saeb, SARESP, Prova Paulista e Enem, passo a passo em cada resposta, gráfico da solução, medalhas e atividade com gabarito.",
+    emoji: "🔀", cor: "coral", ferramenta: false, conteudo: "Álgebra"
+  },
   "elevador-inteiros": {
     bncc: ["EF07MA03", "EF07MA04"],
     nivel: ["Fundamental 2"],
