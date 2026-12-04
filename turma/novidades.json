@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "15:19",
+    "titulo": "Tangram 3D: peças com ímã",
+    "texto": "Agora, ao soltar uma peça perto do lugar certo da sombra, ela é puxada até o encaixe, como um ímã, com som de encaixe. Funciona também se a peça estiver meio girada.",
+    "link": "/catalogo/tangram-3d.html",
+    "jogo": "tangram-3d"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "15:17",
     "titulo": "Novo: InvestCity 2.5D",
     "texto": "Banco Imobiliário de Educação Financeira: compre imóveis que dão renda, resista às compras por impulso, monte a Reserva com juros compostos e escape do golpe do Pix. Desafios de porcentagem e juros com resolução, contra a CPU ou em dupla.",
