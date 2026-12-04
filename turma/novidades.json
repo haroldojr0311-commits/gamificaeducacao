@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "10:06",
+    "titulo": "Ranking: pontos como desempate e visíveis",
+    "texto": "A posição no ranking continua pela nota. Quando dois alunos empatam na nota, fica na frente quem fez mais pontos no jogo (antes era quem terminou primeiro). Os pontos agora aparecem na tabela de notas, no ranking ao vivo da TV, em “Jogando agora” e na planilha exportada."
+  },
+  {
+    "data": "2026-12-04",
     "hora": "10:00",
     "titulo": "Parque das Formas: prova diferente para cada aluno",
     "texto": "Banco de questões com números sorteados: cada aluno recebe uma prova diferente, sem questões repetidas na mesma partida e evitando as que ele já viu. As 7 figuras (quadrado, retângulo, triângulo, paralelogramo, trapézio, losango e círculo) aparecem em todos os níveis. O Nível 4 passou a ter 21 tipos de problema no estilo Saeb, SARESP, Provão Paulista e ENEM.",
