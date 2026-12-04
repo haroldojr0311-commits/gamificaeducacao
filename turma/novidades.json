@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "07:29",
+    "titulo": "Parque das Formas: novo Nível 4 · Resolução de problemas",
+    "texto": "Depois do Nível 3, a Arena ganhou problemas de áreas no estilo Saeb, SARESP, Provão Paulista e ENEM, em ordem do fácil ao difícil: terrenos, pisos e lajotas, pintura de parede, pizza, praça com chafariz, pipa e preço de terreno. Alternativas A a D, explicação de cada erro e resolução passo a passo.",
+    "link": "/catalogo/parque-das-formas-areas.html",
+    "jogo": "parque-das-formas-areas"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "07:17",
     "titulo": "Geometria agora separada em plana e espacial",
     "texto": "No filtro de conteúdo, a Geometria foi dividida em Geometria plana (figuras, áreas, ângulos, Pitágoras, plano cartesiano) e Geometria espacial (sólidos, volumes e planificações). O Parque das Formas agora aparece em Jogos › Geometria plana.",
