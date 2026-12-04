@@ -24,14 +24,14 @@ cont = {t: sum(1 for v in J.values() if tipo(v) == t) for t in NOME_TIPO}
 TOTAL = len(J)
 
 CSS = """
-:root{--chao:#f3f6fb;--q:rgba(47,91,170,.11);--tinta:#1d2b53;--tinta2:#55627f;--linha:#d9e1ee;--marca:#ffd23f;--azul:#2f63d6;--verde:#12865f;--fd:'Fredoka','Nunito',system-ui,sans-serif;--fc:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--chao:#f3f6fb;--q:rgba(47,91,170,.07);--tinta:#1d2b53;--tinta2:#55627f;--linha:#d9e1ee;--marca:#ffd23f;--azul:#2f63d6;--verde:#12865f;--fd:'Bricolage Grotesque','Nunito Sans',system-ui,sans-serif;--fc:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background-color:var(--chao);background-image:linear-gradient(var(--q) 1px,transparent 1px),linear-gradient(90deg,var(--q) 1px,transparent 1px);background-size:26px 26px;color:var(--tinta);font-family:var(--fc);font-size:17px;line-height:1.6}
-h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.2;margin:0 0 10px}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 10px}
 a{color:var(--azul)}
 .topo{background:linear-gradient(135deg,#1d2b53,#2f4aa0);color:#fff;padding:14px 16px}
 .topo .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topo a.marca{color:#fff;text-decoration:none;font-family:var(--fd);font-size:1.5rem;font-weight:700}.topo a.marca span{color:var(--marca)}
+.topo a.marca{color:#fff;text-decoration:none;font-family:'Fredoka',var(--fd);font-size:1.5rem;font-weight:600}.topo a.marca span{color:var(--marca)}
 .topo nav{display:flex;gap:6px;flex-wrap:wrap}
 .topo nav a{color:#fff;text-decoration:none;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:15px}
 .topo nav a.cta{background:var(--marca);color:#1d2b53}
@@ -145,7 +145,7 @@ def pagina(titulo, desc, corpo, caminho, extra_head='', absoluto=False):
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{imagem}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{imagem}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fredoka:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap">
 <style>{CSS}</style>
 {extra_head}
 </head>
@@ -237,7 +237,7 @@ filtros = ('<div class="filtros" id="fTipo">' + ''.join(f'<button type="button" 
            for t, n in [('todos', 'Todos'), ('jogo', '🎮 Jogos'), ('simulador', '🔬 Simuladores'), ('ferramenta', '🧰 Ferramentas')]) + '</div>'
            '<div class="filtros" id="fNivel">' + ''.join(f'<button type="button" data-n="{n}" aria-pressed="{"true" if n == "todos" else "false"}">{"Todos os níveis" if n == "todos" else n}</button>'
            for n in ['todos'] + NIVEIS) + '</div>')
-corpo = (f'<div class="card hero"><h1>Catálogo de aplicações</h1><p class="sub">Jogos, simuladores e ferramentas para usar em sala de aula, no projetor ou no celular dos alunos.</p>{numeros}<p style="margin-top:16px"><a class="bt" href="../#degustacao">⏱️ Degustação grátis · 10 min</a><a class="bt sec" href="../novidades.html">🆕 Novidades</a></p></div>'
+corpo = (f'<div class="card hero"><h1>Catálogo de aplicações</h1><p class="sub">Jogos, simuladores e ferramentas para usar em sala de aula, no projetor ou no celular dos alunos.</p>{numeros}<p style="margin-top:16px"><a class="bt" href="../#degustacao">Degustação grátis · 10 min</a><a class="bt sec" href="../novidades.html">Novidades</a></p></div>'
          '<div class="card" id="demos"><h2>▶️ Demonstrações grátis</h2><p class="sub">Sem cadastro: jogue até 5 minutos por dia em cada um destes jogos. Quer conhecer tudo? A <a href="../#degustacao">degustação grátis</a> libera todas as atividades por 10 minutos.</p><p>' + ''.join(f'<a class="bt" href="../demo/{d}.html">▶️ {e(J[d]["nome"])}</a>' for d in DEMOS) + '</p></div>'
          f'<div class="card"><form class="busca" role="search" onsubmit="return false"><label for="q" class="sr">Buscar atividade</label><input id="q" type="search" placeholder="Buscar: frações, porcentagem, quiz, EF06MA…" autocomplete="off" enterkeyhint="search"><button type="button" id="limpar" hidden>Limpar</button></form>{filtros}<p class="contagem" id="contagem" role="status" aria-live="polite">{TOTAL} atividades</p><div class="grade" id="grade">{"".join(cartao(k, v) for k, v in ordenados)}</div><div class="vazio" id="vazio" hidden><b>🔍</b>Nenhuma atividade encontrada. Tente outra palavra ou limpe os filtros.<p><button type="button" class="bt sec" id="limpar2">Limpar busca e filtros</button></p></div></div>'
          """<script>
