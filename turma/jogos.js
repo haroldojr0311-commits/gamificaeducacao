@@ -600,6 +600,14 @@ window.JOGOS = {
     desc: "Jogo de Torre de Hanói em 3D, com a história da lenda, a matemática por trás (recursão e 2ⁿ − 1), gráfico e desafios com pontuação.",
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
+  "investcity": {
+    bncc: ["EF07MA02", "EF09MA05", "EM13MAT203"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "InvestCity 2.5D",
+    tema: "Ativos, passivos e juros compostos",
+    desc: "Banco Imobiliário de Educação Financeira em tabuleiro 2.5D: compre e melhore imóveis (ativos), fuja das tentações (passivos), monte a Reserva que rende 5% por volta e enfrente golpes do Pix e imprevistos. 14 desafios de porcentagem e juros com resolução, contra a CPU ou em dupla, e desafio final com gabarito.",
+    emoji: "🏦", cor: "azul", ferramenta: false, conteudo: "Educação Financeira"
+  },
   "tangram-3d": {
     bncc: ["EF04MA21", "EF06MA07", "EF07MA32"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],

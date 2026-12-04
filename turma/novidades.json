@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "15:17",
+    "titulo": "Novo: InvestCity 2.5D",
+    "texto": "Banco Imobiliário de Educação Financeira: compre imóveis que dão renda, resista às compras por impulso, monte a Reserva com juros compostos e escape do golpe do Pix. Desafios de porcentagem e juros com resolução, contra a CPU ou em dupla.",
+    "link": "/catalogo/investcity.html",
+    "jogo": "investcity"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "14:56",
     "titulo": "Novo: Tangram 3D",
     "texto": "As 7 peças do Tangram em 3D: monte 11 figuras do fácil ao difícil, descubra quanto cada peça vale do quadrado (frações e áreas) e crie figuras livres. Funciona no celular, no tablet e no computador.",
