@@ -600,6 +600,14 @@ window.JOGOS = {
     desc: "Jogo de Torre de Hanói em 3D, com a história da lenda, a matemática por trás (recursão e 2ⁿ − 1), gráfico e desafios com pontuação.",
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
+  "laboratorio-medidas": {
+    bncc: ["EF05MA19", "EF06MA24"],
+    nivel: ["Fundamental 1", "Fundamental 2"],
+    nome: "Laboratório das Medidas",
+    tema: "Unidades de medida e conversões",
+    desc: "Três bancadas interativas: régua de 15 cm com lupa para medir em mm e cm, balança de dois pratos para equilibrar com pesos e jarra medidora de 2 L para encher até a medida certa. Em todas, a escada das unidades mostra degrau por degrau por que se multiplica ou divide por 10, 100 e 1 000. Desafio final com problemas no estilo Saeb, SARESP e Prova Paulista, resolução comentada, medalhas e atividade com gabarito.",
+    emoji: "⚖️", cor: "verde", ferramenta: false, conteudo: "Grandezas e medidas"
+  },
   "sistemas-lineares": {
     bncc: ["EF08MA08", "EM13MAT301"],
     nivel: ["Fundamental 2", "Ensino Médio"],
