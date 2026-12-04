@@ -600,6 +600,14 @@ window.JOGOS = {
     desc: "Jogo de Torre de Hanói em 3D, com a história da lenda, a matemática por trás (recursão e 2ⁿ − 1), gráfico e desafios com pontuação.",
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
+  "elevador-inteiros": {
+    bncc: ["EF07MA03", "EF07MA04"],
+    nivel: ["Fundamental 2"],
+    nome: "Elevador dos Inteiros 3D",
+    tema: "Números inteiros",
+    desc: "O prédio é uma reta numérica em pé: andares acima do térreo são positivos e os subsolos, negativos. Em 3D, o aluno aperta o botão do andar da resposta e vê o elevador subir e descer andar por andar. 4 fases e 20 viagens: localizar e comparar inteiros, somar e subtrair, regra de sinais (− (−4) = sobe 4) e problemas com duas viagens. Dicas, sequência de acertos, revisão dos erros e desafio no caderno com gabarito.",
+    emoji: "🛗", cor: "laranja", ferramenta: false, conteudo: "Números e operações"
+  },
   "investcity": {
     bncc: ["EF07MA02", "EF09MA05", "EM13MAT203"],
     nivel: ["Fundamental 2", "Ensino Médio"],

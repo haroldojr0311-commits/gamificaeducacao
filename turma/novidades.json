@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "16:40",
+    "titulo": "Novo: Elevador dos Inteiros 3D",
+    "texto": "Um prédio em 3D que é uma reta numérica em pé: positivos acima do térreo, negativos nos subsolos. O aluno aperta o botão do andar da resposta e vê o elevador contar andar por andar. 4 fases com 20 viagens, da localização dos inteiros à regra de sinais, com dicas, revisão dos erros e desafio com gabarito.",
+    "link": "/catalogo/elevador-inteiros.html",
+    "jogo": "elevador-inteiros"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "15:19",
     "titulo": "Tangram 3D: peças com ímã",
     "texto": "Agora, ao soltar uma peça perto do lugar certo da sombra, ela é puxada até o encaixe, como um ímã, com som de encaixe. Funciona também se a peça estiver meio girada.",
