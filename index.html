@@ -649,7 +649,7 @@ var ICONES = {
   doc:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z|M14 2v4a2 2 0 0 0 2 2h4|M16 13H8|M16 17H8|M10 9H8',
   trofeu:'M6 9H4.5a2.5 2.5 0 0 1 0-5H6|M18 9h1.5a2.5 2.5 0 0 0 0-5H18|M4 22h16|M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22|M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8|M18 2H6v7a6 6 0 0 0 12 0z',
   usuario:'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2|C:12,7,4', ampulheta:'M5 22h14|M5 2h14|M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22|M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2',
-  festa:'M20 6 9 17l-5-5', olho:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z|C:12,12,3'
+  link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7|M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', expandir:'M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M3 16v3a2 2 0 0 0 2 2h3|M16 21h3a2 2 0 0 0 2-2v-3', alerta:'m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3|M12 9v4|M12 17h.01', olho:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z|C:12,12,3'
 };
 function ico(nome, cls){
   var NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
@@ -688,19 +688,19 @@ function enviarAtividade(a, nova){
   fundo.addEventListener('click', function(ev){ if(ev.target === fundo) fechar(); });
   var qr = el('div', {style:'margin:10px auto 0'});
   try{ var cv = window.QRMini.canvas(link, 420); qr.append(el('img', {src: cv.toDataURL('image/png'), alt:'QR code da atividade', style:'width:190px;height:190px;image-rendering:pixelated'})); }catch(e){}
-  var bC = el('button', {class:'peq', type:'button'}, '📋 Copiar link'); bC.addEventListener('click', function(){ copiar(link, bC); });
-  var bM = el('button', {class:'peq sec', type:'button'}, '💬 Copiar mensagem'); bM.addEventListener('click', function(){ copiar(texto, bM); });
+  var bC = el('button', {class:'peq', type:'button'}, 'Copiar link'); bC.addEventListener('click', function(){ copiar(link, bC); });
+  var bM = el('button', {class:'peq sec', type:'button'}, 'Copiar mensagem'); bM.addEventListener('click', function(){ copiar(texto, bM); });
   var caixa = el('div', {class:'card', style:'max-width:560px;width:100%;margin:0;text-align:center;position:relative'},
     el('button', {type:'button', class:'peq sec', 'aria-label':'Fechar', style:'position:absolute;top:10px;right:10px', onclick: fechar}, '✕'),
-    el('h2', {style:'margin-top:4px'}, nova ? '✅ Atividade criada!' : '📤 Enviar aos alunos'),
+    el('h2', {style:'margin-top:4px'}, nova ? 'Atividade criada!' : 'Enviar aos alunos'),
     el('p', {class:'sub', style:'margin:0'}, j.emoji + ' ' + a.titulo + (a.turma ? ' · ' + a.turma : '')),
     el('p', {style:'margin:14px 0 4px;font-weight:800'}, 'Link para os alunos:'),
     el('div', {style:'font-family:var(--f-display);font-size:clamp(1.25rem,5vw,1.9rem);font-weight:700;background:#fff8d6;border:2px dashed var(--marca-borda);border-radius:14px;padding:10px;word-break:break-all;user-select:all'}, curto),
     qr,
     el('div', {class:'linha', style:'justify-content:center;margin-top:12px;flex-wrap:wrap'},
       bC, bM,
-      el('a', {class:'peq sec', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'text-decoration:none;display:inline-flex;align-items:center'}, '📲 WhatsApp'),
-      el('button', {class:'peq', type:'button', onclick: function(){ projetarLousa(a); }}, '📺 Mostrar na lousa')),
+      el('a', {class:'peq sec', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'text-decoration:none;display:inline-flex;align-items:center'}, 'WhatsApp'),
+      el('button', {class:'peq', type:'button', onclick: function(){ projetarLousa(a); }}, 'Mostrar na lousa')),
     el('p', {class:'sub2', style:'margin:12px 0 0'}, 'Os alunos digitam o link no navegador do celular (sem login) ou apontam a câmera para o QR code.'));
   fundo.append(caixa); document.body.append(fundo);
 }
@@ -732,7 +732,7 @@ function projetarLousa(a){
   try{ var cv = window.QRMini.canvas(link, 600); img = el('img', {src: cv.toDataURL('image/png'), alt:'QR code', style:'width:min(38vh,60vw);height:min(38vh,60vw);background:#fff;padding:12px;border-radius:16px;image-rendering:pixelated'}); }catch(e){}
   tela.append(
     btVoltar,
-    el('div', {style:'font-family:var(--f-display);font-size:clamp(1.3rem,3.5vw,2.6rem);font-weight:600'}, '📱 ' + a.titulo),
+    el('div', {style:'font-family:var(--f-display);font-size:clamp(1.3rem,3.5vw,2.6rem);font-weight:600'}, '' + a.titulo),
     el('div', {style:'font-size:clamp(1rem,2.2vw,1.6rem);opacity:.85'}, 'Abra o navegador do celular e digite:'),
     linkEl,
     img,
@@ -758,9 +758,9 @@ function confirmarExclusao(nome){
     function fechar(v){ fundo.remove(); document.removeEventListener('keydown', tecla); ok(v); }
     function tecla(e){ if(e.key === 'Escape') fechar(false); }
     var bNao = el('button', {class:'sec', onclick: function(){ fechar(false); }}, 'Cancelar');
-    var bSim = el('button', {class:'cx-del', onclick: function(){ fechar(true); }}, '🗑 Sim, excluir');
+    var bSim = el('button', {class:'cx-del', onclick: function(){ fechar(true); }}, 'Sim, excluir');
     fundo.appendChild(el('div', {class:'cx-caixa'},
-      el('div', {class:'cx-ico'}, '⚠️'),
+      el('div', {class:'cx-ico'}, ico('alerta')),
       el('h3', {}, 'Excluir esta atividade?'),
       el('p', {}, 'Você quer mesmo excluir a atividade', el('span', {class:'cx-nome'}, '“' + nome + '”'), 'e todas as notas dela? Isso não pode ser desfeito.'),
       el('div', {class:'cx-bts'}, bNao, bSim)));
@@ -784,7 +784,7 @@ function baixar(blob, nome){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
 function copiar(texto, botao){
-  function ok(){ var t = botao.textContent; botao.textContent = '✔ Copiado!'; setTimeout(function(){ botao.textContent = t; }, 1600); }
+  function ok(){ var t = botao.textContent; botao.textContent = 'Copiado!'; setTimeout(function(){ botao.textContent = t; }, 1600); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(texto).then(ok, function(){ window.prompt('Copie:', texto); });
   } else { window.prompt('Copie:', texto); }
@@ -844,11 +844,11 @@ async function chamarFuncao(nome, corpo){
 
 /* ---------- sessão única ---------- */
 var MOTIVOS = {
-  outro_aparelho: '🔒 Sua conta foi aberta em outro aparelho, então esta tela foi desconectada. Cada login só pode ser usado em um aparelho por vez.',
+  outro_aparelho: 'Sua conta foi aberta em outro aparelho, então esta tela foi desconectada. Cada login só pode ser usado em um aparelho por vez.',
   encerrada: 'Sua sessão foi encerrada. Entre de novo.',
-  bloqueada: '⛔ Sua conta está bloqueada. Fale com o Prof. Haroldo.',
-  vencida: '⏰ Seu acesso venceu. Fale com o Prof. Haroldo para renovar.',
-  sem_perfil: '⛔ Esta conta ainda não foi liberada. Fale com o Prof. Haroldo.'
+  bloqueada: 'Sua conta está bloqueada. Fale com o Prof. Haroldo.',
+  vencida: 'Seu acesso venceu. Fale com o Prof. Haroldo para renovar.',
+  sem_perfil: 'Esta conta ainda não foi liberada. Fale com o Prof. Haroldo.'
 };
 async function expulsar(motivo){
   pararVigia(); fecharPlayer();
@@ -922,11 +922,11 @@ function painelCompartilhar(url, titulo, texto){
   var q = encodeURIComponent, t = q(texto + ' ' + url), u = q(url), tt = q(texto);
   var wrap = null;
   var botoes = [
-    ['📲 WhatsApp', 'https://wa.me/?text=' + t],
-    ['✈️ Telegram', 'https://t.me/share/url?url=' + u + '&text=' + tt],
-    ['📘 Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
-    ['🐦 X', 'https://twitter.com/intent/tweet?text=' + tt + '&url=' + u],
-    ['✉️ E-mail', 'mailto:?subject=' + q(titulo) + '&body=' + t]
+    ['WhatsApp', 'https://wa.me/?text=' + t],
+    ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + tt],
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+    ['X', 'https://twitter.com/intent/tweet?text=' + tt + '&url=' + u],
+    ['E-mail', 'mailto:?subject=' + q(titulo) + '&body=' + t]
   ].map(function(b){
     return el('a', {href:b[1], target:'_blank', rel:'noopener', class:'sec peq', style:'display:inline-block;margin:4px 6px 4px 0;text-decoration:none'}, b[0]);
   });
@@ -935,10 +935,10 @@ function painelCompartilhar(url, titulo, texto){
   var copiar = el('button', {class:'sec peq', style:'margin:4px 0', onclick: function(){
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(function(){ txt.select(); });
     else txt.select();
-  }}, '📋 Copiar link');
+  }}, 'Copiar link');
   var fechar = el('button', {class:'sec peq', style:'margin:4px 0 4px 6px', onclick: function(){ wrap.remove(); }}, 'Fechar');
   wrap = el('div', {class:'card', style:'padding:14px 16px;margin:0 0 14px'},
-    el('p', {style:'margin:0 0 6px;font-weight:800'}, '📤 Compartilhar'),
+    el('p', {style:'margin:0 0 6px;font-weight:800'}, 'Compartilhar'),
     botoes, txt, el('div', null, copiar, fechar));
   return wrap;
 }
@@ -1028,13 +1028,13 @@ function desenharTeste(){
   var email = el('input', {type:'email', maxlength:'120', placeholder:'Seu e-mail', required:'required', autocomplete:'email'});
   var login = el('input', {type:'text', maxlength:'40', autocapitalize:'none', spellcheck:'false', placeholder:'Login que você quer', required:'required'});
   var caixa = el('div');
-  var botao = el('button', {type:'submit', class:'grande', style:'width:100%;margin-top:14px'}, '🎓 Criar meu teste de 7 dias');
+  var botao = el('button', {type:'submit', class:'grande', style:'width:100%;margin-top:14px'}, 'Criar meu teste de 7 dias');
   function mostraCredenciais(d){
     var texto = 'Login: ' + d.login + '\nSenha: ' + d.senha + '\nTeste válido até ' + dataBr(d.validade);
     var copiar = el('button', {type:'button', class:'sec', style:'width:100%;margin-top:10px', onclick: function(){
-      try{ navigator.clipboard.writeText(texto); this.textContent = '✔ Copiado'; }catch(e){ this.textContent = 'Copie manualmente'; }
+      try{ navigator.clipboard.writeText(texto); this.textContent = 'Copiado'; }catch(e){ this.textContent = 'Copie manualmente'; }
     }}, 'Copiar login e senha');
-    var zap = el('a', {class:'sec', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'display:block;text-align:center;text-decoration:none;margin-top:10px;padding:12px;border-radius:12px'}, '💬 Enviar por WhatsApp');
+    var zap = el('a', {class:'sec', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'display:block;text-align:center;text-decoration:none;margin-top:10px;padding:12px;border-radius:12px'}, 'Enviar por WhatsApp');
     app.replaceChildren(el('div', {class:'login-box'}, el('div', {class:'card'},
       el('div', {class:'nota', style:'--n:var(--n-verde)'}, el('span', {class:'emoji'}, '🎉')),
       el('div', {style:'padding:18px 20px 22px'},
@@ -1058,12 +1058,12 @@ function desenharTeste(){
       if(!res.ok || !d.ok) throw new Error(d.erro || 'Não foi possível criar o teste.');
       mostraCredenciais(d); return;
     }catch(e){ caixa.append(msg('erro', e.message || String(e))); }
-    botao.disabled = false; botao.textContent = '🎓 Criar meu teste de 7 dias';
+    botao.disabled = false; botao.textContent = 'Criar meu teste de 7 dias';
   }},
     el('label', {}, 'Nome completo'), nome,
     el('label', {}, 'E-mail'), email,
     el('label', {}, 'Login que você quer (letras sem acento, números, ponto ou traço)'), login,
-    el('p', {class:'sub2'}, '🔒 Um teste por e-mail. A senha é criada na hora e aparece nesta tela.'),
+    el('p', {class:'sub2'}, 'Um teste por e-mail. A senha é criada na hora e aparece nesta tela.'),
     botao, caixa);
   app.replaceChildren(el('div', {class:'login-box'}, el('div', {class:'card'},
     el('div', {class:'nota', style:'--n:var(--n-amarelo)'}, el('span', {class:'emoji'}, '🎓')),
@@ -1117,7 +1117,7 @@ function desenharAcompanhar(tok){
     history.replaceState(null, '', location.pathname);
     var texto = 'Login: ' + d.login + '\nSenha: ' + d.senha + (d.validade ? '\nAcesso válido até ' + dataBr(d.validade) : '');
     var copiar = el('button', {type:'button', class:'sec', style:'width:100%;margin-top:10px', onclick: function(){
-      try{ navigator.clipboard.writeText(texto); this.textContent = '✔ Copiado'; }catch(e){ this.textContent = 'Copie manualmente'; }
+      try{ navigator.clipboard.writeText(texto); this.textContent = 'Copiado'; }catch(e){ this.textContent = 'Copie manualmente'; }
     }}, 'Copiar login e senha');
     caixa.replaceChildren(
       msg('ok', 'Pagamento aprovado. Guarde seu login e sua senha agora. Eles aparecem só uma vez.'),
@@ -1197,7 +1197,7 @@ function mostrarAvisoVencimento(){
   var renovar = WHATSAPP_TESTE
     ? el('a', {href: 'https://wa.me/' + WHATSAPP_TESTE + '?text=' + encodeURIComponent('Olá! Quero renovar o meu acesso ao Gamifica Educação. Meu login é ' + (perfil.login || '') + '.'), target:'_blank', rel:'noopener', style:'color:#1e293b;text-decoration:underline;margin-left:6px'}, 'Renovar pelo WhatsApp')
     : el('span', {}, 'Fale com o professor para renovar.');
-  document.body.appendChild(el('div', {id:'aviso-venc', role:'status', style:'position:fixed;left:0;right:0;top:0;z-index:60;background:#facc15;color:#1e293b;padding:10px 14px;font-weight:700;text-align:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)'}, '⏰ ' + texto + ' ', renovar));
+  document.body.appendChild(el('div', {id:'aviso-venc', role:'status', style:'position:fixed;left:0;right:0;top:0;z-index:60;background:#facc15;color:#1e293b;padding:10px 14px;font-weight:700;text-align:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)'}, '' + texto + ' ', renovar));
 }
 /* "Meu acesso": mostra até quando vale o login comprado e quantos dias faltam. */
 function diasRestantes(){
@@ -1209,7 +1209,7 @@ function botaoMeuAcesso(){
   if(!perfil || perfil.papel === 'admin' || visitante) return null;
   var d = diasRestantes();
   var cls = 'sec peq acesso' + (d === null ? '' : d < 0 ? ' fim' : d <= 7 ? ' perto' : '');
-  var txt = d === null ? '📅 Acesso sem prazo' : d < 0 ? '⛔ Acesso vencido' : '📅 Válido até ' + fmtDia(perfil.validade);
+  var txt = d === null ? 'Acesso sem prazo' : d < 0 ? 'Acesso vencido' : 'Válido até ' + fmtDia(perfil.validade);
   return el('button', {class: cls, onclick: abrirMeuAcesso, title: 'Ver os detalhes do meu acesso'}, txt);
 }
 function abrirMeuAcesso(){
@@ -1217,7 +1217,7 @@ function abrirMeuAcesso(){
   var cor = d === null || d > 7 ? 'var(--verde)' : d >= 0 ? '#f59e0b' : 'var(--coral)';
   var fechar = function(){ fundo.remove(); document.removeEventListener('keydown', esc); };
   var esc = function(e){ if(e.key === 'Escape') fechar(); };
-  var renovar = el('a', {class:'btn', href: 'https://wa.me/' + WHATSAPP_TESTE + '?text=' + encodeURIComponent('Olá! Quero renovar o meu acesso ao Gamifica Educação. Meu login é ' + (perfil.login || '') + '.'), target:'_blank', rel:'noopener', style:'display:inline-block;margin-top:14px;padding:10px 18px;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;text-decoration:none'}, '💬 Renovar pelo WhatsApp');
+  var renovar = el('a', {class:'btn', href: 'https://wa.me/' + WHATSAPP_TESTE + '?text=' + encodeURIComponent('Olá! Quero renovar o meu acesso ao Gamifica Educação. Meu login é ' + (perfil.login || '') + '.'), target:'_blank', rel:'noopener', style:'display:inline-block;margin-top:14px;padding:10px 18px;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;text-decoration:none'}, 'Renovar pelo WhatsApp');
   var destaque = d === null
     ? [el('div', {class:'ma-dias', style:'color:' + cor}, '∞'), el('div', {class:'sub'}, 'Seu acesso não tem data para acabar.')]
     : d < 0
@@ -1227,11 +1227,11 @@ function abrirMeuAcesso(){
          el('div', {class:'ma-barra'}, el('i', {style:'width:' + Math.max(4, Math.min(100, d / 30 * 100)) + '%;background:' + cor}))];
   var fundo = el('div', {class:'ma-fundo', onclick: function(e){ if(e.target === fundo) fechar(); }},
     el('div', {class:'ma-caixa', role:'dialog', 'aria-modal':'true', 'aria-label':'Meu acesso'},
-      el('h2', {}, '📅 Meu acesso'),
+      el('h2', {}, 'Meu acesso'),
       destaque,
-      el('div', {class:'ma-linha'}, el('span', {}, '👤 Nome'), el('b', {}, perfil.nome || '—')),
-      el('div', {class:'ma-linha'}, el('span', {}, '🔑 Login'), el('b', {}, perfil.login || (sessao && sessao.user.email) || '—')),
-      el('div', {class:'ma-linha'}, el('span', {}, '🗓️ Válido até'), el('b', {}, perfil.validade ? fmtDia(perfil.validade) : 'Sem prazo')),
+      el('div', {class:'ma-linha'}, el('span', {}, 'Nome'), el('b', {}, perfil.nome || '—')),
+      el('div', {class:'ma-linha'}, el('span', {}, 'Login'), el('b', {}, perfil.login || (sessao && sessao.user.email) || '—')),
+      el('div', {class:'ma-linha'}, el('span', {}, 'Válido até'), el('b', {}, perfil.validade ? fmtDia(perfil.validade) : 'Sem prazo')),
       d !== null && d <= 7 ? renovar : null,
       el('div', {}, el('button', {class:'sec', style:'margin-top:14px', onclick: fechar}, 'Fechar'))));
   document.body.appendChild(fundo);
@@ -1251,7 +1251,7 @@ function faixaNovidades(){
     var i = 0, pausado = false, timer = null;
     var reduzir = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var txt = el('div', {class:'txt'});
-    var btnPausa = el('button', {class:'sec peq', type:'button', 'aria-pressed':'false'}, '⏸ Pausar');
+    var btnPausa = el('button', {class:'sec peq', type:'button', 'aria-pressed':'false'}, 'Pausar');
     var btnProx = el('button', {class:'sec peq', type:'button'}, 'Próxima ➜');
     var btnFechar = el('button', {class:'sec peq', type:'button', 'aria-label':'Fechar faixa de novidades', title:'Fechar'}, '✕ Fechar');
     function mostra(){
@@ -1278,7 +1278,7 @@ function faixaNovidades(){
     });
     btnPausa.addEventListener('click', function(){
       pausado = !pausado;
-      btnPausa.textContent = pausado ? '▶ Continuar' : '⏸ Pausar';
+      btnPausa.textContent = pausado ? '▶ Continuar' : 'Pausar';
       btnPausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
       agenda();
     });
@@ -1304,8 +1304,8 @@ function entrarNoSite(){
   }
   /* Sem o filtro, o item vazio (null) iria para a tela como o texto "null". */
   usuarioBox.replaceChildren.apply(usuarioBox, [
-    el('span', {}, (perfil.papel === 'admin' ? '🛡️ ' : '👤 ') + (perfil.nome || sessao.user.email)),
-    perfil.papel === 'admin' ? el('button', {class:'sec peq', onclick: compartilharSite}, '🔗 Compartilhar site') : null,
+    el('span', {}, (perfil.papel === 'admin' ? '' : '') + (perfil.nome || sessao.user.email)),
+    perfil.papel === 'admin' ? el('button', {class:'sec peq', onclick: compartilharSite}, 'Compartilhar site') : null,
     botaoMeuAcesso(),
     el('button', {class:'sec peq', onclick: sair}, 'Sair')].filter(function(x){ return x; }));
   var h = (location.hash || '').replace('#', '');
@@ -1339,7 +1339,7 @@ function desenharLogin(aviso){
   if(viaLink){
     login.value = viaLink.login; senha.value = viaLink.senha;
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}   // tira os dados do endereço
-    caixa.append(msg('ok', '✅ Dados preenchidos pelo link. Toque em Entrar.'));
+    caixa.append(msg('ok', 'Dados preenchidos pelo link. Toque em Entrar.'));
   }
 
   var form = el('form', {onsubmit: async function(ev){
@@ -1709,7 +1709,7 @@ var qualAtual = 'jogos';
 /* Atalho no cartão: leva o jogo direto para "Atribuir tarefas", já escolhido */
 function botaoAtribuir(id){
   if(visitante || window.JOGOS[id].ferramenta || tipoDe(id) === 'ferramenta' || id === 'demo-porcentagem') return null;
-  var b = el('span', {class:'atr-cartao', role:'button', tabindex:'0', title:'Atribuir este jogo à turma', 'aria-label':'Atribuir ' + window.JOGOS[id].nome + ' à turma'}, '📝 Atribuir');
+  var b = el('span', {class:'atr-cartao', role:'button', tabindex:'0', title:'Atribuir este jogo à turma', 'aria-label':'Atribuir ' + window.JOGOS[id].nome + ' à turma'}, 'Atribuir');
   function ir(ev){
     ev.preventDefault(); ev.stopPropagation();
     jogoEscolhido = id; aba = 'atribuir'; busca = '';
@@ -1762,7 +1762,7 @@ function barraFiltros(qual){
     });
     if(filtroConteudo !== 'todos' && nomes.indexOf(filtroConteudo) < 0) filtroConteudo = 'todos';
     var selCont = el('select', {id:'selConteudo', 'aria-label':'Conteúdo'}, [el('option', {value:'todos'}, qual === 'ferramentas' ? 'Todas as finalidades' : 'Todos os conteúdos')].concat(nomes.map(function(n){
-      return el('option', {value:n}, (ICONE_CONTEUDO[n] || '🎲') + ' ' + n + ' (' + conts[n] + ')');
+      return el('option', {value:n}, n + ' (' + conts[n] + ')');
     })));
     selCont.value = filtroConteudo;
     selCont.onchange = function(){ filtroConteudo = selCont.value; desenharJogos(qual); };
@@ -1794,11 +1794,11 @@ function desenharJogos(qual){
     var termo = normalizar(busca.trim());
     ids = ids.filter(function(id){ var j = window.JOGOS[id]; return normalizar([j.nome, j.desc, j.tema, j.conteudo, nivelDe(id).join(' '), (j.bncc || []).join(' ')].join(' ')).indexOf(termo) >= 0; });
   }
-  var venc = perfil.validade ? el('span', {class:'tag'}, '📅 Acesso até ' + fmtDia(perfil.validade)) : null;
+  var venc = perfil.validade ? el('span', {class:'tag'}, 'Acesso até ' + fmtDia(perfil.validade)) : null;
   var cabecalho = {
-    jogos: ['🎮 Jogos', 'Toque em um jogo para jogar ou envie para a turma em “Atribuir tarefas”.'],
-    simuladores: ['🔬 Simuladores', 'Laboratórios para explorar e projetar em aula.'],
-    ferramentas: ['🧰 Ferramentas do professor', 'Ferramentas para o dia a dia da sala de aula.']
+    jogos: ['Jogos', 'Toque em um jogo para jogar ou envie para a turma em “Atribuir tarefas”.'],
+    simuladores: ['Simuladores', 'Laboratórios para explorar e projetar em aula.'],
+    ferramentas: ['Ferramentas do professor', 'Ferramentas para o dia a dia da sala de aula.']
   }[qual];
   var corpo = [];
   var campoBusca = el('input', {type:'search', id:'busca', value:busca, placeholder:{jogos:'Buscar jogo, conteúdo, série ou código BNCC…', simuladores:'Buscar simulador…', ferramentas:'Buscar ferramenta…'}[qual], 'aria-label':'Buscar', autocomplete:'off'});
@@ -1811,9 +1811,9 @@ function desenharJogos(qual){
     var doTipo = function(l){ return l.filter(function(id){ return tipoDe(id) === tipoAba && id !== 'demo-porcentagem'; }); };
     var favs = doTipo(favoritos()), recs = doTipo(recentes()).filter(function(id){ return favs.indexOf(id) < 0; }).slice(0, 4);
     emFaixa = favs.concat(recs);
-    if(favs.length) corpo.push(el('div', {class:'faixa-rapida'}, el('div', {class:'secao-titulo conteudo'}, '⭐ Seus favoritos', el('small', {}, favs.length)), el('div', {class:'grade-jogos'}, favs.map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); }))));
-    if(recs.length) corpo.push(el('div', {class:'faixa-rapida'}, el('div', {class:'secao-titulo conteudo'}, '🕘 Usados recentemente'), el('div', {class:'grade-jogos'}, recs.map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); }))));
-    if(!favs.length && qual === 'jogos') corpo.push(el('p', {class:'sub', style:'margin:4px 0 0;font-size:14px'}, '💡 Dica: toque na ☆ de um cartão para guardar nos favoritos.'));
+    if(favs.length) corpo.push(el('div', {class:'faixa-rapida'}, el('div', {class:'secao-titulo conteudo'}, 'Seus favoritos', el('small', {}, favs.length)), el('div', {class:'grade-jogos'}, favs.map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); }))));
+    if(recs.length) corpo.push(el('div', {class:'faixa-rapida'}, el('div', {class:'secao-titulo conteudo'}, 'Usados recentemente'), el('div', {class:'grade-jogos'}, recs.map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); }))));
+    if(!favs.length && qual === 'jogos') corpo.push(el('p', {class:'sub', style:'margin:4px 0 0;font-size:14px'}, 'Dica: toque na ☆ de um cartão para guardar nos favoritos.'));
   }
   var idsLista = ids.filter(function(id){ return emFaixa.indexOf(id) < 0; });
   var tipoG = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta'}[qual];
@@ -1821,7 +1821,7 @@ function desenharJogos(qual){
   var grupos = gruposPorConteudo(idsLista.filter(function(id){ return tipoDe(id) === tipoG; }));
   if(filtroConteudo !== 'todos' && !grupos.some(function(g){ return g[0] === filtroConteudo; })) filtroConteudo = 'todos';
   grupos.filter(function(g){ return filtroConteudo === 'todos' || g[0] === filtroConteudo; }).forEach(function(g){
-    corpo.push(el('div', {class:'secao-titulo conteudo'}, (ICONE_CONTEUDO[g[0]] || '🎲') + ' ' + g[0], el('small', {}, g[1].length + ' ' + (g[1].length === 1 ? palavra[0] : palavra[1]))));
+    corpo.push(el('div', {class:'secao-titulo conteudo'}, g[0], el('small', {}, g[1].length + ' ' + (g[1].length === 1 ? palavra[0] : palavra[1]))));
     corpo.push(el('div', {class:'grade-jogos'}, g[1].map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); })));
   });
   if(!grupos.length) corpo.push(el('p', {class:'vazio'}, busca.trim() ? 'Nada encontrado para “' + busca.trim() + '”.' : 'Nada nesta etapa ainda.'));
@@ -1833,12 +1833,12 @@ function desenharJogos(qual){
   var oQue = {jogos:'um jogo', simuladores:'um simulador', ferramentas:'uma ferramenta'}[qual] || 'algo';
   var textoSugestao = 'Olá, professor! Tenho uma sugestão para o Gamifica Educação. Sugiro ' + oQue + ' (ou uma melhoria em algo que já existe): ';
   corpo.push(el('div', {class:'sugestao', style:'margin-top:18px'},
-    el('b', {}, '💡 Tem uma sugestão?'),
+    el('b', {}, 'Tem uma sugestão?'),
     el('p', {class:'sub', style:'margin:4px 0 8px;font-size:15px'}, 'Conte o que faltou: ' + oQue + ' novo ou uma melhoria em algo que já existe.'),
-    el('a', {class:'btn', href: 'https://wa.me/' + WHATSAPP_TESTE + '?text=' + encodeURIComponent(textoSugestao), target:'_blank', rel:'noopener'}, '💬 Enviar sugestão pelo WhatsApp')));
+    el('a', {class:'btn', href: 'https://wa.me/' + WHATSAPP_TESTE + '?text=' + encodeURIComponent(textoSugestao), target:'_blank', rel:'noopener'}, 'Enviar sugestão pelo WhatsApp')));
   app.replaceChildren(
     el('div', {class:'card'},
-      el('div', {class:'ola'}, el('div', {}, el('h2', {}, 'Olá, ' + (perfil.nome || '').split(' ')[0] + '! 👋'),
+      el('div', {class:'ola'}, el('div', {}, el('h2', {}, 'Olá, ' + (perfil.nome || '').split(' ')[0] + '!'),
         el('p', {class:'sub', style:'margin:0'}, cabecalho[1])), venc),
       el('div', {style:'height:14px'}),
       corpo));
@@ -1874,7 +1874,7 @@ async function compartilharJogo(id, caixa){
     if(!r.ok || !d.token) throw new Error(d.erro || 'Não consegui gerar o link.');
     var url = new URL('turma/compartilhado.html?l=' + d.token, location.href).href;
     caixa.innerHTML = '';
-    caixa.append(el('p', {style:'margin:0 0 4px'}, '🔗 Link de teste: vale 1 hora a partir de quando a pessoa abrir. Nesse prazo ela não precisa de login.'));
+    caixa.append(el('p', {style:'margin:0 0 4px'}, 'Link de teste: vale 1 hora a partir de quando a pessoa abrir. Nesse prazo ela não precisa de login.'));
     var j = (window.JOGOS || {})[id] || {};
     var tipoNome = j.tipo === 'simulador' ? 'simulador' : (j.tipo === 'ferramenta' || j.ferramenta) ? 'ferramenta' : 'jogo';
     var msg = (j.emoji ? j.emoji + ' ' : '') + '*' + (j.nome || 'Gamifica Educação') + '*' + (j.tema ? '\n' + j.tema : '') +
@@ -1887,13 +1887,13 @@ async function compartilharJogo(id, caixa){
       });
     caixa.append(el('button', {class:'sec peq', style:'margin:4px 0', onclick: function(){
       var tudo = msg + '\n' + url, b = this;
-      var ok = function(){ b.textContent = '✅ Mensagem copiada'; };
+      var ok = function(){ b.textContent = 'Mensagem copiada'; };
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tudo).then(ok).catch(function(){ prompt('Copie a mensagem:', tudo); });
       else prompt('Copie a mensagem:', tudo);
-    }}, '📋 Copiar mensagem com descrição e link'));
+    }}, 'Copiar mensagem com descrição e link'));
   }catch(e){
     caixa.innerHTML = '';
-    caixa.append(el('p', {style:'margin:0;color:#dc2626'}, '😕 ' + (e.message || 'Não consegui gerar o link.')));
+    caixa.append(el('p', {style:'margin:0;color:#dc2626'}, '' + (e.message || 'Não consegui gerar o link.')));
   }
 }
 /* Dados das ferramentas guardados na conta (sincronizados entre aparelhos) */
@@ -1925,7 +1925,7 @@ async function abrirJogo(id){
   marcarRecente(id);
   if(j.link){ window.open(j.link, '_blank', 'noopener'); return; }
   fecharPlayer();
-  var miolo = el('div', {class:'carregando'}, '⏳ Abrindo ' + j.nome + '…');
+  var miolo = el('div', {class:'carregando'}, 'Abrindo ' + j.nome + '…');
   var quadro = null;
   var p = el('div', {class:'player', id:'player', role:'dialog', 'aria-label': j.nome},
     el('div', {class:'player-barra'},
@@ -1933,10 +1933,10 @@ async function abrirJogo(id){
       el('h2', {}, j.emoji + ' ' + j.nome),
       (visitante || perfil.papel !== 'admin') ? null : el('button', {class:'peq', title:'Compartilhar um link de teste (1 hora)', onclick: function(){
         compartilharJogo(id, document.getElementById('partilha'));
-      }}, '🔗'),
+      }}, ico('link')),
       el('button', {class:'peq', 'aria-label':'Tela cheia', onclick: function(){
         if(document.fullscreenElement) document.exitFullscreen(); else if(p.requestFullscreen) p.requestFullscreen().catch(function(){});
-      }}, '⛶')),
+      }}, ico('expandir'))),
     el('div', {id:'partilha', style:'display:none;padding:12px 16px;background:#eef2ff;border-bottom:1px solid #d6dcea;font-size:14px'}),
     miolo);
   document.body.append(p); document.body.style.overflow = 'hidden';
@@ -1965,7 +1965,7 @@ async function abrirJogo(id){
       window.__sincJanelas = window.__sincJanelas.concat([{win: quadro.contentWindow, id: id}]).slice(-10);
     }
   }catch(e){
-    miolo.textContent = '😕 ' + (e.message || 'Não foi possível abrir o jogo.') + ' Tente de novo.';
+    miolo.textContent = '' + (e.message || 'Não foi possível abrir o jogo.') + ' Tente de novo.';
   }
 }
 /* Teclado vai para o jogo aberto: foca o quadro e repassa setas/teclas se o foco ficou na página */
@@ -2036,7 +2036,7 @@ function barraTurmas(){
   if(!chaves.length){ filtroTurma = 'todas'; return null; }
   if(filtroTurma && filtroTurma !== 'todas' && filtroTurma !== 'sem' && !conta[filtroTurma]) filtroTurma = '';
   if(filtroTurma === 'sem' && !sem) filtroTurma = '';
-  var ops = [['', '👇 Escolha a turma'], ['todas', 'Todas as turmas (' + chaves.length + (chaves.length === 1 ? ' turma, ' : ' turmas, ') + atividades.length + (atividades.length === 1 ? ' atividade)' : ' atividades)')]].concat(chaves.map(function(k){ return [k, rotuloTurma[k] + ' (' + conta[k] + (conta[k] === 1 ? ' atividade)' : ' atividades)')]; }));
+  var ops = [['', 'Escolha a turma'], ['todas', 'Todas as turmas (' + chaves.length + (chaves.length === 1 ? ' turma, ' : ' turmas, ') + atividades.length + (atividades.length === 1 ? ' atividade)' : ' atividades)')]].concat(chaves.map(function(k){ return [k, rotuloTurma[k] + ' (' + conta[k] + (conta[k] === 1 ? ' atividade)' : ' atividades)')]; }));
   if(sem) ops.push(['sem', 'Sem turma (' + sem + ')']);
   var sel = el('select', {id:'sel-turma', 'aria-label':'Turma', style:'max-width:420px;font-weight:700'}, ops.map(function(o){ return el('option', {value: o[0]}, o[1]); }));
   sel.value = filtroTurma;
@@ -2107,8 +2107,8 @@ function desenharCadastro(avisoTxt){
   var nome = el('input', {type:'text', maxlength:'40', placeholder:'Ex.: 3ª A', 'aria-label':'Nome da turma'});
   var colar = el('textarea', {class:'cad-colar', placeholder:'Cole aqui os nomes copiados do Excel ou do Word, ou digite um nome por linha.\n\nEx.:\nAna Clara Souza\nBruno Henrique Lima', 'aria-label':'Nomes dos alunos'});
   var previa = el('small', {style:'opacity:.75'});
-  colar.oninput = function(){ var n = lerNomesColados(colar.value).length; previa.textContent = n ? '✅ ' + n + (n === 1 ? ' nome encontrado' : ' nomes encontrados') : ''; };
-  var criar = el('button', {type:'submit', class:'grande'}, '➕ Cadastrar turma');
+  colar.oninput = function(){ var n = lerNomesColados(colar.value).length; previa.textContent = n ? '' + n + (n === 1 ? ' nome encontrado' : ' nomes encontrados') : ''; };
+  var criar = el('button', {type:'submit', class:'grande'}, 'Cadastrar turma');
   var formNova = el('form', {onsubmit: function(ev){
     ev.preventDefault();
     var n = nome.value.trim();
@@ -2127,7 +2127,7 @@ function desenharCadastro(avisoTxt){
     el('div', {style:'margin-top:10px'}, criar));
   if(cadSel && !cadTurmas.some(function(t){ return t.id === cadSel; })) cadSel = '';
   var selCad = el('select', {id:'sel-cad', 'aria-label':'Turma', style:'max-width:420px;font-weight:700'},
-    [el('option', {value:''}, '👇 Escolha a turma')].concat(cadTurmas.map(function(t){ return el('option', {value: t.id}, t.nome + ' (' + t.alunos.length + (t.alunos.length === 1 ? ' aluno)' : ' alunos)')); })));
+    [el('option', {value:''}, 'Escolha a turma')].concat(cadTurmas.map(function(t){ return el('option', {value: t.id}, t.nome + ' (' + t.alunos.length + (t.alunos.length === 1 ? ' aluno)' : ' alunos)')); })));
   selCad.value = cadSel;
   selCad.onchange = function(){ cadSel = selCad.value; desenharCadastro(); };
   var cartoes = cadTurmas.filter(function(t){ return t.id === cadSel; }).map(function(t){
@@ -2145,41 +2145,41 @@ function desenharCadastro(avisoTxt){
     um.onkeydown = function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); addUm(); } };
     var area = el('textarea', {class:'cad-colar', style:'display:none;min-height:90px', placeholder:'Cole os nomes (um por linha)'});
     var btnVarios = el('button', {type:'button', class:'peq sec', onclick: function(){
-      if(area.style.display === 'none'){ area.style.display = ''; area.focus(); btnVarios.textContent = '✅ Adicionar os nomes colados'; return; }
+      if(area.style.display === 'none'){ area.style.display = ''; area.focus(); btnVarios.textContent = 'Adicionar os nomes colados'; return; }
       var q = juntarAlunos(t, lerNomesColados(area.value));
       if(!q){ aviso.replaceChildren(msg('info', 'Nenhum nome novo encontrado.')); return; }
       gravar(q + (q === 1 ? ' aluno novo' : ' alunos novos') + ' na turma ' + t.nome + '.');
-    }}, '📋 Colar vários');
+    }}, 'Colar vários');
     return el('div', {class:'cad-turma'},
-      el('div', {class:'cad-topo'}, el('span', {style:'font-size:1.6rem', 'aria-hidden':'true'}, '🏫'), el('h3', {}, t.nome),
-        el('span', {class:'tag'}, '👥 ' + t.alunos.length)),
+      el('div', {class:'cad-topo'}, ico('escola'), el('h3', {}, t.nome),
+        el('span', {class:'tag'}, t.alunos.length + (t.alunos.length === 1 ? ' aluno' : ' alunos'))),
       lista,
       el('div', {class:'cad-acoes'},
-        el('div', {class:'cad-linha'}, um, el('button', {type:'button', class:'peq', onclick: addUm}, '➕')),
+        el('div', {class:'cad-linha'}, um, el('button', {type:'button', class:'peq', 'aria-label':'Adicionar aluno', onclick: addUm}, ico('mais'))),
         area,
         el('div', {class:'linha'}, btnVarios,
           el('button', {type:'button', class:'peq sec', onclick: function(){
             var n = window.prompt('Novo nome da turma:', t.nome); if(!n || !n.trim() || n.trim() === t.nome) return;
             t.nome = n.trim(); gravar('Turma renomeada para ' + t.nome + '.');
-          }}, '✏️ Renomear'),
+          }}, 'Renomear'),
           el('button', {type:'button', class:'peq sec', onclick: function(){
             if(!t.alunos.length || !window.confirm('Retirar TODOS os ' + t.alunos.length + ' alunos de ' + t.nome + '? A turma continua cadastrada.')) return;
             t.alunos = []; gravar('Lista de alunos de ' + t.nome + ' esvaziada.');
-          }}, '🧹 Esvaziar'),
+          }}, 'Esvaziar'),
           el('button', {type:'button', class:'peq perigo', onclick: function(){
             if(!window.confirm('Excluir a turma ' + t.nome + '? Ela também sai do Campeonato de Tarefas (com as marcações dela). As notas das atividades já feitas continuam guardadas.')) return;
             cadTurmas = cadTurmas.filter(function(x){ return x !== t; }); cadSel = '';
             gravar('Turma ' + t.nome + ' excluída.', [t.id]);
-          }}, '🗑 Excluir'))));
+          }}, 'Excluir'))));
   });
-  var novaBox = el('details', {class:'cad-nova'}, el('summary', {}, '➕ Cadastrar nova turma'), el('div', {style:'margin-top:12px'}, formNova));
+  var novaBox = el('details', {class:'cad-nova'}, el('summary', {}, 'Cadastrar nova turma'), el('div', {style:'margin-top:12px'}, formNova));
   if(!cadTurmas.length) novaBox.open = true;
   app.replaceChildren(
-    el('div', {class:'card'}, el('h2', {}, '🏫 Cadastrar turmas'),
+    el('div', {class:'card'}, el('h2', {}, 'Cadastrar turmas'),
       el('p', {class:'sub'}, 'Escolha uma turma para ver e editar os alunos, ou cadastre uma nova. As turmas valem em todo o site: ao atribuir tarefas e no Campeonato de Tarefas.'),
       aviso,
       cadTurmas.length ? el('div', {style:'margin:4px 0 14px'}, el('label', {for:'sel-cad'}, 'Turma'), selCad) : null,
-      cadSel ? el('div', {class:'cad-um'}, cartoes) : (cadTurmas.length ? el('p', {class:'vazio'}, '🏫 Escolha uma turma acima para ver os alunos.') : null),
+      cadSel ? el('div', {class:'cad-um'}, cartoes) : (cadTurmas.length ? el('p', {class:'vazio'}, 'Escolha uma turma acima para ver os alunos.') : null),
       novaBox));
 }
 function atividadesDaTurma(){
@@ -2192,11 +2192,11 @@ function desenharAtribuir(){
   if(jogoEscolhido && ids.indexOf(jogoEscolhido) < 0) jogoEscolhido = null;
   var titulo  = el('input', {type:'text', id:'titulo', maxlength:'120', placeholder:'Ex.: Porcentagem – lista 1'});
   var turma   = el('input', {type:'text', id:'turma', maxlength:'40', placeholder:'Digite a turma (ex.: 3ª A)', style:'display:none;margin-top:6px'});
-  var turmaSel = el('select', {id:'turma-sel', 'aria-label':'Turma'}, el('option', {value:''}, '⏳ Carregando turmas…'));
+  var turmaSel = el('select', {id:'turma-sel', 'aria-label':'Turma'}, el('option', {value:''}, 'Carregando turmas…'));
   function montarSelTurma(){
     var ops = [el('option', {value:''}, '— Sem turma —')];
     (cadTurmas || []).forEach(function(t){ ops.push(el('option', {value: t.nome}, t.nome + ' (' + t.alunos.length + (t.alunos.length === 1 ? ' aluno)' : ' alunos)'))); });
-    ops.push(el('option', {value:'__outra'}, '✏️ Outra turma (digitar)'));
+    ops.push(el('option', {value:'__outra'}, 'Outra turma (digitar)'));
     turmaSel.replaceChildren.apply(turmaSel, ops);
     if(cadTurmas && cadTurmas.length === 1) turmaSel.value = cadTurmas[0].nome;
   }
@@ -2205,12 +2205,12 @@ function desenharAtribuir(){
   var abreEm  = el('input', {type:'datetime-local', id:'abre-em', title:'Deixe em branco para liberar imediatamente'});
   var fechaEm = el('input', {type:'datetime-local', id:'fecha-em', title:'Deixe em branco para nunca expirar'});
   var aviso   = el('div');
-  var botao   = el('button', {type:'submit', class:'grande'}, '🔗 Criar atividade e gerar link');
+  var botao   = el('button', {type:'submit', class:'grande'}, 'Criar atividade e gerar link');
   var resumoEscolha = el('div');
   var tituloAuto = '';
   function mostrarEscolha(){
     resumoEscolha.replaceChildren();
-    if(!jogoEscolhido){ resumoEscolha.append(el('p', {class:'vazio'}, '👆 Toque em um jogo acima para escolher.')); return; }
+    if(!jogoEscolhido){ resumoEscolha.append(el('p', {class:'vazio'}, 'Toque em um jogo acima para escolher.')); return; }
     var j = window.JOGOS[jogoEscolhido];
     resumoEscolha.append(el('div', {class:'escolhido'}, el('span', {class:'mini', style: corDe(jogoEscolhido)}, j.emoji), el('span', {}, 'Jogo escolhido: ', el('b', {}, j.nome))));
   }
@@ -2258,9 +2258,9 @@ function desenharAtribuir(){
     var nomes = Object.keys(conts).sort(function(a, b){ var ia = ORDEM_CONTEUDOS.indexOf(a), ib = ORDEM_CONTEUDOS.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'pt-BR'); });
     if(atrFiltro.cont !== 'todos' && nomes.indexOf(atrFiltro.cont) < 0) atrFiltro.cont = 'todos';
     var linha = [].concat(
-      sel('atr-tipo', 'Tipo', [['todos','Jogos e simuladores'],['jogo','🎮 Só jogos'],['simulador','🔬 Só simuladores']], atrFiltro.tipo, function(v){ atrFiltro.tipo = v; atualizar(); }),
+      sel('atr-tipo', 'Tipo', [['todos','Jogos e simuladores'],['jogo','Só jogos'],['simulador','Só simuladores']], atrFiltro.tipo, function(v){ atrFiltro.tipo = v; atualizar(); }),
       sel('atr-nivel', 'Etapa', [['todos','Todas as etapas']].concat(NIVEIS.map(function(n){ return [n, n]; })), atrFiltro.nivel, function(v){ atrFiltro.nivel = v; atualizar(); }),
-      sel('atr-cont', 'Conteúdo', [['todos','Todos os conteúdos']].concat(nomes.map(function(n){ return [n, (ICONE_CONTEUDO[n] || '🎲') + ' ' + n + ' (' + conts[n] + ')']; })), atrFiltro.cont, function(v){ atrFiltro.cont = v; atualizar(); }));
+      sel('atr-cont', 'Conteúdo', [['todos','Todos os conteúdos']].concat(nomes.map(function(n){ return [n, n + ' (' + conts[n] + ')']; })), atrFiltro.cont, function(v){ atrFiltro.cont = v; atualizar(); }));
     var ativo = atrFiltro.tipo !== 'todos' || atrFiltro.nivel !== 'todos' || atrFiltro.cont !== 'todos' || atrFiltro.busca.trim();
     if(ativo) linha.push(el('button', {type:'button', class:'sec peq', onclick: function(){ atrFiltro = {busca:'', tipo:'todos', nivel:'todos', cont:'todos'}; campoBuscaA.value = ''; atualizar(); }}, '✕ Limpar filtros'));
     filtrosBox.replaceChildren.apply(filtrosBox, linha);
@@ -2274,13 +2274,13 @@ function desenharAtribuir(){
     if(semFiltro){
       var ok = function(l){ return l.filter(function(id){ return ids.indexOf(id) >= 0 && id !== 'demo-porcentagem'; }); };
       var favs = ok(favoritos()), recs = ok(recentes()).filter(function(id){ return favs.indexOf(id) < 0; }).slice(0, 4);
-      if(favs.length) partes.push(el('div', {class:'secao-titulo conteudo'}, '⭐ Seus favoritos', el('small', {}, favs.length)), el('div', {class:'grade-jogos', style:'margin-bottom:8px'}, favs.map(cartaoAtr)));
-      if(recs.length) partes.push(el('div', {class:'secao-titulo conteudo'}, '🕘 Usados recentemente'), el('div', {class:'grade-jogos', style:'margin-bottom:8px'}, recs.map(cartaoAtr)));
+      if(favs.length) partes.push(el('div', {class:'secao-titulo conteudo'}, 'Seus favoritos', el('small', {}, favs.length)), el('div', {class:'grade-jogos', style:'margin-bottom:8px'}, favs.map(cartaoAtr)));
+      if(recs.length) partes.push(el('div', {class:'secao-titulo conteudo'}, 'Usados recentemente'), el('div', {class:'grade-jogos', style:'margin-bottom:8px'}, recs.map(cartaoAtr)));
       emFaixa = favs.concat(recs);
     }
     var grupos = gruposPorConteudo(lista.filter(function(id){ return emFaixa.indexOf(id) < 0; }));
     grupos.forEach(function(g){
-      partes.push(el('div', {class:'secao-titulo conteudo'}, (ICONE_CONTEUDO[g[0]] || '🎲') + ' ' + g[0], el('small', {}, g[1].length + (g[1].length === 1 ? ' opção' : ' opções'))));
+      partes.push(el('div', {class:'secao-titulo conteudo'}, g[0], el('small', {}, g[1].length + (g[1].length === 1 ? ' opção' : ' opções'))));
       partes.push(el('div', {class:'grade-jogos'}, g[1].map(cartaoAtr)));
     });
     if(!lista.length) partes.push(el('p', {class:'vazio'}, 'Nada encontrado' + (atrFiltro.busca.trim() ? ' para “' + atrFiltro.busca.trim() + '”' : '') + '. Tente outra palavra ou limpe os filtros.'));
@@ -2316,36 +2316,36 @@ function desenharAtribuir(){
     el('div', {class:'duas', style:'margin-top:6px'},
       el('div', {}, el('label', {for:'titulo'}, 'Nome da atividade'), titulo),
       el('div', {}, el('label', {for:'turma-sel'}, 'Turma'), turmaSel, turma,
-        el('small', {style:'opacity:.7;font-size:.78rem'}, 'Cadastre suas turmas na aba ', el('a', {href:'#cadastro', onclick: function(ev){ ev.preventDefault(); aba = 'cadastro'; history.replaceState(null, '', '#cadastro'); desenharAbas(); mostrarAba(); }}, '🏫 Cadastrar turmas'), '.'))),
+        el('small', {style:'opacity:.7;font-size:.78rem'}, 'Cadastre suas turmas na aba ', el('a', {href:'#cadastro', onclick: function(ev){ ev.preventDefault(); aba = 'cadastro'; history.replaceState(null, '', '#cadastro'); desenharAbas(); mostrarAba(); }}, 'Cadastrar turmas'), '.'))),
     el('div', {class:'datas-prazo', style:'margin-top:10px'},
       el('p', {style:'margin:0 0 8px;font-size:.82rem;color:var(--sub);display:flex;align-items:center;gap:6px'},
-        el('span', {style:'font-size:1rem'}, '📅'),
+        ico('calendario'),
         el('b', {}, 'Prazo de disponibilidade'),
         el('small', {style:'opacity:.7'}, '— opcional')),
       el('div', {class:'duas'},
-        el('div', {}, el('label', {for:'abre-em', style:'font-size:.82rem'}, '🟢 Abre em'), abreEm,
+        el('div', {}, el('label', {for:'abre-em', style:'font-size:.82rem'}, 'Abre em'), abreEm,
           el('small', {style:'opacity:.6;font-size:.75rem'}, 'Em branco = disponível agora')),
-        el('div', {}, el('label', {for:'fecha-em', style:'font-size:.82rem'}, '🔴 Fecha em'), fechaEm,
+        el('div', {}, el('label', {for:'fecha-em', style:'font-size:.82rem'}, 'Fecha em'), fechaEm,
           el('small', {style:'opacity:.6;font-size:.75rem'}, 'Em branco = sem prazo')))),
     el('div', {class:'passo'}, el('b', {}, '3'), 'Gere o link e mande aos alunos'),
     botao, aviso);
   mostrarEscolha();
   app.replaceChildren(
-    el('div', {class:'card'}, el('h2', {}, '✨ Nova atividade para a turma'),
+    el('div', {class:'card'}, el('h2', {}, 'Nova atividade para a turma'),
       el('p', {class:'sub'}, 'Escolha o jogo, dê um nome e gere o link. Os alunos abrem em qualquer lugar (celular ou computador), sem login, e a nota chega em “Atividades desenvolvidas”.'), form));
 }
 function desenharTurmas(){
   var barra = atividades.length ? barraTurmas() : null, vis = atividadesDaTurma();
   var alunosT = vis.reduce(function(s, a){ return s + (contagem[a.id] || 0); }, 0);
   var resumoT = (barra && filtroTurma !== 'todas')
-    ? (!filtroTurma ? null : el('p', {class:'sub'}, '📌 ' + (filtroTurma === 'sem' ? 'Sem turma' : rotuloTurma[filtroTurma]) + ': ' + vis.length + (vis.length === 1 ? ' atividade' : ' atividades') + ' · ' + alunosT + ' entregas de alunos'))
+    ? (!filtroTurma ? null : el('p', {class:'sub'}, '' + (filtroTurma === 'sem' ? 'Sem turma' : rotuloTurma[filtroTurma]) + ': ' + vis.length + (vis.length === 1 ? ' atividade' : ' atividades') + ' · ' + alunosT + ' entregas de alunos'))
     : null;
   var lista = atividades.length === 0
     ? el('p', {class:'vazio'}, 'Você ainda não atribuiu nenhuma tarefa. Use a aba “Atribuir tarefas” para criar a primeira.')
-    : !filtroTurma ? el('p', {class:'vazio'}, '🏫 Escolha uma turma acima para ver as atividades dela.')
+    : !filtroTurma ? el('p', {class:'vazio'}, 'Escolha uma turma acima para ver as atividades dela.')
     : el('div', {class:'grade-ativ'}, vis.map(cartaoAtividade));
   app.replaceChildren(
-    el('div', {class:'card', id:'minhas'}, el('h2', {}, '📚 Minhas atividades'),
+    el('div', {class:'card', id:'minhas'}, el('h2', {}, 'Minhas atividades'),
       el('p', {class:'sub'}, 'Copie o link e cole na Sala do Futuro, no Classroom, no Moodle ou no WhatsApp.'), barra, resumoT, lista),
     el('div', {id:'area-resultados'}));
   if(abertaId) mostrarResultados(abertaId);
@@ -2353,22 +2353,22 @@ function desenharTurmas(){
 function cartaoAtividade(a){
   var link = linkDe(a);
   var j = window.JOGOS[a.jogo] || {nome: a.jogo, emoji: '🎮'};
-  var btnCopiar = el('button', {class:'peq'}, '📋 Copiar link');
+  var btnCopiar = el('button', {class:'peq'}, 'Copiar link');
   btnCopiar.addEventListener('click', function(){ copiar(link, btnCopiar); });
   var qrCaixa = el('div');
   var btnQr = el('button', {class:'peq sec', onclick: function(){
-    if(qrCaixa.firstChild){ qrCaixa.replaceChildren(); btnQr.textContent = '📱 Mostrar QR code'; return; }
+    if(qrCaixa.firstChild){ qrCaixa.replaceChildren(); btnQr.textContent = 'Mostrar QR code'; return; }
     try{
       var cv = window.QRMini.canvas(link, 520), baixa = el('button', {class:'peq sec', onclick: function(){
         cv.toBlob(function(b){ baixar(b, 'qr-' + slug(a.titulo) + '.png'); });
-      }}, '⬇ Baixar');
-      var copia = el('button', {class:'peq'}, '📋 Copiar QR');
+      }}, 'Baixar');
+      var copia = el('button', {class:'peq'}, 'Copiar QR');
       copia.addEventListener('click', function(){ copiarQR(cv, copia); });
       var img = el('img', {src: cv.toDataURL('image/png'), alt:'QR code da atividade ' + a.titulo, title:'Clique com o botão direito para copiar'});
       qrCaixa.replaceChildren(el('div', {class:'qr-caixa'}, img, el('small', {}, 'Aponte a câmera do celular para abrir a atividade'), el('div', {class:'linha', style:'justify-content:center'}, copia, baixa)));
-      btnQr.textContent = '🙈 Ocultar QR code';
+      btnQr.textContent = 'Ocultar QR code';
     }catch(e){ qrCaixa.replaceChildren(msg('erro', 'Não foi possível gerar o QR code.')); }
-  }}, '📱 Mostrar QR code');
+  }}, 'Mostrar QR code');
   var alunos = contagem[a.id] || 0;
   return el('div', {class:'ativ'},
     el('div', {class:'topo-ativ', style: corDe(a.jogo)}, el('span', {class:'em', 'aria-hidden':'true'}, j.emoji),
@@ -2376,28 +2376,28 @@ function cartaoAtividade(a){
     el('div', {class:'meio'},
       el('div', {class:'tags'},
         a.turma ? el('span', {class:'tag'}, a.turma) : null,
-        el('span', {class:'tag ' + (a.ativa ? 'aberta' : 'enc')}, a.ativa ? '● Aberta' : '⏸ Encerrada'),
-        el('span', {class:'tag'}, '👥 ' + alunos + (alunos === 1 ? ' aluno' : ' alunos')),
-        a.abre_em  ? el('span', {class:'tag', title:'Data/hora de abertura'}, '🟢 ' + fmtDtHr(a.abre_em)) : null,
-        a.fecha_em ? el('span', {class:'tag', title:'Data/hora de encerramento'}, '🔴 ' + fmtDtHr(a.fecha_em)) : null),
+        el('span', {class:'tag ' + (a.ativa ? 'aberta' : 'enc')}, a.ativa ? '● Aberta' : 'Encerrada'),
+        el('span', {class:'tag'}, '' + alunos + (alunos === 1 ? ' aluno' : ' alunos')),
+        a.abre_em  ? el('span', {class:'tag', title:'Data/hora de abertura'}, '' + fmtDtHr(a.abre_em)) : null,
+        a.fecha_em ? el('span', {class:'tag', title:'Data/hora de encerramento'}, '' + fmtDtHr(a.fecha_em)) : null),
       el('div', {class:'link', style:'font-size:1rem;font-weight:800'}, linkCurto(a)),
       qrCaixa,
       el('div', {class:'linha'},
-        el('button', {class:'peq', onclick: function(){ enviarAtividade(a); }}, '📤 Enviar aos alunos'),
+        el('button', {class:'peq', onclick: function(){ enviarAtividade(a); }}, 'Enviar aos alunos'),
         btnCopiar, btnQr,
-        el('button', {class:'peq sec', onclick: function(){ projetarLousa(a); }}, '📺 Lousa'),
-        el('button', {class:'peq sec', onclick: function(){ abertaId = a.id; mostrarResultados(a.id, true); }}, '📊 Ver notas'),
+        el('button', {class:'peq sec', onclick: function(){ projetarLousa(a); }}, 'Lousa'),
+        el('button', {class:'peq sec', onclick: function(){ abertaId = a.id; mostrarResultados(a.id, true); }}, 'Ver notas'),
         el('button', {class:'peq sec', onclick: async function(){
           var r = await sb.from('atividades').update({ativa: !a.ativa}).eq('id', a.id);
           if(!r.error){ await carregarAtividades(); desenharTurmas(); }
-        }}, a.ativa ? '⏸ Encerrar' : '▶ Reabrir'),
+        }}, a.ativa ? 'Encerrar' : '▶ Reabrir'),
         el('button', {class:'peq perigo', onclick: async function(){
           if(!(await confirmarExclusao(a.titulo))) return;
           var r = await sb.from('atividades').delete().eq('id', a.id);
           if(r.error){ avisoRapido('Não foi possível excluir “' + a.titulo + '”. Tente de novo.', true); return; }
           if(abertaId === a.id) abertaId = null; await carregarAtividades(); desenharTurmas();
-          avisoRapido('✅ A atividade “' + a.titulo + '” foi excluída.');
-        }}, '🗑 Excluir'))));
+          avisoRapido('A atividade “' + a.titulo + '” foi excluída.');
+        }}, 'Excluir'))));
 }
 
 /* ---------- notas e relatórios ---------- */
@@ -2459,8 +2459,8 @@ function ordenarVivo(lista){
 }
 function seletorOrdemVivo(a, classe){
   var s = el('select', {class:classe || '', style:'width:auto', 'aria-label':'Ordem da lista ao vivo', onchange: function(){ mudarOrdemVivo(this.value, a); }},
-    el('option', {value:'nota'}, '🏆 Ordem das notas'),
-    el('option', {value:'alfa'}, '🔤 Ordem alfabética'));
+    el('option', {value:'nota'}, 'Ordem das notas'),
+    el('option', {value:'alfa'}, 'Ordem alfabética'));
   s.value = ordemVivo;
   return s;
 }
@@ -2486,8 +2486,8 @@ function desenharTV(a){
   var antes = tvNotasAntes; tvNotasAntes = {};
   d.replaceChildren(
     el('div', {class:'tv-topo'},
-      el('div', {}, el('small', {}, alfa ? '🔤 Ao vivo · ordem alfabética' : '🏆 Ranking ao vivo'), el('h2', {}, a.titulo)),
-      el('div', {class:'tv-info'}, el('span', {}, '🟢 ' + jogando + ' jogando'), el('span', {}, '✅ ' + (lista.length - jogando) + ' concluíram'), el('span', {}, '🕒 ' + new Date().toLocaleTimeString('pt-BR')), alfa ? null : el('span', {title:'Como a posição é definida'}, '📌 Posição pela nota · empate: mais pontos'), seletorOrdemVivo(a, 'tv-ordem')),
+      el('div', {}, el('small', {}, alfa ? 'Ao vivo · ordem alfabética' : 'Ranking ao vivo'), el('h2', {}, a.titulo)),
+      el('div', {class:'tv-info'}, el('span', {}, '' + jogando + ' jogando'), el('span', {}, '' + (lista.length - jogando) + ' concluíram'), el('span', {}, '' + new Date().toLocaleTimeString('pt-BR')), alfa ? null : el('span', {title:'Como a posição é definida'}, 'Posição pela nota · empate: mais pontos'), seletorOrdemVivo(a, 'tv-ordem')),
       el('button', {class:'tv-fechar', onclick: fecharTV, 'aria-label':'Fechar ranking'}, '✕')),
     lista.length === 0 ? el('p', {class:'tv-vazio'}, 'Aguardando os alunos começarem…') :
     el('ol', {class:'tv-lista'}, lista.map(function(x, i){
@@ -2569,7 +2569,7 @@ function desenharResultados(a){
   function posicaoDe(i){ return i + 1; }
   var vivos = ordenarVivo(rankingAoVivo(linhas).filter(function(x){ return x.vivo; }));
   var blocoVivo = vivos.length ? el('div', {class:'aovivo-box'},
-    el('div', {class:'aovivo-topo'}, el('b', {}, '🟢 Jogando agora (' + vivos.length + ')'), seletorOrdemVivo(a)),
+    el('div', {class:'aovivo-topo'}, el('b', {}, 'Jogando agora (' + vivos.length + ')'), seletorOrdemVivo(a)),
     el('div', {class:'aovivo-lista'}, vivos.map(function(x){
       return el('span', {class:'aovivo-item'}, x.nome + (x.turma ? ' (' + x.turma + ')' : '') + ': ' + (x.total ? x.resp + '/' + x.total + ' · nota parcial ' + fmtNota(x.nota) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : '') : 'começou'));
     }))) : null;
@@ -2585,25 +2585,25 @@ function desenharResultados(a){
           return el('tr', {},
             el('td', {class:'n'}, posicaoDe(i) + ' ' + ({1:'🥇', 2:'🥈', 3:'🥉'}[posicaoDe(i)] || '')), el('td', {}, l.nome), el('td', {}, l.turma || '—'),
             el('td', {class:'n'}, e.acertos + '/' + e.total_questoes),
-            el('td', {class:'n ' + (n >= 5 ? 'nota-alta' : 'nota-baixa')}, fmtNota(n)), el('td', {class:'n'}, '⭐ ' + (Number(e.pontos) || 0)),
+            el('td', {class:'n ' + (n >= 5 ? 'nota-alta' : 'nota-baixa')}, fmtNota(n)), el('td', {class:'n'}, '' + (Number(e.pontos) || 0)),
             el('td', {class:'n'}, l.tentativas), el('td', {class:'n'}, fmtTempo(e.tempo_segundos)),
             el('td', {class:'n ' + (Number(e.saidas || 0) > 0 ? 'nota-baixa' : '')}, String(Number(e.saidas || 0))),
             el('td', {}, fmtData(e.enviado_em)));
         }))));
 
   area.replaceChildren(el('div', {class:'card'},
-    el('h2', {}, '📊 Notas: ' + a.titulo),
-    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, '📌 A posição no ranking é pela nota (acertos). Se a nota empatar, fica na frente quem fez mais pontos no jogo; depois, quem terminou primeiro.'),
+    el('h2', {}, 'Notas: ' + a.titulo),
+    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, 'A posição no ranking é pela nota (acertos). Se a nota empatar, fica na frente quem fez mais pontos no jogo; depois, quem terminou primeiro.'),
     el('div', {class:'resumo'},
       el('div', {}, el('b', {}, linhas.length), 'alunos'),
       el('div', {}, el('b', {}, linhas.length ? fmtNota(media) : '—'), 'média da turma'),
       el('div', {}, el('b', {}, linhas.length ? acima + '/' + linhas.length : '—'), 'com nota ≥ 5,0')),
     el('div', {class:'linha', style:'margin-bottom:10px'},
       selModo,
-      el('button', {class:'peq', onclick: function(){ baixarWord(a, linhas, media); }, disabled: linhas.length ? null : 'disabled'}, '📄 Baixar Word (.docx)'),
-      el('button', {class:'peq sec', onclick: function(){ baixarCsv(a, linhas); }, disabled: linhas.length ? null : 'disabled'}, '📑 Baixar Excel (.csv)'),
-      el('button', {class:'peq', onclick: function(){ mostrarResultados(a.id, false, true); }}, '🔄 Atualizar notas'),
-      el('button', {class:'peq', style:'background:#12865f', onclick: function(){ abrirTV(a); }}, '📺 Ranking ao vivo (TV)')),
+      el('button', {class:'peq', onclick: function(){ baixarWord(a, linhas, media); }, disabled: linhas.length ? null : 'disabled'}, 'Baixar Word (.docx)'),
+      el('button', {class:'peq sec', onclick: function(){ baixarCsv(a, linhas); }, disabled: linhas.length ? null : 'disabled'}, 'Baixar Excel (.csv)'),
+      el('button', {class:'peq', onclick: function(){ mostrarResultados(a.id, false, true); }}, 'Atualizar notas'),
+      el('button', {class:'peq', style:'background:#12865f', onclick: function(){ abrirTV(a); }}, 'Ranking ao vivo (TV)')),
     el('div', {class:'linha', style:'margin-bottom:10px;align-items:center'},
       el('label', {style:'margin:0;font-weight:600;display:flex;gap:6px;align-items:center'},
         el('input', {type:'checkbox', style:'width:auto', checked: autoNotas ? 'checked' : null, onchange: function(){ autoNotas = this.checked; agendarAtualizacaoNotas(a); }}),
@@ -2716,8 +2716,8 @@ async function carregarContas(){
   if(r.error) contas.erro = r.error.message;
 }
 function situacao(c){
-  if(!c.ativo) return {t:'⛔ Bloqueada', cls:'enc'};
-  if(c.validade && c.validade < hojeISO()) return {t:'⏰ Vencida', cls:'venc'};
+  if(!c.ativo) return {t:'Bloqueada', cls:'enc'};
+  if(c.validade && c.validade < hojeISO()) return {t:'Vencida', cls:'venc'};
   return {t:'● Ativa', cls:'aberta'};
 }
 /* Abre o WhatsApp com o texto pronto (sem número: escolhe o contato na hora). */
@@ -2740,8 +2740,8 @@ function lerAcessoDoLink(){
 }
 /* Copia a imagem do QR para a área de transferência (colar no Word, WhatsApp Web, slides) */
 function copiarQR(cv, btn){
-  var volta = btn.textContent, ok = function(){ btn.textContent = '✅ QR copiado!'; setTimeout(function(){ btn.textContent = volta; }, 1800); },
-      falha = function(){ btn.textContent = '⚠️ Use o botão direito › Copiar imagem'; setTimeout(function(){ btn.textContent = volta; }, 3000); };
+  var volta = btn.textContent, ok = function(){ btn.textContent = 'QR copiado!'; setTimeout(function(){ btn.textContent = volta; }, 1800); },
+      falha = function(){ btn.textContent = 'Use o botão direito › Copiar imagem'; setTimeout(function(){ btn.textContent = volta; }, 3000); };
   if(!(navigator.clipboard && window.ClipboardItem)){ falha(); return; }
   try{
     var item = new ClipboardItem({'image/png': new Promise(function(res){ cv.toBlob(res, 'image/png'); })});
@@ -2761,22 +2761,22 @@ function mostrarQR(url, titulo, explica){
     el('h2', {}, titulo), el('p', {class:'sub2'}, explica || ''),
     el('img', {src: img, alt:'QR Code de acesso', style:'width:100%;max-width:300px;display:block;margin:12px auto;background:#fff;padding:10px;border-radius:12px'}),
     el('div', {class:'linha', style:'justify-content:center'},
-      (function(){ var b = el('button', {class:'peq', type:'button'}, '📋 Copiar QR'); b.addEventListener('click', function(){ copiarQR(cv, b); }); return b; })(),
-      el('button', {class:'peq sec', type:'button', onclick: function(){ var a = document.createElement('a'); a.href = img; a.download = 'qr-acesso.png'; a.click(); }}, '⬇️ Baixar imagem'),
+      (function(){ var b = el('button', {class:'peq', type:'button'}, 'Copiar QR'); b.addEventListener('click', function(){ copiarQR(cv, b); }); return b; })(),
+      el('button', {class:'peq sec', type:'button', onclick: function(){ var a = document.createElement('a'); a.href = img; a.download = 'qr-acesso.png'; a.click(); }}, 'Baixar imagem'),
       el('button', {class:'peq sec', type:'button', onclick: fechar}, 'Fechar'))));
   document.body.append(fundo);
 }
 /* Bloco de entrega: mensagem pronta + copiar + WhatsApp + link de acesso + QR Code */
 function blocoEntrega(texto, login, senha){
-  var btn = el('button', {class:'peq', type:'button'}, '📋 Copiar mensagem'); btn.addEventListener('click', function(){ copiar(texto, btn); });
-  var wa = el('a', {class:'peq', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'text-decoration:none'}, '💬 Enviar por WhatsApp');
+  var btn = el('button', {class:'peq', type:'button'}, 'Copiar mensagem'); btn.addEventListener('click', function(){ copiar(texto, btn); });
+  var wa = el('a', {class:'peq', href: linkWhatsApp(texto), target:'_blank', rel:'noopener', style:'text-decoration:none'}, 'Enviar por WhatsApp');
   var url = linkDeAcesso(login, senha);
-  var bl = el('button', {class:'peq sec', type:'button'}, '🔗 Copiar link de acesso'); bl.addEventListener('click', function(){ copiar(url, bl); });
-  var bq = el('button', {class:'peq sec', type:'button', onclick: function(){ mostrarQR(url, 'QR Code de acesso', 'Quem ler este QR Code abre o site com o login e a senha já preenchidos. Envie só para a pessoa certa.'); }}, '📱 Gerar QR Code');
+  var bl = el('button', {class:'peq sec', type:'button'}, 'Copiar link de acesso'); bl.addEventListener('click', function(){ copiar(url, bl); });
+  var bq = el('button', {class:'peq sec', type:'button', onclick: function(){ mostrarQR(url, 'QR Code de acesso', 'Quem ler este QR Code abre o site com o login e a senha já preenchidos. Envie só para a pessoa certa.'); }}, 'Gerar QR Code');
   return el('div', {},
     el('div', {class:'entrega'}, texto),
     el('div', {class:'linha', style:'margin-top:8px;gap:6px'}, btn, wa, bl, bq),
-    el('p', {class:'sub2'}, '🔒 O link e o QR Code levam o login e a senha dentro deles. Envie só para a pessoa certa.'));
+    el('p', {class:'sub2'}, 'O link e o QR Code levam o login e a senha dentro deles. Envie só para a pessoa certa.'));
 }
 var cartaoVis = null, cartaoVisEm = 0;
 function cartaoVisitas(){
@@ -2797,11 +2797,11 @@ function cartaoVisitas(){
       itens.length ? el('ul', {style:'margin:0;padding-left:18px'}, itens.map(function(i){ return el('li', {}, (i[campo] || 'direto') + ' — ', el('b', {}, i.visitas)); })) : el('p', {class:'sub2'}, 'Sem dados ainda.'));
   }
   async function carregar(){
-    caixa.replaceChildren(el('h2', {}, '📊 Visitas do site'), el('p', {class:'sub'}, 'Carregando…'));
+    caixa.replaceChildren(el('h2', {}, 'Visitas do site'), el('p', {class:'sub'}, 'Carregando…'));
     var r = await sb.rpc('estatisticas_site', {p_dias: dias});
-    if(r.error || !r.data){ caixa.replaceChildren(el('h2', {}, '📊 Visitas do site'), msg('erro', 'Não foi possível carregar as visitas.')); return; }
+    if(r.error || !r.data){ caixa.replaceChildren(el('h2', {}, 'Visitas do site'), msg('erro', 'Não foi possível carregar as visitas.')); return; }
     var d = r.data;
-    caixa.replaceChildren(el('h2', {}, '📊 Visitas do site'),
+    caixa.replaceChildren(el('h2', {}, 'Visitas do site'),
       el('p', {class:'sub'}, 'Contagem anônima: sem cookies, sem IP e sem dados pessoais. Robôs e o sinal “Não rastrear” ficam de fora.'),
       el('div', {class:'linha', style:'margin-bottom:8px'}, [7, 30, 90].map(function(n){
         return el('button', {class: 'peq' + (n === dias ? '' : ' sec'), 'aria-pressed': n === dias ? 'true' : 'false', onclick: function(){ dias = n; carregar(); }}, 'Últimos ' + n + ' dias'); })),
@@ -2823,20 +2823,20 @@ function cartaoDepoimentos(){
     carregar();
   }
   async function carregar(){
-    caixa.replaceChildren(el('h2', {}, '💬 Depoimentos'), el('p', {class:'sub'}, 'Carregando…'));
+    caixa.replaceChildren(el('h2', {}, 'Depoimentos'), el('p', {class:'sub'}, 'Carregando…'));
     var r = await sb.rpc('listar_depoimentos');
-    if(r.error){ caixa.replaceChildren(el('h2', {}, '💬 Depoimentos'), msg('erro', 'Não foi possível carregar os depoimentos.')); return; }
+    if(r.error){ caixa.replaceChildren(el('h2', {}, 'Depoimentos'), msg('erro', 'Não foi possível carregar os depoimentos.')); return; }
     var L = r.data || [], pend = L.filter(function(x){ return !x.aprovado; }).length;
-    caixa.replaceChildren(el('h2', {}, '💬 Depoimentos'),
+    caixa.replaceChildren(el('h2', {}, 'Depoimentos'),
       el('p', {class:'sub'}, pend ? pend + (pend === 1 ? ' depoimento aguarda' : ' depoimentos aguardam') + ' a sua aprovação. Só os aprovados aparecem no site.' : 'Nenhum depoimento aguardando aprovação. Os professores enviam em “Como funciona”.'),
       L.length ? el('div', {}, L.map(function(x){
         return el('div', {style:'border:2px solid ' + (x.aprovado ? 'var(--linha)' : 'var(--marca)') + ';border-radius:14px;padding:12px;margin:10px 0'},
           el('p', {style:'margin:0 0 6px'}, '“' + x.texto + '”'),
-          el('p', {class:'sub2', style:'margin:0 0 8px'}, x.nome + (x.funcao ? ' · ' + x.funcao : '') + (x.aprovado ? ' · ✅ publicado' : ' · ⏳ pendente')),
+          el('p', {class:'sub2', style:'margin:0 0 8px'}, x.nome + (x.funcao ? ' · ' + x.funcao : '') + (x.aprovado ? ' · publicado' : ' · pendente')),
           el('div', {class:'linha'},
             x.aprovado ? el('button', {class:'peq sec', onclick: function(){ agir(x.id, 'ocultar'); }}, 'Ocultar do site')
-                       : el('button', {class:'peq', onclick: function(){ agir(x.id, 'aprovar'); }}, '✅ Aprovar e publicar'),
-            el('button', {class:'peq sec', onclick: function(){ if(window.confirm('Excluir este depoimento de vez?')) agir(x.id, 'excluir'); }}, '🗑️ Excluir')));
+                       : el('button', {class:'peq', onclick: function(){ agir(x.id, 'aprovar'); }}, 'Aprovar e publicar'),
+            el('button', {class:'peq sec', onclick: function(){ if(window.confirm('Excluir este depoimento de vez?')) agir(x.id, 'excluir'); }}, 'Excluir')));
       })) : el('p', {class:'sub2'}, 'Ainda não há depoimentos.'));
   }
   carregar();
@@ -2849,24 +2849,24 @@ function cartaoAvisos(){
   var ASSUNTO = 'Novidade no Gamifica Educação';
   var CORPO = 'Olá!\n\nChegou novidade no Gamifica Educação. Veja aqui: https://gamificaeducacao.com.br/novidades.html\n\nPara não receber mais estes avisos: https://gamificaeducacao.com.br/novidades.html#cancelar\n\nProf. Dr. Haroldo Aleixo de Lima Junior';
   async function carregar(){
-    caixa.replaceChildren(el('h2', {}, '📧 Avisos de novidades'), el('p', {class:'sub'}, 'Carregando…'));
+    caixa.replaceChildren(el('h2', {}, 'Avisos de novidades'), el('p', {class:'sub'}, 'Carregando…'));
     var r = await sb.rpc('listar_assinantes_novidades');
-    if(r.error || !r.data){ caixa.replaceChildren(el('h2', {}, '📧 Avisos de novidades'), msg('erro', 'Não foi possível carregar a lista.')); return; }
+    if(r.error || !r.data){ caixa.replaceChildren(el('h2', {}, 'Avisos de novidades'), msg('erro', 'Não foi possível carregar a lista.')); return; }
     var d = r.data, emails = d.emails || [], partes = [];
     for(var i = 0; i < emails.length; i += 40) partes.push(emails.slice(i, i + 40));
     var botoes = partes.map(function(grupo, n){
       return el('button', {class:'peq', onclick: function(){
         window.location.href = 'mailto:?bcc=' + encodeURIComponent(grupo.join(',')) + '&subject=' + encodeURIComponent(ASSUNTO) + '&body=' + encodeURIComponent(CORPO);
-      }}, '✉️ Escrever aviso' + (partes.length > 1 ? ' (parte ' + (n + 1) + ' de ' + partes.length + ')' : ''));
+      }}, 'Escrever aviso' + (partes.length > 1 ? ' (parte ' + (n + 1) + ' de ' + partes.length + ')' : ''));
     });
     var aviso = el('p', {class:'sub2', role:'status', 'aria-live':'polite'});
-    caixa.replaceChildren(el('h2', {}, '📧 Avisos de novidades'),
+    caixa.replaceChildren(el('h2', {}, 'Avisos de novidades'),
       el('p', {class:'sub'}, 'Quem se cadastra em “Novidades” entra nesta lista. Ao clicar em “Escrever aviso”, seu programa de e-mail abre com todos em cópia oculta, pronto para enviar.'),
       el('div', {class:'resumo'}, el('div', {}, el('b', {}, d.ativos), 'cadastrados ativos'), el('div', {}, el('b', {}, d.cancelados), 'cancelaram')),
       emails.length ? el('div', {class:'linha', style:'margin-top:10px'}, botoes.concat([
         el('button', {class:'peq sec', onclick: function(){
-          (navigator.clipboard ? navigator.clipboard.writeText(emails.join(', ')) : Promise.reject()).then(function(){ aviso.textContent = '✅ E-mails copiados.'; }).catch(function(){ aviso.textContent = 'Não consegui copiar automaticamente.'; });
-        }}, '📋 Copiar e-mails')])) : el('p', {class:'sub2'}, 'Ainda não há cadastrados.'),
+          (navigator.clipboard ? navigator.clipboard.writeText(emails.join(', ')) : Promise.reject()).then(function(){ aviso.textContent = 'E-mails copiados.'; }).catch(function(){ aviso.textContent = 'Não consegui copiar automaticamente.'; });
+        }}, 'Copiar e-mails')])) : el('p', {class:'sub2'}, 'Ainda não há cadastrados.'),
       aviso);
   }
   carregar();
@@ -2881,7 +2881,7 @@ function cartaoItens(){
     var ocultos = todos.filter(function(id){ return OCULTOS[id]; });
     var t = buscaItens.trim().toLowerCase();
     var achados = t ? todos.filter(function(id){ return !OCULTOS[id] && (window.JOGOS[id].nome + ' ' + id).toLowerCase().indexOf(t) >= 0; }).slice(0, 12) : [];
-    var rotulo = {jogo:'🎮 Jogo', simulador:'🔬 Simulador', ferramenta:'🧰 Ferramenta'};
+    var rotulo = {jogo:'Jogo', simulador:'Simulador', ferramenta:'Ferramenta'};
     async function mudar(id, ocultar){
       if(ocultar && !window.confirm('Excluir "' + window.JOGOS[id].nome + '" do site?\n\nEle some dos jogos, simuladores, ferramentas e do catálogo. Você pode restaurar depois, aqui mesmo.')) return;
       var r = await sb.rpc('ocultar_item', {p_id: id, p_ocultar: ocultar});
@@ -2892,11 +2892,11 @@ function cartaoItens(){
     function linha(id, ocultar){
       return el('div', {class:'linha', style:'justify-content:space-between;padding:8px 0;border-top:1px solid var(--linha)'},
         el('span', {}, el('b', {}, (window.JOGOS[id].emoji || '') + ' ' + window.JOGOS[id].nome), ' ', el('small', {style:'color:var(--tinta2)'}, rotulo[tipoDe(id)] || '')),
-        el('button', {class:'peq sec', onclick: function(){ mudar(id, ocultar); }}, ocultar ? '🗑️ Excluir do site' : '↩️ Restaurar'));
+        el('button', {class:'peq sec', onclick: function(){ mudar(id, ocultar); }}, ocultar ? 'Excluir do site' : 'Restaurar'));
     }
     var campo = el('input', {type:'search', placeholder:'Digite o nome do jogo, simulador ou ferramenta', value: buscaItens, 'aria-label':'Buscar item',
       oninput: function(){ buscaItens = this.value; desenhar(); var c = caixa.querySelector('input'); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }});
-    caixa.replaceChildren(el('h2', {}, '🗑️ Excluir do site'),
+    caixa.replaceChildren(el('h2', {}, 'Excluir do site'),
       el('p', {class:'sub'}, 'Procure o item e clique em excluir. Ele some do site na hora e pode ser restaurado depois. Tarefas já enviadas às turmas continuam abrindo.'),
       aviso || null, campo,
       t ? (achados.length ? el('div', {style:'margin-top:8px'}, achados.map(function(id){ return linha(id, true); })) : el('p', {class:'vazio'}, 'Nenhum item encontrado.')) : null,
@@ -2912,8 +2912,8 @@ function desenharAdmin(){
   var validade = el('input', {type:'date', id:'cVal'});
   var obs = el('input', {type:'text', id:'cObs', maxlength:'300', placeholder:'Ex.: pagou via Pix em 26/10 (opcional)'});
   var valorNovo = el('input', {type:'number', id:'cValor', min:'0', step:'0.01', placeholder:'Ex.: 49,90'});
-  var tipo = el('select', {id:'cTipo'}, el('option', {value:'assinante'}, '👤 Professor (assinante)'), el('option', {value:'admin'}, '🛡️ Administrador'));
-  var aviso = el('div'), botao = el('button', {type:'submit', class:'grande'}, '➕ Criar conta');
+  var tipo = el('select', {id:'cTipo'}, el('option', {value:'assinante'}, 'Professor (assinante)'), el('option', {value:'admin'}, 'Administrador'));
+  var aviso = el('div'), botao = el('button', {type:'submit', class:'grande'}, 'Criar conta');
   nome.addEventListener('input', function(){
     if(login.dataset.mexeu) return;
     var p = nome.value.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).filter(Boolean);
@@ -2935,14 +2935,14 @@ function desenharAdmin(){
       '\nAtenção: o login funciona em um aparelho por vez. Não compartilhe sua senha.';
     await carregarContas(); desenharAdmin();
     var area = document.getElementById('entrega');
-    if(area){ area.replaceChildren(msg('ok', '✅ Conta criada! Envie estes dados para a pessoa:'), blocoEntrega(texto, corpo.login, corpo.senha)); area.scrollIntoView({behavior:'smooth', block:'center'}); }
+    if(area){ area.replaceChildren(msg('ok', 'Conta criada! Envie estes dados para a pessoa:'), blocoEntrega(texto, corpo.login, corpo.senha)); area.scrollIntoView({behavior:'smooth', block:'center'}); }
   }},
     el('div', {class:'duas'},
       el('div', {}, el('label', {for:'cNome'}, 'Nome da pessoa'), nome),
       el('div', {}, el('label', {for:'cLogin'}, 'Login'), login)),
     el('div', {class:'duas'},
       el('div', {}, el('label', {for:'cSenha'}, 'Senha'), el('div', {class:'linha', style:'flex-wrap:nowrap'}, senha,
-        el('button', {type:'button', class:'peq sec', onclick: function(){ senha.value = gerarSenha(); }, title:'Gerar outra senha'}, '🎲'))),
+        el('button', {type:'button', class:'peq sec', onclick: function(){ senha.value = gerarSenha(); }, title:'Gerar outra senha'}, 'Gerar'))),
       el('div', {}, el('label', {for:'cVal'}, 'Acesso válido até (opcional)'), validade)),
     el('div', {class:'duas'}, el('div', {}, el('label', {for:'cObs'}, 'Observação (só você vê)'), obs), el('div', {}, el('label', {for:'cValor'}, 'Valor pago (R$, opcional)'), valorNovo)),
     el('div', {class:'duas'}, el('div', {}, el('label', {for:'cTipo'}, 'Tipo de conta'), tipo), el('div')),
@@ -2955,15 +2955,15 @@ function desenharAdmin(){
   var ativos = contas.filter(function(c){ return situacao(c).cls === 'aberta'; }).length;
   var online = contas.filter(function(c){ return c.online; }).length;
   var recebido = contas.reduce(function(t, c){ return t + Number(c.valor_pago || 0); }, 0);
-  var busca = el('input', {type:'search', placeholder:'🔎 Procurar por nome ou login', value: buscaContas, oninput: function(){
+  var busca = el('input', {type:'search', placeholder:'Procurar por nome ou login', value: buscaContas, oninput: function(){
     buscaContas = this.value; var pos = this.selectionStart; desenharAdmin(); var b = document.getElementById('buscaC'); if(b){ b.focus(); try{ b.setSelectionRange(pos, pos); }catch(e){} }
   }, id:'buscaC'});
 
   app.replaceChildren(
-    el('div', {class:'card'}, el('h2', {}, '➕ Criar usuário (login e senha)'),
-      el('p', {class:'sub'}, 'Escolha o login e a senha e envie para a pessoa. Para mudar login ou senha de quem já tem conta, use ✏️ Editar na lista abaixo.'), form),
+    el('div', {class:'card'}, el('h2', {}, 'Criar usuário (login e senha)'),
+      el('p', {class:'sub'}, 'Escolha o login e a senha e envie para a pessoa. Para mudar login ou senha de quem já tem conta, use Editar na lista abaixo.'), form),
     el('div', {id:'entrega'}),
-    el('div', {class:'card'}, el('h2', {}, '👥 Usuários e contas'),
+    el('div', {class:'card'}, el('h2', {}, 'Usuários e contas'),
       contas.erro ? msg('erro', 'Erro ao carregar: ' + contas.erro) : null,
       el('div', {class:'resumo'},
         el('div', {}, el('b', {}, contas.length), 'contas'),
@@ -2971,7 +2971,7 @@ function desenharAdmin(){
         el('div', {}, el('b', {}, online), 'usando agora'),
         el('div', {}, el('b', {}, 'R$ ' + recebido.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})), 'total recebido')),
       el('div', {class:'linha', style:'margin-bottom:12px'}, busca,
-        el('button', {class:'peq sec', onclick: async function(){ await carregarContas(); desenharAdmin(); }}, '🔄 Atualizar')),
+        el('button', {class:'peq sec', onclick: async function(){ await carregarContas(); desenharAdmin(); }}, 'Atualizar')),
       lista.length ? el('div', {class:'contas'}, lista.map(cartaoConta)) : el('p', {class:'vazio'}, 'Nenhuma conta encontrada.')),
     cartaoVisitas(), cartaoDepoimentos(), cartaoAvisos(), cartaoItens());
 }
@@ -2985,7 +2985,7 @@ function cartaoConta(c){
     await carregarContas(); desenharAdmin(); return true;
   }
   var botoes = [];
-  if(!eu) botoes.push(el('button', {class:'peq ' + (c.ativo ? 'perigo' : ''), onclick: function(){ atualizar({p_ativo: !c.ativo}); }}, c.ativo ? '⛔ Bloquear' : '✅ Desbloquear'));
+  if(!eu) botoes.push(el('button', {class:'peq ' + (c.ativo ? 'perigo' : ''), onclick: function(){ atualizar({p_ativo: !c.ativo}); }}, c.ativo ? 'Bloquear' : 'Desbloquear'));
   botoes.push(el('button', {class:'peq sec', onclick: function(){
     var n = el('input', {type:'text', value: c.nome, maxlength:'80'});
     var v = el('input', {type:'date', value: c.validade || ''});
@@ -2993,13 +2993,13 @@ function cartaoConta(c){
     var vl = el('input', {type:'number', min:'0', step:'0.01', value: c.valor_pago != null ? String(c.valor_pago) : ''});
     var lg = el('input', {type:'text', value: loginMostrado || '', maxlength:'80', autocapitalize:'none', spellcheck:'false'});
     var sn = el('input', {type:'text', maxlength:'60', autocomplete:'off', autocapitalize:'none', autocorrect:'off', spellcheck:'false', placeholder:'Deixe vazio para manter a atual'});
-    var tp = el('select', {disabled: eu ? 'disabled' : null}, el('option', {value:'assinante'}, '👤 Professor (assinante)'), el('option', {value:'admin'}, '🛡️ Administrador'));
+    var tp = el('select', {disabled: eu ? 'disabled' : null}, el('option', {value:'assinante'}, 'Professor (assinante)'), el('option', {value:'admin'}, 'Administrador'));
     tp.value = c.papel === 'admin' ? 'admin' : 'assinante';
     extra.replaceChildren(el('div', {class:'editar-conta'},
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Nome'), n), el('div', {}, el('label', {}, 'Acesso válido até (vazio = sem prazo)'), v)),
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Login'), lg),
         el('div', {}, el('label', {}, 'Nova senha (mín. 6 caracteres)'), el('div', {class:'linha', style:'flex-wrap:nowrap'}, sn,
-          el('button', {type:'button', class:'peq sec', title:'Gerar senha', onclick: function(){ sn.value = gerarSenha(); }}, '🎲')))),
+          el('button', {type:'button', class:'peq sec', title:'Gerar senha', onclick: function(){ sn.value = gerarSenha(); }}, 'Gerar')))),
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Tipo de conta'), tp), el('div')),
       el('div', {class:'duas'}, el('div', {}, el('label', {}, 'Observação'), o), el('div', {}, el('label', {}, 'Valor pago (R$)'), vl)),
       el('div', {class:'linha', style:'margin-top:10px'},
@@ -3018,11 +3018,11 @@ function cartaoConta(c){
             var area = document.getElementById('entrega');
             var lgFinal = novoLogin || loginMostrado;
             var texto = 'Seus dados de acesso ao Gamifica Educação foram atualizados:\n👤 Login: ' + lgFinal + (novaSenha ? '\n🔑 Senha: ' + novaSenha : '');
-            if(area){ area.replaceChildren(msg('ok', '✅ Conta de ' + (n.value.trim() || c.nome) + ' atualizada. Envie os dados novos:'), blocoEntrega(texto, lgFinal, novaSenha)); area.scrollIntoView({behavior:'smooth', block:'center'}); }
+            if(area){ area.replaceChildren(msg('ok', 'Conta de ' + (n.value.trim() || c.nome) + ' atualizada. Envie os dados novos:'), blocoEntrega(texto, lgFinal, novaSenha)); area.scrollIntoView({behavior:'smooth', block:'center'}); }
           }
-        }}, '💾 Salvar'),
+        }}, 'Salvar'),
         el('button', {class:'peq sec', onclick: function(){ extra.replaceChildren(); }}, 'Cancelar'))));
-  }}, '✏️ Editar'));
+  }}, 'Editar'));
   /* Compartilhar: mensagem pronta (WhatsApp, copiar, link e QR Code). A senha não fica guardada no sistema; digite a que a pessoa usa ou gere uma nova. */
   botoes.push(el('button', {class:'peq', onclick: function(){
     var campoSenha = el('input', {type:'text', maxlength:'60', autocapitalize:'none', autocorrect:'off', spellcheck:'false', placeholder:'Digite a senha desta pessoa (opcional)', autocomplete:'off', style:'flex:1;min-width:200px'});
@@ -3043,12 +3043,12 @@ function cartaoConta(c){
       var d = await r.json().catch(function(){ return {}; });
       if(!r.ok){ saida.replaceChildren(msg('erro', d.erro || 'Erro ao trocar a senha.')); return; }
       campoSenha.value = nova; montar();
-    }}, '🎲 Gerar senha nova');
+    }}, 'Gerar senha nova');
     extra.replaceChildren(el('div', {class:'card', style:'margin:0'},
-      el('p', {class:'sub2', style:'margin-top:0'}, '🔒 Por segurança o sistema não guarda a senha. Digite a senha que a pessoa usa ou gere uma nova.'),
+      el('p', {class:'sub2', style:'margin-top:0'}, 'Por segurança o sistema não guarda a senha. Digite a senha que a pessoa usa ou gere uma nova.'),
       el('div', {class:'linha', style:'gap:6px'}, campoSenha, gerar), saida));
     montar();
-  }}, '📤 Compartilhar'));
+  }}, 'Compartilhar'));
   if(!eu) botoes.push(el('button', {class:'peq sec', onclick: async function(){
     var nova = gerarSenha();
     if(!window.confirm('Trocar a senha de ' + c.nome + '? A pessoa será desconectada e só entrará com a senha nova.')) return;
@@ -3057,7 +3057,7 @@ function cartaoConta(c){
     if(!r.ok){ extra.replaceChildren(msg('erro', d.erro || 'Erro ao trocar a senha.')); return; }
     var texto = 'Sua nova senha do Gamifica Educação:\n👤 Login: ' + loginMostrado + '\n🔑 Senha: ' + nova;
     extra.replaceChildren(msg('ok', 'Senha trocada. Envie para a pessoa:'), blocoEntrega(texto, c.login || c.email, nova));
-  }}, '🔑 Nova senha'));
+  }}, 'Nova senha'));
   if(!eu && c.online) botoes.push(el('button', {class:'peq sec', onclick: async function(){
     var r = await sb.rpc('admin_derrubar', {p_id: c.id});
     if(!r.error){ await carregarContas(); desenharAdmin(); }
@@ -3065,32 +3065,32 @@ function cartaoConta(c){
   botoes.push(el('button', {class:'peq sec', onclick: async function(){
     var r = await sb.rpc('admin_historico', {p_id: c.id});
     if(r.error){ extra.replaceChildren(msg('erro', r.error.message)); return; }
-    var nomes = {entrou:'🟢 Entrou', derrubado:'🔁 Desconectado (entrou em outro aparelho)', saiu:'⚪ Saiu'};
+    var nomes = {entrou:'Entrou', derrubado:'Desconectado (entrou em outro aparelho)', saiu:'Saiu'};
     extra.replaceChildren(el('div', {class:'historico'},
       r.data.length ? r.data.map(function(h){ return el('div', {}, fmtData(h.quando) + ' — ' + (nomes[h.evento] || h.evento) + (h.aparelho ? ' · ' + h.aparelho : '')); }) : el('div', {}, 'Nenhum acesso ainda.')));
-  }}, '📜 Acessos'));
+  }}, 'Acessos'));
   if(!eu) botoes.push(el('button', {class:'peq perigo', onclick: async function(){
     if(!window.confirm('Excluir a conta de ' + c.nome + ' (' + loginMostrado + ')? A pessoa perde o acesso e as atividades de turma dela. Isso não pode ser desfeito.')) return;
     var r = await chamarFuncao('admin-contas', {acao:'excluir', id: c.id});
     var d = await r.json().catch(function(){ return {}; });
     if(!r.ok){ extra.replaceChildren(msg('erro', d.erro || 'Erro ao excluir.')); return; }
     await carregarContas(); desenharAdmin();
-  }}, '🗑 Excluir'));
+  }}, 'Excluir'));
 
   return el('div', {class:'conta' + (c.ativo ? '' : ' bloq')},
     el('div', {class:'conta-topo'},
       el('span', {class:'bolinha' + (c.online ? ' on' : ''), title: c.online ? 'Usando agora' : 'Fora do site'}),
       el('h3', {}, c.nome || '(sem nome)'), el('span', {class:'login'}, loginMostrado),
-      c.papel === 'admin' ? el('span', {class:'tag'}, '🛡️ Administrador') : null,
+      c.papel === 'admin' ? el('span', {class:'tag'}, 'Administrador') : null,
       el('span', {class:'tag ' + s.cls}, s.t)),
     el('div', {class:'conta-info'},
-      el('span', {}, c.online ? '🟢 Usando agora' : '🕒 Último acesso: ' + fmtData(c.ultimo_acesso)),
-      c.aparelho ? el('span', {}, '💻 ' + c.aparelho) : null,
-      c.validade ? el('span', {}, '📅 Até ' + fmtDia(c.validade)) : el('span', {}, '📅 Sem prazo'),
-      c.observacao ? el('span', {}, '📝 ' + c.observacao) : null,
-      el('span', {}, '💰 ' + (c.valor_pago != null ? 'R$ ' + Number(c.valor_pago).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : 'valor não informado'))),
+      el('span', {}, c.online ? 'Usando agora' : 'Último acesso: ' + fmtData(c.ultimo_acesso)),
+      c.aparelho ? el('span', {}, '' + c.aparelho) : null,
+      c.validade ? el('span', {}, 'Até ' + fmtDia(c.validade)) : el('span', {}, 'Sem prazo'),
+      c.observacao ? el('span', {}, '' + c.observacao) : null,
+      el('span', {}, '' + (c.valor_pago != null ? 'R$ ' + Number(c.valor_pago).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : 'valor não informado'))),
     (c.trocas_30d >= 3 || c.aparelhos_30d >= 4) ? el('div', {class:'alerta'},
-      '⚠️ Possível compartilhamento: ' + c.trocas_30d + ' desconexões por login em outro aparelho e ' + c.aparelhos_30d + ' aparelhos diferentes nos últimos 30 dias.') : null,
+      'Possível compartilhamento: ' + c.trocas_30d + ' desconexões por login em outro aparelho e ' + c.aparelhos_30d + ' aparelhos diferentes nos últimos 30 dias.') : null,
     el('div', {class:'linha'}, botoes), extra);
 }
 
