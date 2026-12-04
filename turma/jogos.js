@@ -600,6 +600,14 @@ window.JOGOS = {
     desc: "Jogo de Torre de Hanói em 3D, com a história da lenda, a matemática por trás (recursão e 2ⁿ − 1), gráfico e desafios com pontuação.",
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
+  "tangram-3d": {
+    bncc: ["EF04MA21", "EF06MA07", "EF07MA32"],
+    nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
+    nome: "Tangram 3D",
+    tema: "Figuras, frações e áreas",
+    desc: "Monte 11 figuras com as 7 peças em 3D (casa, barco, peixe, gato, foguete e até o quadrado clássico), descubra a fração e a área de cada peça em 8 perguntas e crie figuras livres. Com dicas, estrelas e pontuação.",
+    emoji: "🧩", cor: "coral", ferramenta: false, conteudo: "Geometria plana"
+  },
   "fazenda-contagem": {
     bncc: ["EF01MA01", "EF01MA02"],
     nivel: ["Fundamental 1"],

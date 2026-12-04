@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "14:56",
+    "titulo": "Novo: Tangram 3D",
+    "texto": "As 7 peças do Tangram em 3D: monte 11 figuras do fácil ao difícil, descubra quanto cada peça vale do quadrado (frações e áreas) e crie figuras livres. Funciona no celular, no tablet e no computador.",
+    "link": "/catalogo/tangram-3d.html",
+    "jogo": "tangram-3d"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "10:27",
     "titulo": "Parque das Formas: nível maior vale mais pontos",
     "texto": "Cada acerto agora vale 10 pts no Nível 1, 20 no Nível 2, 30 no Nível 3 e 40 no Nível 4. O valor aparece nos cartões dos níveis, em cada questão e na tela de resultado.",
