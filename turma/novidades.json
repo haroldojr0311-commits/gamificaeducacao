@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-04",
+    "hora": "10:08",
+    "titulo": "Parque das Formas: trilha de níveis",
+    "texto": "Ao terminar um nível, o aluno vê a trilha (Nível 1 → 4) e um botão para avançar direto ao próximo. Os níveis concluídos ficam marcados com a melhor nota, e a Arena já abre no próximo desafio.",
+    "link": "/catalogo/parque-das-formas-areas.html",
+    "jogo": "parque-das-formas-areas"
+  },
+  {
+    "data": "2026-12-04",
     "hora": "10:06",
     "titulo": "Ranking: pontos como desempate e visíveis",
     "texto": "A posição no ranking continua pela nota. Quando dois alunos empatam na nota, fica na frente quem fez mais pontos no jogo (antes era quem terminou primeiro). Os pontos agora aparecem na tabela de notas, no ranking ao vivo da TV, em “Jogando agora” e na planilha exportada."
