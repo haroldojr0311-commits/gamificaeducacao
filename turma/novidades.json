@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-04",
+    "hora": "07:17",
+    "titulo": "Geometria agora separada em plana e espacial",
+    "texto": "No filtro de conteúdo, a Geometria foi dividida em Geometria plana (figuras, áreas, ângulos, Pitágoras, plano cartesiano) e Geometria espacial (sólidos, volumes e planificações). O Parque das Formas agora aparece em Jogos › Geometria plana.",
+    "link": "/catalogo/?q=geometria",
+    "jogo": "parque-das-formas-areas"
+  },
+  {
     "data": "2026-12-03",
     "hora": "12:51",
     "titulo": "Novo: Missão PEFM-SP – Desafio FGV Arte",

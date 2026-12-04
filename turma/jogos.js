@@ -53,7 +53,7 @@ window.JOGOS = {
     tema: "Geometria plana",
     desc: "Plataforma com portões de perímetro e área das figuras planas.",
     emoji: "🥧", cor: "laranja",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "dossie-geometrico": {
     bncc: ["EF06MA17"],
@@ -62,7 +62,7 @@ window.JOGOS = {
     tema: "Figuras e sólidos",
     desc: "Investigação: abra as pistas e descubra qual é a figura geométrica.",
     emoji: "🕵️", cor: "coral",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "projeto-omega": {
     nivel: ["Fundamental 2", "Ensino Médio"],
@@ -177,7 +177,7 @@ window.JOGOS = {
     tema: "Ângulos de figuras planas e espaciais",
     desc: "Como as molduras impressas em 3D: o aluno encaixa peças vermelhas (ângulos internos) e verdes (ângulos externos) nos cantos de figuras planas e nas faces de sólidos girando em 3D (cubo, pirâmide, prisma hexagonal), depois leva as peças para o anel e descobre que a soma dos internos é (n − 2) · 180° e a dos externos é sempre 360°. Seis fases, pontos, estrelas, medalhas, chefão final e atividade de fixação.",
     emoji: "📐", cor: "coral",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "parque-das-formas-areas": {
     bncc: ["EF07MA31", "EF07MA32", "EF07MA33", "EF08MA19"],
@@ -186,7 +186,7 @@ window.JOGOS = {
     tema: "Áreas de figuras planas",
     desc: "Estúdio com 7 figuras (quadrado, retângulo, triângulo qualquer, equilátero e retângulo, paralelogramo, trapézio isósceles e retângulo, losango e círculo com raio e diâmetro): mexa nas medidas, veja a figura crescer e diminuir e veja a fórmula e o cálculo ao vivo, com malha de quadradinhos e comparação visual que mostra por que cada fórmula funciona. Arena com 10 desafios em 3 níveis (básico, pegadinhas e avançado com conversão de unidades e medida que falta), feedback que explica o erro do aluno, combo, XP, medalhas e diagnóstico por figura.",
     emoji: "🎡", cor: "amarelo",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "sete-leis-fundamentais": {
     bncc: ["EF07MA04", "EF08MA02", "EF09MA03"],
@@ -441,7 +441,7 @@ window.JOGOS = {
     tema: "Geometria plana",
     desc: "Estique elásticos nos pinos: área, perímetro, Pitágoras e simetria, com 10 desafios.",
     emoji: "📐", cor: "laranja",
-    tipo: "simulador", conteudo: "Geometria"
+    tipo: "simulador", conteudo: "Geometria plana"
   },
   "domino-equivalencias": {
     bncc: ["EF05MA06", "EF06MA08"],
@@ -477,7 +477,7 @@ window.JOGOS = {
     tema: "Plano cartesiano",
     desc: "Batalha naval contra o robô: leia e localize pontos (x, y), com radar de distância e ponto médio.",
     emoji: "🚢", cor: "azul",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "balanca-equacoes": {
     bncc: ["EF07MA18"],
@@ -622,7 +622,7 @@ window.JOGOS = {
     nome: "Monte o desenho",
     tema: "Figuras planas",
     desc: "Descubra quadrado, retângulo, triângulo e círculo e monte um desenho com eles. Perguntas e desenhos diferentes a cada partida (casinha, foguete, barco, robô e parque).",
-    emoji: "🔷", cor: "azul", ferramenta: false, conteudo: "Geometria"
+    emoji: "🔷", cor: "azul", ferramenta: false, conteudo: "Geometria plana"
   },
   "relogio-horas": {
     bncc: ["EF02MA19", "EF03MA23"],
@@ -645,7 +645,7 @@ window.JOGOS = {
     nome: "Plano Cartesiano · Desenhos",
     tema: "Plano cartesiano",
     desc: "Localize pontos pelas coordenadas (x, y) e descubra figuras ligando os pontos. Crie seu próprio desenho e imprima a atividade para os alunos.",
-    emoji: "📍", cor: "azul", ferramenta: false, conteudo: "Geometria", nivel: ["Fundamental 1", "Fundamental 2"]
+    emoji: "📍", cor: "azul", ferramenta: false, conteudo: "Geometria plana", nivel: ["Fundamental 1", "Fundamental 2"]
   },
   "memoria-horas": {
     bncc: ["EF03MA23"],
@@ -659,7 +659,7 @@ window.JOGOS = {
     nome: "Memória das áreas",
     tema: "Áreas de figuras planas",
     desc: "Relacione 12 figuras planas às fórmulas da área, do quadrado ao setor circular, com legenda do que significa cada letra.",
-    emoji: "📐", cor: "coral", ferramenta: false, conteudo: "Geometria", nivel: ["Fundamental 2", "Ensino Médio"]
+    emoji: "📐", cor: "coral", ferramenta: false, conteudo: "Geometria plana", nivel: ["Fundamental 2", "Ensino Médio"]
   },
   "memoria-fracoes-equivalentes": {
     bncc: ["EF05MA04", "EF06MA07"],
@@ -770,7 +770,7 @@ window.JOGOS = {
     tema: "Construções geométricas",
     desc: "Régua, compasso e transferidor na tela, com ímã nos pontos e cruzamentos. 6 construções guiadas com correção automática: triângulo equilátero, mediatriz, bissetriz, ângulo de 60°, triângulo 3-4-5 e soma dos ângulos do triângulo.",
     emoji: "📐", cor: "verde", ferramenta: false,
-    tipo: "simulador", conteudo: "Geometria"
+    tipo: "simulador", conteudo: "Geometria plana"
   },
   "enquete-ao-vivo": {
     conteudo: "Ao vivo com a turma",
@@ -868,7 +868,7 @@ window.JOGOS = {
     tipo: "simulador"
   },
   "pitagoras-agua-3d": {
-    conteudo: "Geometria",
+    conteudo: "Geometria plana",
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Pitágoras em 3D: encha os quadrados",
     tema: "Teorema de Pitágoras",
@@ -934,7 +934,7 @@ window.JOGOS = {
     tema: "Teorema de Tales e semelhança de triângulos",
     desc: "Refaça a experiência de Tales de Mileto no Egito: veja os raios de sol paralelos, compare a sombra da estaca com a da pirâmide 3D e descubra a altura. Depois, desafios com razão de semelhança.",
     emoji: "🔺", cor: "laranja",
-    conteudo: "Geometria"
+    conteudo: "Geometria plana"
   },
   "integral-na-gestao": {
     nivel: ["Superior"],
