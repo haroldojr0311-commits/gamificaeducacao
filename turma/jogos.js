@@ -72,6 +72,15 @@ window.JOGOS = {
     emoji: "🔐", cor: "lilas",
     conteudo: "Desafios"
   },
+  "olitef-2026-nivel-3": {
+    bncc: ["EM13MAT104", "EM13MAT203"],
+    nivel: ["Ensino Médio"],
+    nome: "Caderno Digital Estudante Nível 3 · OLITEF 2026",
+    tema: "Preparação para a OLITEF (Ensino Médio)",
+    desc: "Game baseado no Caderno do Estudante Nível 3 da OLITEF 2026 (\"pés no chão e cabeça nas estrelas\"): 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Pé-de-Meia, jovem aprendiz, CET, publicidade e cartão de crédito; laboratórios de plano de compra, à vista × parcelado, porcentagem e juros simples × compostos; mini-jogo Renda Fixa ou Variável. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    emoji: "🌠", cor: "azul",
+    conteudo: "Educação Financeira"
+  },
   "olitef-2026-nivel-2": {
     bncc: ["EF08MA04", "EF09MA05"],
     nivel: ["Fundamental 2"],
