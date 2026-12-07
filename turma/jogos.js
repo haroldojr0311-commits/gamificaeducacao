@@ -72,6 +72,15 @@ window.JOGOS = {
     emoji: "🔐", cor: "lilas",
     conteudo: "Desafios"
   },
+  "olitef-2026-nivel-2": {
+    bncc: ["EF08MA04", "EF09MA05"],
+    nivel: ["Fundamental 2"],
+    nome: "Caderno Digital Estudante Nível 2 · OLITEF 2026",
+    tema: "Preparação para a OLITEF (8º e 9º anos)",
+    desc: "Game baseado no Caderno do Estudante Nível 2 da OLITEF 2026, com os conselhos da Vó Sabina: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Laboratórios de plano de compra, porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    emoji: "🎮", cor: "lilas",
+    conteudo: "Educação Financeira"
+  },
   "olitef-2026-nivel-1": {
     bncc: ["EF06MA13", "EF07MA02"],
     nivel: ["Fundamental 2"],
