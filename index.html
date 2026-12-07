@@ -414,7 +414,7 @@
 .resultado{font-size:14px;color:#64748b;margin:6px 0 14px}
 .aovivo-box{background:#eafaf2;border:2px solid #a6e4c6;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .aovivo-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.aovivo-topo select{padding:4px 8px;font-size:14px;margin:0}.tv-ordem{padding:6px 10px;font-size:16px;border-radius:10px;margin:0}
-.aovivo-lista{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.aovivo-item{background:#fff;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.aovivo-lista{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.aovivo-item{background:#fff;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}.aovivo-pct{display:inline-block;width:54px;height:8px;background:#d9e1ee;border-radius:999px;overflow:hidden}.aovivo-pct i{display:block;height:100%;background:#12865f;transition:width .6s}
 .tv-ranking{position:fixed;inset:0;z-index:9999;background:#13204a;color:#fff;display:none;flex-direction:column;padding:24px 4vw;overflow:auto;font-family:var(--f-corpo)}
 .tv-ranking.on{display:flex}
 .tv-topo{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
@@ -429,7 +429,7 @@
 @keyframes tvpisca{0%{transform:scale(1.03);background:rgba(166,228,198,.45)}100%{transform:none}}
 .tv-lista .pos{font-family:var(--f-display);font-size:clamp(22px,2.4vw,38px);text-align:center}
 .tv-lista .quem b{display:block;font-size:clamp(18px,2vw,32px)}.tv-lista .quem small{color:#c6cfee;font-size:clamp(13px,1.2vw,18px)}
-.tv-lista .prog{height:16px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}.tv-lista .prog i{display:block;height:100%;background:#12c08a;border-radius:999px;transition:width .8s}
+.tv-lista .prog{position:relative;height:clamp(20px,2vw,30px);background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}.tv-lista .prog b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.2vw,18px);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}.tv-lista .prog i{display:block;height:100%;background:#12c08a;border-radius:999px;transition:width .8s}
 .tv-lista li.fim .prog i{background:#ffd23f}
 .tv-lista .nt{font-family:var(--f-display);font-size:clamp(26px,3vw,48px);text-align:right}.tv-lista .nt.alta{color:#8ec5ff}.tv-lista .nt.baixa{color:#ff6b6b}
 .tv-vazio{font-size:28px;text-align:center;margin-top:20vh;color:#c6cfee}
@@ -2317,6 +2317,12 @@ function rankingAoVivo(linhas){
       ((b.nota === null ? -1 : b.nota) - (a.nota === null ? -1 : a.nota)) || (a.quando - b.quando) || a.nome.localeCompare(b.nome, 'pt-BR');
   });
 }
+/* Porcentagem do progresso: questões respondidas ÷ total da atividade × 100 (quem concluiu = 100%) */
+function pctProgresso(x){
+  if(!x.vivo) return 100;
+  if(!x.total) return null;
+  return Math.max(0, Math.min(100, Math.round((Number(x.resp) || 0) * 100 / x.total)));
+}
 /* Ordem da lista ao vivo: 'nota' (acertos em relação ao total) ou 'alfa' (ordem alfabética, só enquanto a tela estiver aberta). */
 var ordemVivo = 'nota';   /* sempre abre na ordem das notas */
 try{ localStorage.removeItem('gm_ordem_vivo'); }catch(e){}
@@ -2364,11 +2370,11 @@ function desenharTV(a){
     lista.length === 0 ? el('p', {class:'tv-vazio'}, 'Aguardando os alunos começarem…') :
     el('ol', {class:'tv-lista'}, lista.map(function(x, i){
       var k = x.nome + '|' + x.turma, mudou = antes[k] !== undefined && antes[k] !== x.nota; tvNotasAntes[k] = x.nota;
-      var pct = x.total ? Math.min(100, Math.round(x.resp * 100 / x.total)) : 0;
+      var pct = pctProgresso(x);
       return el('li', {class:(x.vivo ? 'vivo' : 'fim') + (mudou ? ' mudou' : '') + (!alfa && i < 3 ? ' top' + (i + 1) : '')},
         el('span', {class:'pos'}, alfa ? String(i + 1) : ({0:'🥇', 1:'🥈', 2:'🥉'}[i] || (i + 1) + 'º')),
         el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + x.total : (x.acertos ? x.acertos + ' acertos até agora' : 'começou agora')) : 'concluiu' + (x.total ? ' · acertou ' + x.acertos + ' de ' + x.total : '')) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : ''))),
-        el('span', {class:'prog'}, el('i', {style:'width:' + (x.vivo ? pct : 100) + '%'})),
+        el('span', {class:'prog', title:'Progresso na atividade'}, el('i', {style:'width:' + (pct || 0) + '%'}), el('b', {}, pct === null ? '—' : pct + '%')),
         el('span', {class:'nt ' + (x.nota !== null && x.nota >= 5 ? 'alta' : 'baixa')}, x.nota === null ? '—' : fmtNota(x.nota)));
     }))
   );
@@ -2443,7 +2449,11 @@ function desenharResultados(a){
   var blocoVivo = vivos.length ? el('div', {class:'aovivo-box'},
     el('div', {class:'aovivo-topo'}, el('b', {}, '🟢 Jogando agora (' + vivos.length + ')'), seletorOrdemVivo(a)),
     el('div', {class:'aovivo-lista'}, vivos.map(function(x){
-      return el('span', {class:'aovivo-item'}, x.nome + (x.turma ? ' (' + x.turma + ')' : '') + ': ' + (x.total ? x.resp + '/' + x.total + ' · nota parcial ' + fmtNota(x.nota) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : '') : 'começou'));
+      var pct = pctProgresso(x);
+      return el('span', {class:'aovivo-item'}, x.nome + (x.turma ? ' (' + x.turma + ')' : '') + ': ',
+        pct === null ? null : el('span', {class:'aovivo-pct', title:pct + '% da atividade feita'}, el('i', {style:'width:' + pct + '%'})),
+        pct === null ? null : el('b', {style:'color:#12865f'}, pct + '%'),
+        (x.total ? ' · ' + x.resp + '/' + x.total + ' · nota parcial ' + fmtNota(x.nota) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : '') : 'começou'));
     }))) : null;
   var corpo = linhas.length === 0
     ? el('p', {class:'vazio'}, 'Nenhum aluno enviou resultado ainda. Cole o link da atividade na Sala do Futuro ou no Moodle.')

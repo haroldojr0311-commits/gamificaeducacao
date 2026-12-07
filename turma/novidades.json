@@ -1,6 +1,13 @@
 [
   {
     "data": "2026-12-07",
+    "hora": "09:01",
+    "titulo": "Melhoria: porcentagem do progresso no acompanhamento ao vivo",
+    "texto": "Ao acompanhar uma tarefa ao vivo, o professor agora vê quantos por cento da atividade cada aluno já fez, na lista \"Jogando agora\" e no Ranking ao vivo da TV.",
+    "link": "/"
+  },
+  {
+    "data": "2026-12-07",
     "hora": "08:20",
     "titulo": "Novo: Caderno Digital Estudante Nível 3 · OLITEF 2026",
     "texto": "Game para o Ensino Médio baseado no caderno oficial da OLITEF 2026: 4 fases e 3 missões com Pé-de-Meia, jovem aprendiz, CET e cartão de crédito, laboratórios de à vista × parcelado e juros, e simulado final de 20 questões no formato da prova.",
