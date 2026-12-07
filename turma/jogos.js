@@ -72,6 +72,15 @@ window.JOGOS = {
     emoji: "🔐", cor: "lilas",
     conteudo: "Desafios"
   },
+  "olitef-2026-nivel-1": {
+    bncc: ["EF06MA13", "EF07MA02"],
+    nivel: ["Fundamental 2"],
+    nome: "Caderno Digital Estudante Nível 1 · OLITEF 2026",
+    tema: "Preparação para a OLITEF (6º e 7º anos)",
+    desc: "Mapa do tesouro baseado no Caderno do Estudante Nível 1 da OLITEF 2026: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável) com pistas, laboratórios de porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, o Baú Final: simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    emoji: "🧰", cor: "amarelo",
+    conteudo: "Educação Financeira"
+  },
   "forca-financeira": {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Forca Financeira",
