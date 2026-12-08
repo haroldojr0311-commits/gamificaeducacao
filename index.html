@@ -559,7 +559,7 @@
 <script src="turma/supabase-config.js"></script>
 <script src="turma/jogos.js?v=20261207082007"></script>
 <script src="turma/qr.js"></script>
-<script src="turma/resultado-jogo.js?v=20261202151036"></script>
+<script src="turma/resultado-jogo.js?v=20261208074326"></script>
 <script>ResultadoJogo.protegerPagina();</script>
 <script>
 (function(){
@@ -2296,7 +2296,8 @@ function consolidar(brutos){
 
 /* Junta notas finais e progresso ao vivo: quem está jogando aparece com a nota parcial (acertos ÷ total previsto × 10) */
 function rankingAoVivo(linhas){
-  var mapa = {};
+  var mapa = {}, totalEstimado = 0;
+  linhas.forEach(function(l){ totalEstimado = Math.max(totalEstimado, Number(l.escolhido.total_questoes) || 0); });
   linhas.forEach(function(l){ mapa[chaveAluno(l.escolhido)] = {nome: l.nome, turma: l.turma, final: l, nota: Number(l.escolhido.nota), acertos: l.escolhido.acertos, pts: Number(l.escolhido.pontos) || 0, total: l.escolhido.total_questoes, resp: l.escolhido.total_questoes, quando: Date.parse(l.escolhido.enviado_em)}; });
   progressoBruto.forEach(function(p){
     var k = chaveAluno(p), atual = mapa[k], t = Date.parse(p.atualizado_em);
@@ -2304,8 +2305,11 @@ function rankingAoVivo(linhas){
     if(atual && atual.final && atual.quando >= t) return;
     if(atual && atual.final && !(Number(p.respondidas) > 0)) return;   // já terminou e só reabriu o link: continua como "concluiu"
     if(Date.now() - t > 3 * 3600 * 1000) return;   // parou há mais de 3 horas: não aparece como "jogando"
-    mapa[k] = {nome: p.aluno_nome, turma: p.aluno_turma || '', vivo: true, nota: p.total_previsto ? Math.round(p.acertos * 100 / p.total_previsto) / 10 : null,
-      acertos: p.acertos, pts: Number(p.pontos) || 0, total: p.total_previsto, resp: p.respondidas, quando: t, recente: Date.now() - t < 120000};
+    /* Jogo que não informa o total: usa o total de quem já terminou esta atividade (estimado) */
+    var tp = Number(p.total_previsto) || 0, est = false;
+    if(!tp && totalEstimado && Number(p.respondidas) > 0){ tp = Math.max(totalEstimado, Number(p.respondidas) + 1); est = true; }
+    mapa[k] = {nome: p.aluno_nome, turma: p.aluno_turma || '', vivo: true, nota: tp ? Math.round(p.acertos * 100 / tp) / 10 : null,
+      acertos: p.acertos, pts: Number(p.pontos) || 0, total: tp || 0, resp: p.respondidas, estimado: est, quando: t, recente: Date.now() - t < 120000};
   });
   /* Ranking justo: conta os acertos em relação ao MAIOR total de atividades da turma.
      Quem fez 2 e acertou 2 (nota 10) não passa na frente de quem fez 20 e acertou 14 (nota 7). */
@@ -2321,7 +2325,7 @@ function rankingAoVivo(linhas){
 function pctProgresso(x){
   if(!x.vivo) return 100;
   if(!x.total) return null;
-  return Math.max(0, Math.min(100, Math.round((Number(x.resp) || 0) * 100 / x.total)));
+  return Math.max(0, Math.min(x.estimado ? 99 : 100, Math.round((Number(x.resp) || 0) * 100 / x.total)));
 }
 /* Ordem da lista ao vivo: 'nota' (acertos em relação ao total) ou 'alfa' (ordem alfabética, só enquanto a tela estiver aberta). */
 var ordemVivo = 'nota';   /* sempre abre na ordem das notas */
@@ -2373,7 +2377,7 @@ function desenharTV(a){
       var pct = pctProgresso(x);
       return el('li', {class:(x.vivo ? 'vivo' : 'fim') + (mudou ? ' mudou' : '') + (!alfa && i < 3 ? ' top' + (i + 1) : '')},
         el('span', {class:'pos'}, alfa ? String(i + 1) : ({0:'🥇', 1:'🥈', 2:'🥉'}[i] || (i + 1) + 'º')),
-        el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + x.total : (x.acertos ? x.acertos + ' acertos até agora' : 'começou agora')) : 'concluiu' + (x.total ? ' · acertou ' + x.acertos + ' de ' + x.total : '')) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : ''))),
+        el('span', {class:'quem'}, el('b', {}, x.nome), el('small', {}, (x.turma ? x.turma + ' · ' : '') + (x.vivo ? (x.total ? 'respondeu ' + x.resp + ' de ' + (x.estimado ? '~' : '') + x.total : (Number(x.resp) > 0 ? 'respondeu ' + x.resp + ' · ' + (Number(x.acertos) || 0) + ' acertos' : 'começou agora')) : 'concluiu' + (x.total ? ' · acertou ' + x.acertos + ' de ' + x.total : '')) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : ''))),
         el('span', {class:'prog', title:'Progresso na atividade'}, el('i', {style:'width:' + (pct || 0) + '%'}), el('b', {}, pct === null ? '—' : pct + '%')),
         el('span', {class:'nt ' + (x.nota !== null && x.nota >= 5 ? 'alta' : 'baixa')}, x.nota === null ? '—' : fmtNota(x.nota)));
     }))
@@ -2453,7 +2457,7 @@ function desenharResultados(a){
       return el('span', {class:'aovivo-item'}, x.nome + (x.turma ? ' (' + x.turma + ')' : '') + ': ',
         pct === null ? null : el('span', {class:'aovivo-pct', title:pct + '% da atividade feita'}, el('i', {style:'width:' + pct + '%'})),
         pct === null ? null : el('b', {style:'color:#12865f'}, pct + '%'),
-        (x.total ? ' · ' + x.resp + '/' + x.total + ' · nota parcial ' + fmtNota(x.nota) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : '') : 'começou'));
+        (x.total ? ' · ' + x.resp + '/' + (x.estimado ? '~' : '') + x.total + ' · nota parcial ' + fmtNota(x.nota) + (x.pts ? ' · ⭐ ' + x.pts + ' pts' : '') : (Number(x.resp) > 0 ? x.resp + ' respondidas · ' + (Number(x.acertos) || 0) + ' acertos' : 'começou')));
     }))) : null;
   var corpo = linhas.length === 0
     ? el('p', {class:'vazio'}, 'Nenhum aluno enviou resultado ainda. Cole o link da atividade na Sala do Futuro ou no Moodle.')

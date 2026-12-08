@@ -351,6 +351,25 @@
       try{ window.AudioContext = Patched; }catch(e){}
       if (window.webkitAudioContext){ try{ window.webkitAudioContext = Patched; }catch(e){} }
     }
+    /* Progresso ao vivo automático: jogos que contam as respostas (GAMIFICA.contar) mas não informam
+       o progresso passam a informar acertos e respondidas a cada resposta. Se o jogo informar sozinho, vale o dele. */
+    (function autoProgresso(){
+      var ligado = false, nativo = false;
+      function liga(){
+        var G = window.GAMIFICA;
+        if (ligado || !G || !G.noPortal || typeof G.progresso !== 'function' || typeof G.contar !== 'function') return;
+        ligado = true;
+        var pOrig = G.progresso, cOrig = G.contar;
+        G.progresso = function(){ nativo = true; return pOrig.apply(G, arguments); };
+        G.contar = function(){
+          var r = cOrig.apply(G, arguments);
+          if (!nativo){ try{ var k = G.contagem(); pOrig.call(G, k.certas, k.total, 0, 0); }catch(e){} }
+          return r;
+        };
+      }
+      document.addEventListener('DOMContentLoaded', liga);
+      window.addEventListener('load', liga);
+    })();
   }
   /* Som temático para QUALQUER item: clique, acerto, erro e fim, com sons conforme o tema.
      Usa o AudioContext já ligado ao controle geral (botão 🔊 do portal). */
