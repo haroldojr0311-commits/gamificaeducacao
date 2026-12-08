@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-08",
+    "hora": "07:39",
+    "titulo": "OLITEF Nível 1: porcentagem ao vivo",
+    "texto": "No acompanhamento ao vivo, o Caderno Digital Nível 1 agora mostra a porcentagem de cada aluno desde a primeira ilha (antes aparecia só \"começou\" até o simulado). A conta inclui as 7 ilhas e o simulado final.",
+    "link": "./?jogo=olitef-2026-nivel-1",
+    "jogo": "olitef-2026-nivel-1"
+  },
+  {
     "data": "2026-12-07",
     "hora": "09:01",
     "titulo": "Melhoria: porcentagem do progresso no acompanhamento ao vivo",
