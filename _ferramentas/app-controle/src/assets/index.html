@@ -99,13 +99,15 @@ const SVG={
  src:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 9l3 2-3 2M8 21h8"/></svg>'
 };
 const NOMES={tv:'TV',proj:'Projetor',ac:'Ar-condicionado'};
-const POP={tv:['Samsung','LG','TCL','Philips','Sony','Hisense','Panasonic','Toshiba','Xiaomi','Roku','Sharp','JVC'],
+const POP={tv:['Samsung','LG','TCL','Semp','Philips','Sony','Hisense','Panasonic','Toshiba','Xiaomi','Roku','Sharp','JVC'],
  proj:['Epson','BenQ','Optoma','LG','ViewSonic','Sony','Acer','Dell','NEC','Panasonic','InFocus','Hitachi'],
  ac:['LG','Samsung','Midea','GREE','Electrolux','Daikin','Fujitsu','Carrier','TCL','Hisense','Philco','Elgin']};
+const ALIAS={tv:{'Semp':['TCL','Toshiba']}};
+const comAlias=d=>{for(const t in ALIAS)for(const n in ALIAS[t])if(!d[t][n])d[t][n]=[].concat(...ALIAS[t][n].map(m=>d[t][m]||[]));return d};
 let DB=null, est=JSON.parse(localStorage.getItem('controles')||'[]');
 const salvar=()=>localStorage.setItem('controles',JSON.stringify(est));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),1800)}
-function carregar(){if(DB)return Promise.resolve(DB);if(window.DBIR){DB=window.DBIR;return Promise.resolve(DB)}return new Promise((ok,erro)=>{const sc=document.createElement('script');sc.src='codigos.js';sc.onload=()=>{DB=window.DBIR;ok(DB)};sc.onerror=()=>{toast('Erro ao carregar os códigos');erro()};document.head.appendChild(sc)})}
+function carregar(){if(DB)return Promise.resolve(DB);if(window.DBIR){DB=comAlias(window.DBIR);return Promise.resolve(DB)}return new Promise((ok,erro)=>{const sc=document.createElement('script');sc.src='codigos.js';sc.onload=()=>{DB=comAlias(window.DBIR);ok(DB)};sc.onerror=()=>{toast('Erro ao carregar os códigos');erro()};document.head.appendChild(sc)})}
 function norm(n){return n.toLowerCase().replace(/[^a-z0-9+\-]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')}
 /* mapa de funções: chave -> testes */
 const F={
