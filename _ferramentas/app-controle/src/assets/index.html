@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Controle da Sala</title>
+<style>
+:root{--bg:#0f1115;--pl:#181b22;--pl2:#20242d;--ln:#2a2f3a;--tx:#eceff4;--mu:#8b93a3;--ac:#f5a524;--rd:#e5484d;--gr:#30a46c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Roboto,system-ui,sans-serif;min-height:100%}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+header h1{font-size:19px;margin:0;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:0;background:var(--pl);color:var(--tx);font-size:18px;display:grid;place-items:center}
+main{padding:4px 16px 40px;max-width:480px;margin:0 auto}
+.aviso{background:#2a1f0b;border:1px solid #5b4214;color:#f7d38c;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.lst{display:grid;gap:10px}
+.card{display:flex;align-items:center;gap:14px;background:var(--pl);border:1px solid var(--ln);border-radius:16px;padding:14px;width:100%;color:var(--tx);text-align:left;font:inherit}
+.card:active{background:var(--pl2)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--pl2);display:grid;place-items:center;flex:none}
+.card .ic svg{width:24px;height:24px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card b{display:block;font-weight:600}.card small{color:var(--mu)}
+.vazio{color:var(--mu);text-align:center;padding:40px 10px}
+.prim{width:100%;border:0;border-radius:14px;background:var(--ac);color:#1b1305;font:600 16px Roboto,system-ui;padding:15px;margin-top:16px}
+.sec{width:100%;border:1px solid var(--ln);border-radius:14px;background:transparent;color:var(--tx);font:500 15px Roboto,system-ui;padding:13px;margin-top:10px}
+.busca{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--pl);color:var(--tx);font:inherit;margin-bottom:12px;user-select:text}
+.rot{color:var(--mu);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:16px 2px 8px}
+.marca{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--ln);color:var(--tx)}
+.marca span{color:var(--mu);font-size:13px}
+.teste{text-align:center;padding-top:20px}
+.teste p{color:var(--mu);margin:6px 0 24px}
+.big{width:132px;height:132px;border-radius:50%;border:0;background:var(--rd);color:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:0 10px 30px #e5484d40}
+.big svg{width:52px;height:52px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.big:active{transform:scale(.95)}
+.passo{font-size:13px;color:var(--mu);margin-top:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.ok{background:var(--gr);color:#fff}.nao{background:var(--pl2);color:var(--tx)}
+.duo button{border:0;border-radius:14px;padding:15px;font:600 15px Roboto,system-ui}
+.tbar{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;background:var(--pl);border-radius:20px;height:76px;text-align:center}
+.tbar button{border:0;background:transparent;color:var(--tx);font-size:30px;height:76px}.tbar button:active{color:var(--ac)}.tbar button[disabled]{opacity:.25}
+.tbar span{color:var(--mu);font-size:12px;letter-spacing:.08em}
+/* controle */
+.rc{display:grid;gap:14px}
+.lin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.k{height:54px;border-radius:16px;border:0;background:var(--pl);color:var(--tx);font:500 14px Roboto,system-ui;display:grid;place-items:center;padding:0 4px}
+.k svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k:active,.k.on{background:var(--ac);color:#1b1305}
+.k.pw{background:var(--rd);color:#fff}
+.k[disabled]{opacity:.25}
+.pad{position:relative;width:230px;height:230px;margin:6px auto;border-radius:50%;background:var(--pl);border:1px solid var(--ln)}
+.pad button{position:absolute;border:0;background:transparent;color:var(--tx);display:grid;place-items:center}
+.pad button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.pad .u{top:0;left:70px;width:90px;height:70px}.pad .d{bottom:0;left:70px;width:90px;height:70px}
+.pad .l{left:0;top:70px;width:70px;height:90px}.pad .r{right:0;top:70px;width:70px;height:90px}
+.pad .c{top:70px;left:70px;width:90px;height:90px;border-radius:50%;background:var(--pl2);font:600 16px Roboto}
+.pad button:active{color:var(--ac)}.pad .c:active{background:var(--ac);color:#1b1305}
+.pad button[disabled]{opacity:.25}
+.rock{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rk{background:var(--pl);border-radius:20px;display:grid;grid-template-rows:56px 26px 56px;text-align:center;align-items:center}
+.rk button{border:0;background:transparent;color:var(--tx);height:56px;font-size:26px}
+.rk button:active{color:var(--ac)}.rk button[disabled]{opacity:.25}
+.rk span{color:var(--mu);font-size:12px;letter-spacing:.08em}
+.temp{background:var(--pl);border-radius:20px;padding:18px;text-align:center}
+.temp .v{font-size:56px;font-weight:300;line-height:1}
+.temp .v sup{font-size:22px}
+.temp .m{color:var(--mu);font-size:13px;margin-top:4px}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mais{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mais .k{font-size:12px;height:48px}
+.tg{color:var(--mu);font-size:13px;text-align:center;padding:6px}
+.menu{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;z-index:20}
+.menu div{background:var(--pl);width:100%;border-radius:20px 20px 0 0;padding:16px 16px 28px}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--tx);font:inherit;padding:14px 6px;border-bottom:1px solid var(--ln)}
+.menu button.del{color:var(--rd)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:30;opacity:0;transition:.2s;pointer-events:none}
+.toast.v{opacity:1}
+.cred{color:#5d6473;font-size:11px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header><button class="ib" id="voltar" hidden aria-label="Voltar">‹</button><h1 id="tit">Controle da Sala</h1><button class="ib" id="opc" hidden aria-label="Opções">⋮</button></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script src="ir.js"></script>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const temIR=!!(window.IR&&IR.temIR());
+const SVG={
+ tv:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+ proj:'<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="2"/><circle cx="15" cy="12.5" r="2.5"/><path d="M6 11h3M5 17v2M19 17v2"/></svg>',
+ ac:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 10h12M7 16c0 2-1 3-1 4M12 16v4M17 16c0 2 1 3 1 4"/></svg>',
+ pw:'<svg viewBox="0 0 24 24"><path d="M12 3v8M6.5 7a8 8 0 1 0 11 0"/></svg>',
+ up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',dn:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+ lf:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',rt:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+ mute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+ menu:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+ src:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 9l3 2-3 2M8 21h8"/></svg>'
+};
+const NOMES={tv:'TV',proj:'Projetor',ac:'Ar-condicionado'};
+const POP={tv:['Samsung','LG','TCL','Philips','Sony','Hisense','Panasonic','Toshiba','Xiaomi','Roku','Sharp','JVC'],
+ proj:['Epson','BenQ','Optoma','LG','ViewSonic','Sony','Acer','Dell','NEC','Panasonic','InFocus','Hitachi'],
+ ac:['LG','Samsung','Midea','GREE','Electrolux','Daikin','Fujitsu','Carrier','TCL','Hisense','Philco','Elgin']};
+let DB=null, est=JSON.parse(localStorage.getItem('controles')||'[]');
+const salvar=()=>localStorage.setItem('controles',JSON.stringify(est));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),1800)}
+async function carregar(){if(!DB)DB=await (await fetch('codigos.json')).json();return DB}
+function norm(n){return n.toLowerCase().replace(/[^a-z0-9+\-]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')}
+/* mapa de funções: chave -> testes */
+const F={
+ power:/^(power|pwr|tv_pwr|tv_power|power_toggle|on_off|onoff|power_on_off|standby|power_standby|pow|powe)$/,
+ on:/^(on|power_on|pwr_on|poweron)$/, off:/^(off|power_off|pwr_off|poweroff)$/,
+ volup:/^(vol_up|vol\+|volume_up|vol_plus|volume\+|volup|v\+)$/, voldn:/^(vol_dn|vol-|vol_down|volume_down|volume-|vol_minus|voldown|v-)$/,
+ chup:/^(ch_next|ch\+|ch_up|channel_up|ch_plus|p\+|prog\+|chup)$/, chdn:/^(ch_prev|ch-|ch_down|channel_down|ch_minus|p-|prog-|chdown)$/,
+ mute:/^(mute|av_mute|a_v_mute|mute_av)$/, up:/^(up|cursor_up|arrow_up)$/, down:/^(down|cursor_down|arrow_down)$/,
+ left:/^(left|cursor_left|arrow_left)$/, right:/^(right|cursor_right|arrow_right)$/, ok:/^(ok|enter|select|confirm)$/,
+ back:/^(back|return|esc|previous_menu)$/, home:/^(home|smart_hub|smart|smart_menu|apps|smart_home)$/, menu:/^(menu|settings|setup)$/,
+ src:/^(source|input|sources|tv_av|av|input_select|source_search|search)$/, exit:/^(exit)$/, blank:/^(blank|av_mute|hide|shutter|black)$/, freeze:/^(freeze|still)$/,
+ tup:/^(temp\+|temp_up|up|temp_plus|temperature_up|t\+)$/, tdn:/^(temp-|temp_down|down|temp_minus|temperature_down|t-)$/,
+ mode:/^(mode|mod)$/, fan:/^(fan|speed|fan_speed|wind|fanspeed)$/, swing:/^(swing|swing_on|airflow|flap|louver)$/, timer:/^(timer|timer_on)$/, sleep:/^(sleep|sleep_on)$/,
+ cool:/^(cool|cool_hi|cooling)$/, dry:/^(dry|dh|dehum)$/, heat:/^(heat|heat_hi)$/, turbo:/^(turbo|jet|powerful)$/
+};
+function mapa(bs){const m={};bs.forEach((b,i)=>{const n=norm(b[0]);for(const k in F)if(m[k]===undefined&&F[k].test(n))m[k]=i;if(/^[0-9]$/.test(n)&&m['n'+n]===undefined)m['n'+n]=i;const t=n.match(/^cool_?(\d\d)$/);if(t)m['c'+t[1]]=i;});return m}
+function enviar(sig){
+ const r=IRcod(sig); if(!r){toast('Botão não suportado');return false}
+ if(!temIR){toast('Sem emissor infravermelho neste aparelho');return false}
+ IR.transmitir(r[0],r[1].join(','));IR.vibrar(18);return true;
+}
+function powerDe(m,tipo){const mp=mapa(m.b);let i=mp.power;if(i===undefined)i=tipo==='ac'?(mp.off??mp.on):(mp.on??mp.off);return i===undefined?null:m.b[i]}
+/* navegação */
+let pilha=[];
+function ir(fn,...a){pilha.push([fn,a]);fn(...a);scrollTo(0,0)}
+function voltar(){if(pilha.length>1){pilha.pop();const[fn,a]=pilha[pilha.length-1];fn(...a)}}
+$('#voltar').onclick=voltar;
+document.addEventListener('backbutton',voltar);
+window.voltarAndroid=()=>{if(pilha.length>1){voltar();return true}return false};
+function topo(t,v,o){$('#tit').textContent=t;$('#voltar').hidden=!v;$('#opc').hidden=!o}
+/* telas */
+function inicio(){
+ topo('Controle da Sala',false,false);
+ let h=temIR?'':'<div class="aviso">Este aparelho não tem emissor infravermelho. Use um celular com IR (Xiaomi, Redmi, Poco e outros) para controlar TV, projetor e ar-condicionado.</div>';
+ if(!est.length)h+='<div class="vazio">Nenhum controle ainda.<br>Adicione a TV, o projetor ou o ar-condicionado da sala.</div>';
+ h+='<div class="lst">'+est.map((c,i)=>`<button class="card" data-i="${i}"><span class="ic">${SVG[c.tipo]}</span><span><b>${esc(c.nome)}</b><small>${NOMES[c.tipo]} · ${esc(c.marca)}</small></span></button>`).join('')+'</div>';
+ h+='<button class="prim" id="add">+ Adicionar controle</button><div class="cred">Gamifica Educação · Prof. Dr. Haroldo Aleixo de Lima Junior</div>';
+ app.innerHTML=h;
+ app.querySelectorAll('.card').forEach(b=>b.onclick=()=>ir(controle,+b.dataset.i));
+ $('#add').onclick=()=>ir(tipos);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tipos(){subst=null;
+ topo('Adicionar controle',true,false);
+ app.innerHTML='<div class="lst">'+['tv','proj','ac'].map(t=>`<button class="card" data-t="${t}"><span class="ic">${SVG[t]}</span><span><b>${NOMES[t]}</b><small>${{tv:'Liga, volume, canais, entradas',proj:'Liga, fonte, tela preta, congelar',ac:'Liga, temperatura, modo, ventilação'}[t]}</small></span></button>`).join('')+'</div>';
+ app.querySelectorAll('.card').forEach(b=>b.onclick=()=>ir(marcas,b.dataset.t));
+}
+async function marcas(t){
+ topo(NOMES[t]+': marca',true,false);app.innerHTML='<div class="vazio">Carregando…</div>';
+ const db=(await carregar())[t];const todas=Object.keys(db).sort((a,b)=>a.localeCompare(b));
+ const pop=POP[t].filter(m=>db[m]);
+ const lin=m=>`<div class="marca" data-m="${esc(m)}">${esc(m)}<span>${db[m].length} código${db[m].length>1?'s':''}</span></div>`;
+ app.innerHTML=`<input class="busca" id="q" placeholder="Buscar marca" autocomplete="off"><div id="ls"></div>`;
+ const desenha=q=>{q=q.trim().toLowerCase();let h='';
+  if(!q){h+='<div class="rot">Mais usadas</div>'+pop.map(lin).join('')+'<div class="rot">Todas as marcas</div>'}
+  h+=todas.filter(m=>m.toLowerCase().includes(q)).map(lin).join('');
+  h+='<button class="sec" id="todos">Não achei a marca: testar todos os códigos</button>';
+  $('#ls').innerHTML=h;
+  $('#ls').querySelectorAll('.marca').forEach(e=>e.onclick=()=>ir(parear,t,e.dataset.m));
+  $('#todos').onclick=()=>ir(parear,t,'*');};
+ desenha('');$('#q').oninput=e=>desenha(e.target.value);
+}
+async function parear(t,marca){
+ const db=(await carregar())[t];
+ const lista=[];const vistos=new Set();
+ const fontes=marca==='*'?POP[t].filter(m=>db[m]).concat(Object.keys(db).filter(m=>!POP[t].includes(m))):[marca];
+ fontes.forEach(mc=>db[mc].forEach((m,i)=>{const p=powerDe(m,t);if(!p)return;const s=JSON.stringify(p.slice(1));if(vistos.has(s))return;vistos.add(s);lista.push({mc,i,p})}));
+ if(!lista.length){db[marca].forEach((m,i)=>lista.push({mc:marca,i,p:null}))}
+ let k=0;
+ const tela=()=>{const c=lista[k];
+  topo(marca==='*'?NOMES[t]:marca,true,false);
+  app.innerHTML=`<div class="teste"><h2 style="margin:0;font-weight:600">Aponte para ${t==='ac'?'o ar-condicionado':t==='tv'?'a TV':'o projetor'}</h2>
+  <p>Toque no botão e veja se ${t==='ac'?'o aparelho responde (apita, liga ou desliga)':'o aparelho liga ou desliga'}.</p>
+  <button class="big" id="pw">${SVG.pw}</button>
+  <div class="passo">Código ${k+1} de ${lista.length}${marca==='*'?' · '+esc(c.mc):''}</div>
+  <div class="duo"><button class="nao" id="n">Não respondeu</button><button class="ok" id="s">Funcionou</button></div>
+  ${k>0?'<button class="sec" id="ant">Voltar ao código anterior</button>':''}</div>`;
+  $('#pw').onclick=()=>{if(c.p)enviar(c.p);else toast('Este modelo não tem botão de ligar')};
+  $('#n').onclick=()=>{if(k<lista.length-1){k++;tela()}else{toast('Acabaram os códigos desta marca');}};
+  $('#s').onclick=()=>{const novo={tipo:t,marca:c.mc,i:c.i,nome:(t==='tv'?'TV':t==='proj'?'Projetor':'Ar')+' '+c.mc};let pos=est.length;if(subst!==null&&est[subst]){novo.nome=est[subst].nome;est[subst]=novo;pos=subst}else est.push(novo);subst=null;salvar();pilha=[[inicio,[]]];ir(controle,pos);toast('Controle salvo')};
+  if($('#ant'))$('#ant').onclick=()=>{k--;tela()};
+ };tela();
+}
+let rep=null,subst=null;
+function bt(cls,mp,key,html,lbl){const i=mp[key];return `<button class="${cls}" ${i===undefined?'disabled':`data-s="${i}"`} aria-label="${lbl||key}">${html}</button>`}
+async function controle(idx){
+ const c=est[idx];if(!c){inicio();return}
+ const m=(await carregar())[c.tipo][c.marca][c.i];const mp=mapa(m.b);
+ topo(c.nome,true,true);
+ let h='<div class="rc">';
+ const pwK=mp.power!==undefined?'power':(c.tipo==='ac'?'off':'on');
+ if(c.tipo==='ac'){
+  const temps=Object.keys(mp).filter(k=>/^c\d\d$/.test(k)).map(k=>+k.slice(1)).sort((a,b)=>a-b);
+  h+=`<div class="lin">${bt('k pw',mp,pwK,SVG.pw,'Ligar/Desligar')}${bt('k',mp,'mode','Modo')}${mp.on!==undefined&&pwK!=='on'?bt('k',mp,'on','Ligar'):bt('k',mp,'turbo','Turbo')}</div>`;
+  if(temps.length){c.t=c.t&&temps.includes(c.t)?c.t:(temps.includes(23)?23:temps[0]);
+   h+=`<div class="temp"><div class="v" id="tv">${c.t}<sup>°C</sup></div><div class="m">Resfriar · toque em − ou + para enviar</div></div>
+   <div class="rock"><div class="rk" style="grid-template-rows:56px"><button id="tm">−</button></div><div class="rk" style="grid-template-rows:56px"><button id="tp">+</button></div></div>`;}
+  else h+=`<div class="tbar">${bt('',mp,'tdn','−','Temperatura −')}<span>TEMPERATURA</span>${bt('',mp,'tup','+','Temperatura +')}</div>`;
+  h+=`<div class="lin">${bt('k',mp,'cool','Frio')}${bt('k',mp,'dry','Desumid.')}${bt('k',mp,'heat','Calor')}</div>
+   <div class="lin">${bt('k',mp,'fan','Ventilação')}${bt('k',mp,'swing','Aleta')}${bt('k',mp,'timer','Timer')}</div>`;
+ }else{
+  h+=`<div class="lin">${bt('k pw',mp,pwK,SVG.pw,'Ligar/Desligar')}${bt('k',mp,'src',SVG.src,'Fonte / Entrada')}${bt('k',mp,'mute',SVG.mute,'Mudo')}</div>`;
+  if(c.tipo==='proj')h+=`<div class="lin">${bt('k',mp,'blank','Tela preta')}${bt('k',mp,'freeze','Congelar')}${bt('k',mp,'off','Desligar')}</div>`;
+  h+=`<div class="pad">${bt('u',mp,'up',SVG.up,'Cima')}${bt('l',mp,'left',SVG.lf,'Esquerda')}${bt('c',mp,'ok','OK')}${bt('r',mp,'right',SVG.rt,'Direita')}${bt('d',mp,'down',SVG.dn,'Baixo')}</div>
+  <div class="lin">${bt('k',mp,'back',SVG.back,'Voltar')}${bt('k',mp,'home',SVG.home,'Início')}${bt('k',mp,'menu',SVG.menu,'Menu')}</div>
+  <div class="rock"><div class="rk">${bt('',mp,'volup','+','Volume +')}<span>VOL</span>${bt('',mp,'voldn','−','Volume −')}</div>
+  <div class="rk">${c.tipo==='tv'?bt('',mp,'chup','⌃','Canal +')+'<span>CANAL</span>'+bt('',mp,'chdn','⌄','Canal −'):bt('',mp,'exit','Sair')+'<span></span>'+bt('',mp,'off','Desl.')}</div></div>`;
+  if(c.tipo==='tv'&&mp.n1!==undefined)h+='<div class="rot">Números</div><div class="num">'+[1,2,3,4,5,6,7,8,9].map(n=>bt('k',mp,'n'+n,n)).join('')+'<span></span>'+bt('k',mp,'n0','0')+'<span></span></div>';
+ }
+ const usados=new Set(Object.values(mp));const resto=m.b.map((b,i)=>i).filter(i=>!usados.has(i));
+ if(resto.length)h+='<div class="rot">Mais botões</div><div class="mais">'+resto.map(i=>`<button class="k" data-s="${i}">${esc(m.b[i][0].replace(/_/g,' '))}</button>`).join('')+'</div>';
+ h+=`<div class="tg">Código: ${esc(m.m)}</div></div>`;
+ app.innerHTML=h;
+ const disp=(i,el)=>{el.classList.add('on');setTimeout(()=>el.classList.remove('on'),120);enviar(m.b[i])};
+ app.querySelectorAll('[data-s]').forEach(el=>{const i=+el.dataset.s;const repete=/^(volup|voldn|chup|chdn|up|down|left|right|tup|tdn)$/.test(Object.keys(mp).find(k=>mp[k]===i)||'');
+  el.addEventListener('pointerdown',e=>{e.preventDefault();disp(i,el);if(repete){clearInterval(rep);const t0=setTimeout(()=>{rep=setInterval(()=>disp(i,el),170)},450);el._t0=t0}});
+  const fim=()=>{clearTimeout(el._t0);clearInterval(rep)};el.addEventListener('pointerup',fim);el.addEventListener('pointerleave',fim);el.addEventListener('pointercancel',fim);});
+ const tset=d=>{const temps=Object.keys(mp).filter(k=>/^c\d\d$/.test(k)).map(k=>+k.slice(1)).sort((a,b)=>a-b);let j=temps.indexOf(c.t)+d;if(j<0||j>=temps.length)return;c.t=temps[j];salvar();$('#tv').innerHTML=c.t+'<sup>°C</sup>';enviar(m.b[mp['c'+c.t]])};
+ if($('#tm')){$('#tm').onclick=()=>tset(-1);$('#tp').onclick=()=>tset(1)}
+ $('#opc').onclick=()=>{const d=document.createElement('div');d.className='menu';
+  d.innerHTML=`<div><button id="m1">Renomear</button><button id="m2">Trocar código (testar de novo)</button><button id="m3" class="del">Excluir controle</button><button id="m4">Cancelar</button></div>`;
+  document.body.appendChild(d);const f=()=>d.remove();d.onclick=e=>{if(e.target===d)f()};
+  d.querySelector('#m1').onclick=()=>{f();const n=prompt('Nome do controle',c.nome);if(n&&n.trim()){c.nome=n.trim().slice(0,30);salvar();topo(c.nome,true,true)}};
+  d.querySelector('#m2').onclick=()=>{f();subst=idx;pilha=[[inicio,[]],[tipos,[]]];ir(parear,c.tipo,c.marca)};
+  d.querySelector('#m3').onclick=()=>{f();if(confirm('Excluir "'+c.nome+'"?')){est.splice(idx,1);salvar();pilha=[];ir(inicio)}};
+  d.querySelector('#m4').onclick=f;};
+}
+ir(inicio);
+</script>
+</body>
+</html>

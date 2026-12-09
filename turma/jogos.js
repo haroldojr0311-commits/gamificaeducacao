@@ -437,9 +437,9 @@ window.JOGOS = {
   "controle-universal": {
     conteudo: "Organização da sala",
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
-    nome: "Controle Universal da Sala",
+    nome: "Controle Universal da Sala (app Android)",
     tema: "Ferramenta do professor",
-    desc: "TV LG e Samsung, projetor Epson e BenQ, ar-condicionado LG e Samsung em um só controle, com cenas de aula.",
+    desc: "App Android que transforma o celular com infravermelho em controle de TV, projetor e ar-condicionado de mais de 100 marcas, como o Mi Remote.",
     emoji: "🎛️", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
