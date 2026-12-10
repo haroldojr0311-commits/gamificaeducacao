@@ -2772,8 +2772,7 @@ var CRITERIOS = {'1': '1 ou mais tarefas pendentes', '2': '2 ou mais tarefas pen
 function textoEncaminhamento(d){
   var lista = alunosEmAlerta(d), turma = rotuloTurma[cons.turma] || '';
   var linhas = lista.map(function(l, i){
-    return (i + 1) + '. ' + l.nome + ' — ' + l.pendentes.length + (l.pendentes.length === 1 ? ' tarefa pendente: ' : ' tarefas pendentes: ') +
-      l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; ') + '.';
+    return (i + 1) + '. ' + l.nome + ' (entregou ' + l.feitas + ' de ' + d.tarefas.length + ')';
   });
   return 'À Equipe Gestora,\n\n' +
     'Encaminho a relação dos estudantes da turma ' + turma + ' que não realizaram atividades pedagógicas atribuídas na plataforma Gamifica Educação (' + rotuloPeriodo().toLowerCase() + '; critério: ' + CRITERIOS[cons.criterio] + '). ' +
@@ -2823,8 +2822,10 @@ function desenharConsolidado(){
       'Contar também as tarefas que ainda estão no prazo'),
     el('button', {class:'peq sec', disabled: cons.turma ? null : 'disabled', onclick: recarregar}, '🔄 Atualizar'));
   var exportar = el('div', {class:'linha cons-export'},
-    bt('📄 Relatório Geral (PDF)', function(){ pdfRelatorioGeral(d); }),
-    bt('📝 Relatório Geral (Word)', function(){ wordRelatorioGeral(d); }),
+    bt('📨 Lista para a Gestão (PDF)', function(){ pdfGestao(d); }),
+    bt('📨 Lista para a Gestão (Word)', function(){ wordGestao(d); }),
+    bt('📄 Relatório completo (PDF)', function(){ pdfRelatorioGeral(d); }, ' sec'),
+    bt('📝 Relatório completo (Word)', function(){ wordRelatorioGeral(d); }, ' sec'),
     bt('🏆 Ranking (PDF)', function(){ pdfRanking(d); }, ' sec'),
     bt('🏆 Ranking (Word)', function(){ wordRanking(d); }, ' sec'));
 
@@ -3017,6 +3018,64 @@ async function pdfRelatorioGeral(d){
   else doc.text('Nenhum estudante se enquadra neste critério.', 12, y + 2);
   rodapePdf(doc);
   baixar(doc.output('blob'), nomeArquivoCons('relatorio-consolidado') + '.pdf');
+}
+/* Lista para a Gestão: 1 página, só os nomes de quem não está entregando as tarefas */
+function textoGestao(d){
+  return 'Encaminho os estudantes da turma ' + (rotuloTurma[cons.turma] || '') + ' que não estão realizando regularmente as tarefas atribuídas na plataforma Gamifica Educação (' +
+    rotuloPeriodo().toLowerCase() + '; ' + d.tarefas.length + (d.tarefas.length === 1 ? ' tarefa' : ' tarefas') + '; critério: ' + CRITERIOS[cons.criterio] + '). Solicito que sejam chamados para conversar com a equipe gestora.';
+}
+function listaGestao(d){ return alunosEmAlerta(d).slice().sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); }); }
+async function pdfGestao(d){
+  var J; try{ J = await carregarPdf(); }catch(e){ window.alert('A biblioteca de PDF não carregou. Verifique a internet e tente de novo.'); return; }
+  var doc = new J({orientation: 'portrait', unit: 'mm', format: 'a4'}), W = 210, H = 297, N = d.tarefas.length;
+  var lista = listaGestao(d), dois = lista.length > 30;
+  doc.setTextColor(29, 43, 83); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+  doc.text('Estudantes com tarefas não realizadas', W / 2, 16, {align: 'center'});
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+  doc.text('Turma: ' + (rotuloTurma[cons.turma] || '') + '   ·   Período: ' + rotuloPeriodo() + '   ·   Data: ' + new Date().toLocaleDateString('pt-BR'), W / 2, 23, {align: 'center'});
+  doc.text('À Equipe Gestora', 14, 33);
+  var intro = doc.splitTextToSize(textoGestao(d), W - 28); doc.text(intro, 14, 39);
+  var y = 39 + intro.length * 4.6 + 2;
+  if(!lista.length){ doc.setFont('helvetica', 'bold'); doc.text('Nenhum estudante se enquadra neste critério.', 14, y + 4); y += 10; }
+  else {
+    var linhas = lista.map(function(l, i){ return [(i + 1) + '', l.nome, l.feitas + '/' + N]; });
+    var corpo = linhas;
+    if(dois){ var m = Math.ceil(linhas.length / 2); corpo = linhas.slice(0, m).map(function(r, i){ return r.concat(linhas[m + i] || ['', '', '']); }); }
+    var cab = ['Nº', 'Nome do estudante', 'Entregou'];
+    var fonte = dois ? (corpo.length > 26 ? 8 : 9) : (corpo.length > 22 ? 9.5 : 11);
+    doc.autoTable({startY: y, head: [dois ? cab.concat(cab) : cab], body: corpo, theme: 'grid', margin: {left: 14, right: 14},
+      styles: {fontSize: fonte, cellPadding: dois ? 1.1 : 1.6, valign: 'middle', textColor: [29, 43, 83]}, headStyles: {fillColor: [29, 43, 83], textColor: 255},
+      columnStyles: dois ? {0: {cellWidth: 8, halign: 'center'}, 2: {cellWidth: 16, halign: 'center'}, 3: {cellWidth: 8, halign: 'center'}, 5: {cellWidth: 16, halign: 'center'}}
+        : {0: {cellWidth: 12, halign: 'center'}, 2: {cellWidth: 26, halign: 'center'}}});
+    y = doc.lastAutoTable.finalY;
+  }
+  y = Math.min(Math.max(y + 18, 0), H - 22);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+  doc.line(W / 2 - 40, y, W / 2 + 40, y); doc.text(nomeProfessor(), W / 2, y + 5, {align: 'center'});
+  doc.setFontSize(8); doc.setTextColor(93, 103, 133); doc.text('"Entregou" = tarefas entregues / tarefas atribuídas no período · Gamifica Educação', W / 2, H - 8, {align: 'center'});
+  baixar(doc.output('blob'), nomeArquivoCons('lista-gestao') + '.pdf');
+}
+async function wordGestao(d){
+  var D = await prepararWord(); if(!D) return;
+  var lista = listaGestao(d), N = d.tarefas.length, dois = lista.length > 30;
+  var larg = dois ? [500, 3519, 800, 500, 3519, 800] : [800, 7038, 1800], w = wordAjudantes(D, larg), tam = dois ? (lista.length > 52 ? 16 : 18) : (lista.length > 22 ? 19 : 22);
+  function p(t, o){ o = o || {}; return new D.Paragraph({alignment: o.centro ? D.AlignmentType.CENTER : (o.just ? D.AlignmentType.JUSTIFIED : D.AlignmentType.LEFT), spacing: {after: o.depois || 80},
+    children: [new D.TextRun({text: t, bold: !!o.negrito, size: o.tam || 21, font: 'Arial', color: '1D2B53'})]}); }
+  var linhas = lista.map(function(l, i){ return [(i + 1) + '', l.nome, l.feitas + '/' + N]; });
+  var corpo = linhas;
+  if(dois){ var m = Math.ceil(linhas.length / 2); corpo = linhas.slice(0, m).map(function(r, i){ return r.concat(linhas[m + i] || ['', '', '']); }); }
+  var cab = ['Nº', 'Nome do estudante', 'Entregou']; if(dois) cab = cab.concat(cab);
+  var filhos = [p('Estudantes com tarefas não realizadas', {centro: true, negrito: true, tam: 30, depois: 60}),
+    p('Turma: ' + (rotuloTurma[cons.turma] || '') + '   ·   Período: ' + rotuloPeriodo() + '   ·   Data: ' + new Date().toLocaleDateString('pt-BR'), {centro: true, depois: 200}),
+    p('À Equipe Gestora', {negrito: true}), p(textoGestao(d), {just: true, depois: 160})];
+  if(lista.length) filhos.push(new D.Table({width: {size: 9638, type: D.WidthType.DXA}, columnWidths: larg,
+    rows: [new D.TableRow({tableHeader: true, children: cab.map(function(t, i){ return w.cel(t, i, {negrito: true, fundo: 'E3E7FA', centro: t !== 'Nome do estudante', tam: tam}); })})]
+      .concat(corpo.map(function(r){ return new D.TableRow({cantSplit: true, children: r.map(function(v, i){ return w.cel(v, i, {centro: i % 3 !== 1, tam: tam}); })}); }))}));
+  else filhos.push(p('Nenhum estudante se enquadra neste critério.', {negrito: true}));
+  filhos.push(p('', {depois: 500}), p('______________________________________', {centro: true, depois: 20}), p(nomeProfessor(), {centro: true}));
+  var doc = new D.Document({creator: nomeProfessor(), title: 'Estudantes com tarefas não realizadas',
+    sections: [{properties: {page: {size: {width: 11906, height: 16838}, margin: {top: 850, bottom: 850, left: 1134, right: 1134}}}, children: filhos}]});
+  baixar(await D.Packer.toBlob(doc), nomeArquivoCons('lista-gestao') + '.docx');
 }
 async function pdfRanking(d){
   var J; try{ J = await carregarPdf(); }catch(e){ window.alert('A biblioteca de PDF não carregou. Verifique a internet e tente de novo.'); return; }
