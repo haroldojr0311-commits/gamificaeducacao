@@ -112,6 +112,7 @@ button.bt{font:inherit;cursor:pointer}
 @media(max-width:600px){.card .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -22px 12px;padding:2px 22px}.card .filtros::-webkit-scrollbar{display:none}.filtros button{white-space:nowrap;flex:none}
 .hero{padding:22px 16px}.numeros{grid-template-columns:repeat(4,1fr);gap:6px}.numeros div{padding:8px 2px;font-size:12px;line-height:1.25}.numeros b{font-size:1.5rem}
 #demos p:last-child{display:flex;overflow-x:auto;scrollbar-width:none}#demos .bt{white-space:nowrap;flex:none;padding:10px 14px}}
+a.tag{color:inherit;text-decoration:none}a.tag:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 """
 
@@ -157,7 +158,7 @@ def pagina(titulo, desc, corpo, caminho, extra_head='', absoluto=False):
 {corpo}
 </main>
 <footer>Desenvolvido por <i>Prof. Dr. Haroldo Aleixo de Lima Junior</i><br>
-<a href="{prefixo}catalogo/">Catálogo</a>·<a href="{prefixo}mural/">Mural Eletrônico</a>·<a href="{prefixo}novidades.html">Novidades</a>·<a href="{prefixo}como-funciona.html">Como funciona</a>·<a href="{prefixo}sobre.html">Sobre</a>·<a href="{prefixo}privacidade.html">Privacidade</a>·<a href="{prefixo}termos.html">Termos de uso</a>·<a href="https://wa.me/{ZAP}" target="_blank" rel="noopener">Contato</a></footer>
+<a href="{prefixo}catalogo/">Catálogo</a>·<a href="{prefixo}mural/">Mural Eletrônico</a>·<a href="{prefixo}novidades.html">Novidades</a>·<a href="{prefixo}como-funciona.html">Como funciona</a>·<a href="{prefixo}sobre.html">Sobre</a>·<a href="{prefixo}dicas/">Dicas para professores</a>·<a href="{prefixo}privacidade.html">Privacidade</a>·<a href="{prefixo}termos.html">Termos de uso</a>·<a href="https://wa.me/{ZAP}" target="_blank" rel="noopener">Contato</a></footer>
 {COPIAR_JS}
 {SHARE_JS}
 <script src="{prefixo}site.js" defer></script>
@@ -209,6 +210,7 @@ DEMOS_SET = set(json.load(open(os.path.join(RAIZ, 'turma', 'demos.json'), encodi
 def tem_captura(k): return os.path.exists(os.path.join(RAIZ, 'capturas', k + '.webp'))
 import unicodedata
 def sem_acento(t): return ''.join(c for c in unicodedata.normalize('NFD', str(t).lower()) if unicodedata.category(c) != 'Mn')
+def slug(t): return re.sub(r'[^a-z0-9]+', '-', sem_acento(t)).strip('-')
 def raiz(w):
     for x, y in (('oes', 'ao'), ('aes', 'ao'), ('ais', 'al'), ('eis', 'el'), ('ns', 'm')):
         if w.endswith(x) and len(w) > 4: return w[:-len(x)] + y
@@ -268,7 +270,7 @@ for k, v in ordenados:
     t = tipo(v)
     rel = [kv for kv in ordenados if kv[0] != k and (kv[1].get('conteudo') == v.get('conteudo') or kv[1].get('tema') == v.get('tema')) and tipo(kv[1]) == t][:4]
     if len(rel) < 4: rel += [kv for kv in ordenados if kv[0] != k and tipo(kv[1]) == t and kv not in rel][:4 - len(rel)]
-    niveis = ''.join(f'<span class="tag">{e(n)}</span>' for n in v.get('nivel', []))
+    niveis = ''.join(f'<a class="tag" href="etapa/{slug(n)}.html">{e(n)}</a>' for n in v.get('nivel', []))
     nivs = v.get('nivel', [])
     nivel_txt = (' e '.join(nivs) if len(nivs) <= 2 else ', '.join(nivs[:-1]) + ' e ' + nivs[-1]) or 'todos os níveis'
     tipo_min = {'jogo': 'jogo educativo', 'simulador': 'simulador educativo', 'ferramenta': 'ferramenta para professores'}[t]
@@ -309,7 +311,8 @@ for k, v in ordenados:
              + (f'<figure class="captura"><img loading="lazy" src="../capturas/{e(k)}.webp" alt="Tela de {e(v["nome"])}" width="640" height="400"><figcaption>Veja por dentro: tela real da atividade.</figcaption></figure>' if tem_captura(k) else '') +
              f'<p>{(f"<a class=\"bt\" href=\"../demo/{k}.html\">▶️ Jogar demonstração grátis (5 min)</a>") if k in DEMOS_SET else ""}<a class="bt" href="{('..' + v['link']) if v.get('link') else '../'}">🚀 {'Abrir' if v.get('link') else 'Abrir no portal'}</a><a class="bt sec" href="../#degustacao">⏱️ Fazer a degustação grátis</a></p>{compartilhar}'
              f'<p class="sub" style="font-size:15px">O acesso completo é pelo Plano Pró. Alunos não precisam de login: usam o link que o professor envia.</p></div>'
-             f'<div class="card"><h2>Veja também</h2><div class="grade">{"".join(cartao(a, b) for a, b in rel)}</div></div>')
+             f'<div class="card"><h2>Veja também</h2><div class="grade">{"".join(cartao(a, b) for a, b in rel)}</div>'
+             + (f'<p style="margin-top:14px"><a class="bt sec" href="conteudo/{slug(v["conteudo"])}.html">Ver todas as atividades de {e(v["conteudo"])} →</a></p>' if v.get('conteudo') else '') + '</div>')
     open(os.path.join(RAIZ, 'catalogo', k + '.html'), 'w').write(pagina(titulo_pag, desc_pag, corpo, f'catalogo/{k}.html',
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'))
 
@@ -453,8 +456,123 @@ termos = f"""<div class="card legal"><h1>Termos de Uso</h1><p class="sub">Últim
 <h2>8. Contato</h2><p>Dúvidas, suporte, cancelamento ou reembolso: <a href="https://wa.me/{ZAP}" target="_blank" rel="noopener">WhatsApp</a>.</p></div>"""
 open(os.path.join(RAIZ, 'termos.html'), 'w').write(pagina('Termos de Uso · Gamifica Educação', 'Termos de uso do Gamifica Educação: degustação, Plano Pró, uso adequado e direito de arrependimento.', termos, 'termos.html'))
 
+
+# ---------- páginas por conteúdo e por etapa (portas de entrada no Google) ----------
+INTRO_CONT = {
+ 'Números e operações': 'Jogos e atividades para treinar as quatro operações, frações, decimais, potências e raízes de um jeito leve, com desafios curtos e correção na hora.',
+ 'Geometria plana': 'Atividades para explorar figuras, ângulos, áreas, perímetros e teoremas como Pitágoras e Tales, vendo a geometria se mexer na tela.',
+ 'Geometria espacial': 'Simuladores e jogos para enxergar sólidos geométricos, planificações, volumes e áreas de superfície em 3D.',
+ 'Geometria analítica': 'Atividades para trabalhar plano cartesiano, distância entre pontos e equações da reta com visualização imediata.',
+ 'Educação Financeira': 'Jogos e simuladores para aprender a planejar o orçamento, poupar, investir, entender juros e evitar dívidas, com situações do dia a dia.',
+ 'Proporção e porcentagem': 'Jogos para dominar razão, proporção, regra de três e porcentagem com problemas de compras, descontos e aumentos.',
+ 'Estatística e probabilidade': 'Atividades para ler gráficos e tabelas, calcular média, moda e mediana e entender chances e probabilidades.',
+ 'Funções e trigonometria': 'Simuladores para ver o gráfico das funções mudar ao vivo e entender seno, cosseno e o ciclo trigonométrico.',
+ 'Álgebra': 'Jogos para resolver equações, entender incógnitas e expressões algébricas passo a passo, do básico ao avançado.',
+ 'Cálculo': 'Simuladores e atividades de limites, derivadas e integrais para o Ensino Superior, com foco na interpretação gráfica.',
+ 'Grandezas e medidas': 'Atividades para converter unidades e trabalhar comprimento, massa, capacidade, tempo e medidas do cotidiano.',
+ 'Desafios': 'Desafios de raciocínio lógico e quebra-cabeças matemáticos para aquecer a turma e estimular o pensamento estratégico.',
+ 'Jogos de tabuleiro': 'Versões digitais de jogos de tabuleiro clássicos que desenvolvem estratégia, cálculo mental e raciocínio lógico.',
+ 'Formação docente e concursos': 'Games de estudo para professores: preparação para concursos, provas e formação pedagógica com questões comentadas.',
+ 'Avaliação e notas': 'Ferramentas para o professor corrigir, calcular médias e organizar notas com rapidez.',
+ 'Organização da sala': 'Ferramentas para organizar a turma: mapa da sala, cronômetro e recursos para a rotina da aula.',
+ 'Gerar materiais': 'Ferramentas que geram fichas, listas e materiais impressos prontos para usar com os alunos.',
+ 'Sorteios e dinâmicas': 'Sorteadores, roletas e dinâmicas para escolher alunos, formar grupos e animar a aula.',
+ 'Ao vivo com a turma': 'Quizzes, enquetes e nuvens de palavras ao vivo: os alunos respondem pelo celular e o resultado aparece no projetor.',
+ 'Saúde e bem-estar': 'Ferramentas e atividades sobre saúde, hábitos e bem-estar, com cálculos aplicados ao dia a dia.',
+ 'Biologia celular': 'Atividades interativas para explorar a célula e suas estruturas.',
+ 'Corpo humano': 'Atividades interativas para conhecer os sistemas do corpo humano.',
+ 'História': 'Jogos e atividades para revisar fatos, períodos e personagens da História de forma divertida.',
+ 'Educação e Tecnologia': 'Recursos sobre o uso da tecnologia e da inteligência artificial na educação.',
+ 'Inclusão': 'Recursos pensados para a inclusão e para alunos com necessidades educacionais específicas.',
+ 'Astronomia': 'Simuladores para explorar o Sistema Solar, as estrelas e os movimentos dos astros.',
+ 'Física': 'Simuladores de Física para visualizar fenômenos e testar hipóteses mudando os valores.'}
+INTRO_NIVEL = {
+ 'Fundamental 1': 'Jogos e atividades para os anos iniciais (1º ao 5º ano): contagem, operações, frações simples e raciocínio lógico, com visual colorido e regras fáceis.',
+ 'Fundamental 2': 'Jogos, simuladores e ferramentas para os anos finais (6º ao 9º ano), alinhados à BNCC: frações, porcentagem, equações, geometria e muito mais.',
+ 'Ensino Médio': 'Atividades para o Ensino Médio alinhadas à BNCC e ao Currículo Paulista: funções, trigonometria, geometria, estatística e Educação Financeira.',
+ 'Superior': 'Simuladores e atividades para o Ensino Superior: Cálculo, modelagem e Matemática aplicada, pensados também para quem tem dificuldade na base.'}
+def hub(caminho, h1, intro, itens, desc, links_extra=''):
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(itens),
+          "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{SITE}/catalogo/{k}.html", "name": v['nome']} for n, (k, v) in enumerate(itens)]}
+    ct = {t: sum(1 for _, v in itens if tipo(v) == t) for t in NOME_TIPO}
+    partes = [f'{ct[t]} {NOME_TIPO[t].split()[0].lower()}{"s" if ct[t] != 1 else ""}'.replace('ferramentas', 'ferramentas').replace('simuladors', 'simuladores') for t in NOME_TIPO if ct[t]]
+    corpo = (f'<p><a href="../">← Catálogo completo</a></p><div class="card hero"><h1>{e(h1)}</h1><p class="sub">{e(intro)}</p>'
+             f'<p class="sub" style="font-size:15px">{len(itens)} atividades: {", ".join(partes)}. Funcionam no celular, no tablet e no computador, sem instalar nada.</p>'
+             f'<p style="margin-top:12px"><a class="bt" href="../../#degustacao">⏱️ Degustação grátis</a></p></div>'
+             f'<div class="card"><div class="grade">{"".join(cartao(k, v, "../") for k, v in itens)}</div></div>{links_extra}')
+    open(os.path.join(RAIZ, caminho), 'w').write(pagina(f'{h1} · Gamifica Educação', desc, corpo, caminho,
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'))
+    return caminho
+os.makedirs(os.path.join(RAIZ, 'catalogo', 'conteudo'), exist_ok=True); os.makedirs(os.path.join(RAIZ, 'catalogo', 'etapa'), exist_ok=True)
+CONTS = sorted({v['conteudo'] for v in J.values() if v.get('conteudo')}, key=sem_acento)
+for c in CONTS:
+    if c not in INTRO_CONT: print('⚠ conteúdo sem texto de apresentação em INTRO_CONT:', c)
+nav_cont = '<div class="card"><h2>Outros temas</h2><p>' + ' · '.join(f'<a href="../conteudo/{slug(c)}.html">{e(c)}</a>' for c in CONTS) + '</p></div>'
+nav_niv = '<div class="card"><h2>Por etapa de ensino</h2><p>' + ' · '.join(f'<a href="../etapa/{slug(n)}.html">{e(n)}</a>' for n in NIVEIS) + '</p></div>'
+paginas_hub = []
+for c in CONTS:
+    it = [kv for kv in ordenados if kv[1].get('conteudo') == c]
+    intro = INTRO_CONT.get(c, f'Jogos, simuladores e ferramentas de {c} para usar em sala de aula.')
+    paginas_hub.append(hub(f'catalogo/conteudo/{slug(c)}.html', f'{c}: jogos e atividades interativas', intro, it,
+        (intro[:150] + f' {len(it)} atividades online.')[:300], nav_cont + nav_niv))
+for n in NIVEIS:
+    it = [kv for kv in ordenados if n in kv[1].get('nivel', [])]
+    nome = {'Superior': 'Ensino Superior'}.get(n, n)
+    paginas_hub.append(hub(f'catalogo/etapa/{slug(n)}.html', f'Jogos e simuladores para o {nome}', INTRO_NIVEL[n], it,
+        (INTRO_NIVEL[n][:150] + f' {len(it)} atividades online.')[:300], nav_niv + nav_cont))
+# links para as páginas de tema e etapa no catálogo principal
+_ci = os.path.join(RAIZ, 'catalogo', 'index.html'); _cat = open(_ci, encoding='utf-8').read()
+_nav = ('<div class="card" id="porTema"><h2>Navegue por tema</h2><p>' + ' · '.join(f'<a href="conteudo/{slug(c)}.html">{e(c)}</a>' for c in CONTS) +
+        '</p><h2 style="margin-top:16px">Por etapa de ensino</h2><p>' + ' · '.join(f'<a href="etapa/{slug(n)}.html">{e(n)}</a>' for n in NIVEIS) + '</p></div>')
+_cat = _cat.replace('<div class="card" id="depCat"', _nav + '<div class="card" id="depCat"', 1); open(_ci, 'w', encoding='utf-8').write(_cat)
+
+
+# ---------- dicas para professores (artigos) ----------
+os.makedirs(os.path.join(RAIZ, 'dicas'), exist_ok=True)
+def _lk(k): return f'<a href="../catalogo/{k}.html">{e(J[k]["nome"])}</a>' if k in J else ''
+def _ex(c, n=3): return ', '.join([f'<a href="../catalogo/{k}.html">{e(v["nome"])}</a>' for k, v in ordenados if v.get('conteudo') == c][:n])
+ARTIGO = f"""<p><a href="./">← Dicas para professores</a></p><article class="card">
+<h1>Como usar jogos e simuladores nas aulas de Matemática</h1>
+<p class="sub">Um roteiro prático, de professor para professor, para transformar o jogo em aprendizagem, inclusive com alunos que têm muita dificuldade.</p>
+<h2>1. Comece pelo objetivo, não pelo jogo</h2>
+<p>Antes de abrir qualquer atividade, defina o que a turma precisa aprender naquela aula: somar frações com denominadores diferentes, calcular um desconto, ler um gráfico. Depois escolha o jogo que treina exatamente isso. No <a href="../catalogo/">catálogo</a>, cada atividade mostra o tema, a etapa e, quando há, a habilidade da BNCC.</p>
+<h2>2. Use o momento certo da aula</h2>
+<ul><li><b>Abertura (5 a 10 min):</b> um desafio rápido no projetor desperta a turma e revela o que ela já sabe.</li>
+<li><b>Depois da explicação:</b> o jogo vira prática guiada. É a hora em que o aluno erra, recebe o retorno na hora e tenta de novo.</li>
+<li><b>Fechamento ou revisão:</b> um quiz ao vivo mostra quem entendeu e quem precisa de retomada.</li></ul>
+<h2>3. Simulador: peça a previsão antes do clique</h2>
+<p>O simulador rende mais quando o aluno arrisca um palpite antes de mudar o valor. Pergunte: “o que acontece com a área se dobrarmos o lado?”. Só depois movam o controle juntos. A diferença entre o palpite e o resultado é o que gera a aprendizagem.</p>
+<h2>4. Para quem tem muita dificuldade: passos curtos</h2>
+<ul><li>Comece pelo nível mais fácil, mesmo que pareça simples demais. A confiança vem antes da velocidade.</li>
+<li>Jogue em duplas: um aluno joga e o outro explica a jogada em voz alta.</li>
+<li>Valorize a melhora de cada um, e não só o ranking da turma.</li></ul>
+<h2>5. Transforme o jogo em tarefa com nota</h2>
+<p>No portal, em “Atribuir tarefas”, você gera um link para a turma. Os alunos jogam sem login, pelo celular, e a nota de cada um chega para você. O link também pode ser postado no Moodle, no Google Sala de Aula ou na Sala do Futuro.</p>
+<h2>6. Feche sempre com uma conversa</h2>
+<p>Dois minutos no fim fazem diferença: “qual foi a pergunta mais difícil?”, “que estratégia funcionou?”. É aí que o aluno percebe a Matemática por trás do jogo.</p>
+<h2>Sugestões para começar</h2>
+<ul><li><b>Números e operações:</b> {_ex('Números e operações')}.</li>
+<li><b>Geometria plana:</b> {_ex('Geometria plana')}.</li>
+<li><b>Educação Financeira:</b> {_ex('Educação Financeira')}.</li>
+<li><b>Ao vivo com a turma:</b> {_ex('Ao vivo com a turma')}.</li></ul>
+<p><a class="bt" href="../catalogo/">Ver o catálogo completo</a><a class="bt sec" href="../#degustacao">⏱️ Degustação grátis</a></p>
+<p class="sub" style="font-size:15px">Por Prof. Dr. Haroldo Aleixo de Lima Junior, professor de Matemática da rede estadual de São Paulo e do Ensino Superior.</p>
+</article>"""
+_ld_art = {"@context": "https://schema.org", "@type": "Article", "headline": "Como usar jogos e simuladores nas aulas de Matemática", "inLanguage": "pt-BR",
+           "author": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}, "publisher": {"@type": "Organization", "name": "Gamifica Educação"},
+           "datePublished": "2026-12-10", "mainEntityOfPage": f"{SITE}/dicas/jogos-nas-aulas-de-matematica.html"}
+open(os.path.join(RAIZ, 'dicas', 'jogos-nas-aulas-de-matematica.html'), 'w').write(pagina('Como usar jogos e simuladores nas aulas de Matemática · Gamifica Educação',
+    'Roteiro prático para usar jogos e simuladores nas aulas de Matemática: objetivo, momento da aula, previsão no simulador, alunos com dificuldade e tarefas com nota.',
+    ARTIGO, 'dicas/jogos-nas-aulas-de-matematica.html', '<script type="application/ld+json">' + json.dumps(_ld_art, ensure_ascii=False) + '</script>'))
+DICAS_IDX = ('<div class="card hero"><h1>Dicas para professores</h1><p class="sub">Ideias práticas para usar jogos, simuladores e ferramentas digitais em sala de aula.</p></div>'
+             '<div class="card"><h2><a href="jogos-nas-aulas-de-matematica.html">Como usar jogos e simuladores nas aulas de Matemática</a></h2>'
+             '<p>Um roteiro em seis passos: do objetivo da aula à conversa final, com atenção aos alunos que têm mais dificuldade.</p></div>')
+open(os.path.join(RAIZ, 'dicas', 'index.html'), 'w').write(pagina('Dicas para professores · Gamifica Educação',
+    'Dicas práticas para professores usarem jogos, simuladores e ferramentas digitais em sala de aula.', DICAS_IDX, 'dicas/'))
+paginas_hub += ['dicas/', 'dicas/jogos-nas-aulas-de-matematica.html']
+
 # ---------- sitemap e robots ----------
-urls = ['', 'catalogo/', 'mural/', 'novidades.html', 'como-funciona.html', 'sobre.html', 'privacidade.html', 'termos.html', 'vivo/', 'enquete/'] + [f'catalogo/{k}.html' for k, _ in ordenados]
+urls = ['', 'catalogo/', 'mural/', 'novidades.html', 'como-funciona.html', 'sobre.html', 'privacidade.html', 'termos.html', 'vivo/', 'enquete/'] + [p for p in paginas_hub] + [f'catalogo/{k}.html' for k, _ in ordenados]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}/{u}</loc><lastmod>{HOJE}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 open(os.path.join(RAIZ, 'sitemap.xml'), 'w').write(sm)
