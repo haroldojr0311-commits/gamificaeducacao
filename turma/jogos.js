@@ -1104,4 +1104,13 @@ window.JOGOS = {
     conteudo: "Estatística e probabilidade",
     tipo: "simulador"
   },
+  "math-runner": {
+    bncc: ["EF09MA05", "EM13MAT303"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Math Runner: Pista Infinita",
+    tema: "Cálculo rápido e Educação Financeira",
+    desc: "Corrida neon em 3 pistas: leia a pergunta e vá para a pista da resposta certa antes do portão chegar. Trilhas de Matemática (primos, potências, raízes, equações, frações, geometria), Educação Financeira (desconto, juros simples e compostos, regra 50-30-20, inflação) e Misto. Tem 3 ritmos, combo, músicas e, no final, a revisão de cada erro com a resolução passo a passo.",
+    emoji: "🏃", cor: "azul",
+    conteudo: "Números e operações"
+  },
 };

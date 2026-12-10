@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-09",
+    "hora": "21:01",
+    "titulo": "Novo jogo: Math Runner, a Pista Infinita",
+    "texto": "Corrida neon em que o aluno vai para a pista da resposta certa. Trilhas de Matemática, Educação Financeira e Misto, 3 ritmos (inclusive um calmo, para quem precisa de mais tempo) e revisão de cada erro com a resolução passo a passo no final.",
+    "link": "/catalogo/math-runner.html",
+    "jogo": "math-runner"
+  },
+  {
+    "data": "2026-12-09",
     "hora": "09:26",
     "titulo": "Controle Universal da Sala agora é app Android",
     "texto": "O controle de TV, projetor e ar-condicionado virou app: usa o infravermelho do celular (como o Mi Remote), com códigos de mais de 100 marcas e teste do botão de ligar para achar o código certo.",
