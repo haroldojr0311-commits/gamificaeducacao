@@ -2824,6 +2824,7 @@ function desenharConsolidado(){
   var exportar = el('div', {class:'linha cons-export'},
     bt('📨 Lista para a Gestão (PDF)', function(){ pdfGestao(d); }),
     bt('📨 Lista para a Gestão (Word)', function(){ wordGestao(d); }),
+    bt('🟢 Enviar à Gestão pelo WhatsApp', function(){ var t = document.getElementById('cons-texto'); whatsTexto(t ? t.value : textoEncaminhamento(d)); }),
     bt('📄 Relatório completo (PDF)', function(){ pdfRelatorioGeral(d); }, ' sec'),
     bt('📝 Relatório completo (Word)', function(){ wordRelatorioGeral(d); }, ' sec'),
     bt('🏆 Ranking (PDF)', function(){ pdfRanking(d); }, ' sec'),
@@ -2902,6 +2903,11 @@ function blocoMatriz(d){
       }))));
 }
 
+function whatsTexto(txt){
+  var u = 'https://wa.me/?text=' + encodeURIComponent(txt), w = null;
+  try{ w = window.open(u, '_blank', 'noopener'); }catch(e){}
+  if(!w) location.href = u;
+}
 function blocoExtras(d){
   if(!d.extras || !d.extras.length) return null;
   return el('details', {class:'cons-alerta', style:'margin-top:14px'},
@@ -2917,8 +2923,10 @@ function blocoAlerta(d){
     el('option', {value:'50'}, 'Mostrar alunos com menos de 50% de entregas'));
   sel.value = cons.criterio;
   var texto = textoEncaminhamento(d);
-  var btnCopiar = el('button', {class:'peq'}, '📋 Copiar lista/encaminhamento');
-  btnCopiar.addEventListener('click', function(){ copiar(texto, btnCopiar); });
+  var btnCopiar = el('button', {class:'peq sec'}, '📋 Copiar texto');
+  btnCopiar.addEventListener('click', function(){ var t = document.getElementById('cons-texto'); copiar(t ? t.value : texto, btnCopiar); });
+  var btnZap = el('button', {class:'peq', style:'background:#25d366;color:#fff;border-color:#1ebe5b'}, '🟢 Enviar pelo WhatsApp');
+  btnZap.addEventListener('click', function(){ var t = document.getElementById('cons-texto'); whatsTexto(t ? t.value : texto); });
   return el('section', {class:'cons-alerta', 'aria-labelledby':'cons-alerta-t'},
     el('div', {class:'cons-alerta-topo'}, el('h3', {id:'cons-alerta-t'}, '⚠️ Alerta e encaminhamento à Gestão'), sel),
     lista.length
@@ -2930,9 +2938,9 @@ function blocoAlerta(d){
         return el('tr', {}, el('td', {class:'cons-nome'}, l.nome), el('td', {class:'n nota-baixa'}, l.pendentes.length + '/' + d.tarefas.length),
           el('td', {}, l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; ')));
       })))) : null,
-    el('label', {for:'cons-texto', style:'margin-top:12px'}, 'Texto pronto para a equipe gestora'),
-    el('textarea', {id:'cons-texto', readonly:'readonly', rows: String(Math.min(14, 9 + lista.length))}, texto),
-    el('div', {class:'linha', style:'margin-top:8px'}, btnCopiar));
+    el('label', {for:'cons-texto', style:'margin-top:12px'}, 'Texto pronto para a equipe gestora (pode editar antes de enviar)'),
+    el('textarea', {id:'cons-texto', rows: String(Math.min(16, 9 + lista.length)), title:'Você pode editar o texto antes de enviar'}, texto),
+    el('div', {class:'linha', style:'margin-top:8px'}, btnZap, btnCopiar));
 }
 
 function blocoRanking(d){
