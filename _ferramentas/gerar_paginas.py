@@ -639,18 +639,18 @@ ARTIGOS = [
 <h2>Simuladores para ver o teorema funcionando</h2>""",
   ['pitagoras-agua-3d', 'simulador-pitagoras-trigonometria', 'geoplano', 'missao-trigonometria']),
 ]
-for _s, _t, _tema, _d, _html, _ks in ARTIGOS:
+for _s, _t, _tema, _d, _html, _ks, *_dt in ARTIGOS:
     _c = f'<p><a href="./">← Dicas para professores</a></p><article class="card"><h1>{e(_t)}</h1>{_html}{_cartoes(_ks)}{_fecho()}</article>'
     _ld = {"@context": "https://schema.org", "@type": "Article", "headline": _t, "description": _d, "inLanguage": "pt-BR", "about": _tema,
            "author": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}, "publisher": {"@type": "Organization", "name": "Gamifica Educação"},
-           "datePublished": "2026-12-10", "mainEntityOfPage": f"{SITE}/dicas/{_s}.html"}
+           "datePublished": (_dt[0] if _dt else "2026-12-10"), "mainEntityOfPage": f"{SITE}/dicas/{_s}.html"}
     open(os.path.join(RAIZ, 'dicas', _s + '.html'), 'w').write(pagina(f'{_t} · Gamifica Educação' if len(_t) < 52 else _t, _d, _c, f'dicas/{_s}.html',
         '<script type="application/ld+json">' + json.dumps(_ld, ensure_ascii=False) + '</script>'))
     paginas_hub.append(f'dicas/{_s}.html')
 DICAS_IDX = ('<div class="card hero"><h1>Dicas para professores</h1><p class="sub">Ideias práticas para usar jogos, simuladores e ferramentas digitais em sala de aula.</p></div>'
              '<div class="card"><h2><a href="jogos-nas-aulas-de-matematica.html">Como usar jogos e simuladores nas aulas de Matemática</a></h2>'
              '<p>Um roteiro em seis passos: do objetivo da aula à conversa final, com atenção aos alunos que têm mais dificuldade.</p></div>'
-             + ''.join(f'<div class="card"><h2><a href="{_s}.html">{e(_t)}</a></h2><p>{e(_d)}</p></div>' for _s, _t, _tema, _d, _h, _k in ARTIGOS))
+             + ''.join(f'<div class="card"><h2><a href="{_s}.html">{e(_t)}</a></h2><p>{e(_d)}</p></div>' for _s, _t, _tema, _d, _h, _k, *_x in reversed(ARTIGOS)))
 open(os.path.join(RAIZ, 'dicas', 'index.html'), 'w').write(pagina('Dicas para professores · Gamifica Educação',
     'Dicas práticas para professores usarem jogos, simuladores e ferramentas digitais em sala de aula.', DICAS_IDX, 'dicas/'))
 paginas_hub += ['dicas/', 'dicas/jogos-nas-aulas-de-matematica.html']

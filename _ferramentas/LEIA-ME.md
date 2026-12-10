@@ -58,3 +58,6 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
 - `gerar_paginas.py` também gera `catalogo/conteudo/<tema>.html`, `catalogo/etapa/<etapa>.html` e `dicas/` (artigos), e põe tudo no sitemap.
 - Conteúdo novo? Escreva o texto de apresentação dele em `INTRO_CONT` no `gerar_paginas.py` (o script avisa com ⚠ se faltar).
 - Nunca usar tráfego, cliques ou buscas automáticas: é spam pelas regras do Google e derruba o site.
+- Artigos de dicas: acrescente uma tupla no fim de `ARTIGOS` em `gerar_paginas.py`:
+  (slug, título, tema, descrição até 160 caracteres, html do corpo, [ids de 4 a 6 jogos de turma/jogos.js], 'AAAA-MM-DD').
+  O índice `dicas/` mostra os mais recentes primeiro.
