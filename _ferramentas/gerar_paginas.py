@@ -65,7 +65,7 @@ main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
 .contagem{font-weight:800;color:var(--tinta2);font-size:14px;margin:0 0 12px}
 .vazio{text-align:center;padding:30px 10px;color:var(--tinta2)}.vazio b{display:block;font-size:2rem}
 @media(max-width:700px){.topo nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.topo nav::-webkit-scrollbar{display:none}.topo nav a{white-space:nowrap;flex:none}.topo nav a.cta{order:-1}}
-@media(max-width:600px){.grade{grid-template-columns:1fr;gap:10px}.item{flex-direction:row;min-height:118px}.item .nota{width:96px;height:auto;flex:none;font-size:40px}.item .nota:has(img.cap){height:auto}.item .c{padding:10px 12px 12px}.item p{-webkit-line-clamp:2}.item .mais{display:none}.selo-demo{top:auto;bottom:6px;right:auto;left:6px;font-size:.65rem;padding:2px 7px}
+@media(max-width:600px){.grade{grid-template-columns:1fr;gap:10px}.item{flex-direction:row;min-height:118px}.item .nota{width:96px;height:auto;flex:none;font-size:40px}.item .nota:has(img.cap){height:auto}.item .c{padding:10px 12px 12px}.item p{-webkit-line-clamp:2}.item .mais{display:none}.item .selo-demo{top:auto;bottom:6px;right:auto;left:6px;font-size:.65rem;padding:2px 7px}
 }
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .filtros button{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--tinta)}
@@ -564,9 +564,93 @@ _ld_art = {"@context": "https://schema.org", "@type": "Article", "headline": "Co
 open(os.path.join(RAIZ, 'dicas', 'jogos-nas-aulas-de-matematica.html'), 'w').write(pagina('Como usar jogos e simuladores nas aulas de Matemática · Gamifica Educação',
     'Roteiro prático para usar jogos e simuladores nas aulas de Matemática: objetivo, momento da aula, previsão no simulador, alunos com dificuldade e tarefas com nota.',
     ARTIGO, 'dicas/jogos-nas-aulas-de-matematica.html', '<script type="application/ld+json">' + json.dumps(_ld_art, ensure_ascii=False) + '</script>'))
+def _cartoes(ks): return '<div class="grade">' + ''.join(cartao(k, J[k], '../catalogo/') for k in ks if k in J) + '</div>'
+def _fecho(): return ('<p><a class="bt" href="../catalogo/">Ver o catálogo completo</a><a class="bt sec" href="../#degustacao">⏱️ Degustação grátis</a></p>'
+    '<p class="sub" style="font-size:15px">Por Prof. Dr. Haroldo Aleixo de Lima Junior, professor de Matemática da rede estadual de São Paulo e do Ensino Superior.</p>')
+ARTIGOS = [
+ ('como-ensinar-fracoes-de-forma-ludica', 'Como ensinar frações de forma lúdica (e sem medo)', 'Frações',
+  'Passo a passo para ensinar frações a alunos com dificuldade: do concreto ao abstrato, frações equivalentes, soma com denominadores diferentes e jogos para praticar.',
+  """<p class="sub">Fração é um dos conteúdos que mais travam os alunos. A boa notícia: quando a ideia fica visível, o cálculo deixa de ser decoreba.</p>
+<h2>1. Comece pelo concreto: a pizza antes do número</h2>
+<p>Antes de escrever <b>1/4</b>, mostre uma pizza dividida em 4 pedaços iguais e pegue 1. O número de baixo (<b>denominador</b>) diz em quantas partes iguais o inteiro foi dividido; o de cima (<b>numerador</b>) diz quantas partes pegamos. Repita com barras, réguas e dinheiro.</p>
+<h2>2. Frações equivalentes: o mesmo pedaço com outro nome</h2>
+<p><b>1/2</b>, <b>2/4</b> e <b>4/8</b> são a mesma quantidade. Mostre lado a lado: metade de uma pizza continua sendo metade, mesmo cortada em mais pedaços. Regra que o aluno entende: multiplicar (ou dividir) em cima e embaixo pelo mesmo número não muda o valor.</p>
+<h2>3. Somar com denominadores diferentes</h2>
+<p>Exemplo: <b>1/2 + 1/3</b>. Os pedaços têm tamanhos diferentes, então não dá para somar direto. Trocamos os dois por pedaços do mesmo tamanho (sextos): <b>1/2 = 3/6</b> e <b>1/3 = 2/6</b>. Agora sim: <b>3/6 + 2/6 = 5/6</b>.</p>
+<p><b>Erro comum:</b> somar em cima e embaixo (1/2 + 1/3 = 2/5). Peça para o aluno conferir no desenho: 2/5 é menor que 1/2, e somar não pode diminuir!</p>
+<h2>4. Ligue fração, decimal e porcentagem</h2>
+<p><b>1/4 = 0,25 = 25%</b>. Quando o aluno percebe que são três jeitos de escrever o mesmo valor, porcentagem e decimais ficam mais fáceis depois.</p>
+<h2>Jogos e simuladores para praticar</h2>""",
+  ['fracoes-visuais', 'memoria-fracoes-equivalentes', 'uno-fracoes-decimais', 'domino-equivalencias', 'memoria-fracao-decimal-porcentagem', 'compasso-que-fecha']),
+ ('como-ensinar-porcentagem', 'Como ensinar porcentagem com situações do dia a dia', 'Porcentagem',
+  'Como ensinar porcentagem para alunos com dificuldade: o que é, cálculo mental de 10% e 50%, descontos, aumentos e o erro do aumento seguido de desconto.',
+  """<p class="sub">Porcentagem está no supermercado, no celular e no boleto. Por isso é o conteúdo perfeito para mostrar que a Matemática serve para a vida.</p>
+<h2>1. O que é porcentagem</h2>
+<p><b>%</b> quer dizer “a cada 100”. Então <b>20%</b> é 20 de cada 100, ou seja, <b>20/100 = 0,20</b>.</p>
+<h2>2. Cálculo mental: comece por 10% e 50%</h2>
+<ul><li><b>50%</b> é a metade: 50% de 80 = 40.</li><li><b>10%</b> é dividir por 10: 10% de 150 = 15.</li><li>A partir daí, monte o resto: <b>20%</b> de 150 = 2 × 15 = 30; <b>5%</b> é a metade de 10%.</li></ul>
+<h2>3. Desconto e aumento</h2>
+<p>Uma blusa de <b>R$ 150</b> com <b>20% de desconto</b>: 20% de 150 = 30, então o preço final é <b>150 − 30 = R$ 120</b>. Atalho: pagar 80% do preço, ou seja, <b>150 × 0,8 = 120</b>.</p>
+<p>Aumento de 10% em R$ 200: <b>200 × 1,1 = R$ 220</b>.</p>
+<h2>4. A pegadinha que vale uma aula inteira</h2>
+<p>Um produto sobe 10% e depois tem 10% de desconto. Volta ao preço original? <b>Não!</b> Com R$ 100: sobe para 100 × 1,1 = 110; depois 110 × 0,9 = <b>R$ 99</b>. Peça que os alunos apostem antes de calcular.</p>
+<h2>Jogos para praticar</h2>""",
+  ['invasao-alienigena', 'supermercado-inteligente', 'mercadinho-3d-pro', 'memoria-fracao-decimal-porcentagem', 'show-da-proporcao', 'domino-equivalencias']),
+ ('educacao-financeira-na-escola', 'Educação Financeira na escola: como trabalhar com jogos e simuladores', 'Educação Financeira',
+  'Ideias para trabalhar Educação Financeira na escola: orçamento, poupança, juros compostos, cartão de crédito e golpes, com jogos e simuladores prontos para a sala.',
+  """<p class="sub">Os alunos vão lidar com salário, cartão, Pix e apostas muito cedo. A escola é o lugar para errar com dinheiro de mentira, antes de errar com o de verdade.</p>
+<h2>1. Comece pelo orçamento</h2>
+<p>Dê a cada grupo um salário e uma lista de contas (aluguel, comida, transporte, lazer). A pergunta é simples: <b>sobra ou falta?</b> Depois coloque um imprevisto, como um remédio ou um conserto, e discuta a importância da reserva de emergência.</p>
+<h2>2. Juros compostos: o tempo trabalha a favor (ou contra)</h2>
+<p>Nos juros compostos, o juro de cada mês entra na conta do mês seguinte. A fórmula é <b>M = C · (1 + i)<sup>t</sup></b>, em que <b>M</b> é o montante final, <b>C</b> é o capital inicial, <b>i</b> é a taxa por período (em decimal) e <b>t</b> é o número de períodos.</p>
+<p>Exemplo: R$ 1.000 a 2% ao mês por 12 meses: <b>M = 1000 · 1,02<sup>12</sup> ≈ R$ 1.268,24</b>. A mesma conta mostra por que uma dívida no cartão cresce tão rápido.</p>
+<h2>3. Cartão, crédito e golpes</h2>
+<p>Simule a fatura: o que acontece se o aluno paga só o mínimo? Compare o valor da compra com o total pago no fim. Aproveite para falar de golpes do Pix, links falsos e da matemática das apostas: a chance média é sempre de perder.</p>
+<h2>4. Feche com uma decisão</h2>
+<p>Termine cada atividade com uma escolha: “com o que você aprendeu, o que faria diferente?”. É essa decisão que transforma o cálculo em atitude.</p>
+<h2>Jogos e simuladores para a sala</h2>""",
+  ['orcamento-em-familia', 'armadilha-cartao', 'jornada-financeira', 'missao-cidadao-consciente', 'investcity', 'financiamento-sac-price']),
+ ('quiz-ao-vivo-na-sala-de-aula', 'Quiz ao vivo na sala de aula: como engajar a turma toda', 'Quiz ao vivo',
+  'Como usar quiz ao vivo, enquetes e cartões de resposta em sala de aula: com celular ou sem internet, para diagnóstico, revisão e participação de todos os alunos.',
+  """<p class="sub">Quando a turma inteira responde ao mesmo tempo, ninguém fica escondido no fundo da sala, e o professor vê na hora quem entendeu.</p>
+<h2>1. Para que serve o quiz ao vivo</h2>
+<ul><li><b>Diagnóstico:</b> 5 perguntas no início da aula mostram o que a turma já sabe.</li><li><b>Checagem no meio:</b> uma pergunta depois da explicação. Se menos da metade acertar, vale retomar antes de seguir.</li><li><b>Revisão:</b> antes da prova, com ranking e pódio, a revisão vira campeonato.</li></ul>
+<h2>2. Com celular ou sem internet</h2>
+<p>Se os alunos têm celular, eles entram pelo código e respondem na hora. Se não têm, use <b>cartões impressos</b>: cada aluno levanta o seu cartão e o celular do professor lê as respostas da turma toda de uma vez.</p>
+<h2>3. Boas perguntas fazem o quiz</h2>
+<p>Prefira perguntas curtas, com alternativas que representem erros comuns. Exemplo: “Quanto é 1/2 + 1/3?” com as opções <b>5/6</b>, <b>2/5</b>, <b>2/6</b> e <b>1/6</b>. Quem marca 2/5 somou em cima e embaixo, e você já sabe o que retomar.</p>
+<h2>4. Enquete e nuvem de palavras</h2>
+<p>Para abrir um tema, pergunte “o que vem à sua cabeça quando ouve <i>juros</i>?” e projete a nuvem de palavras. As respostas são anônimas, então até os mais tímidos participam.</p>
+<h2>Ferramentas ao vivo</h2>""",
+  ['quiz-ao-vivo', 'gamifica-cards', 'enquete-ao-vivo', 'mural-eletronico']),
+ ('teorema-de-pitagoras-na-pratica', 'Teorema de Pitágoras na prática: como ensinar com significado', 'Teorema de Pitágoras',
+  'Como ensinar o Teorema de Pitágoras com significado: a ideia das áreas, o triângulo 3, 4, 5, aplicações reais em rampas, escadas e telas, e simuladores 3D.',
+  """<p class="sub">Decorar a² = b² + c² é fácil. Difícil é saber quando usar. O segredo é mostrar de onde a fórmula vem.</p>
+<h2>1. A ideia: áreas de quadrados</h2>
+<p>Em todo <b>triângulo retângulo</b>, a área do quadrado construído sobre a <b>hipotenusa</b> (o lado maior, oposto ao ângulo reto) é igual à soma das áreas dos quadrados construídos sobre os <b>catetos</b> (os outros dois lados):</p>
+<p style="text-align:center;font-size:1.3rem"><b>a² = b² + c²</b></p>
+<p>em que <b>a</b> é a hipotenusa e <b>b</b> e <b>c</b> são os catetos.</p>
+<h2>2. O triângulo 3, 4, 5</h2>
+<p>Catetos 3 e 4: <b>3² + 4² = 9 + 16 = 25</b>, e <b>√25 = 5</b>. Com um barbante de 12 nós (3 + 4 + 5) os pedreiros conferem se uma parede está no esquadro. Faça isso com a turma no pátio!</p>
+<h2>3. Situações reais</h2>
+<ul><li><b>Escada:</b> uma escada de 5 m encostada a 3 m da parede alcança 4 m de altura.</li><li><b>Tela da TV:</b> as polegadas medem a diagonal, que é a hipotenusa.</li><li><b>Rampa de acessibilidade:</b> altura e comprimento no chão dão o tamanho da rampa.</li></ul>
+<h2>4. Erro comum</h2>
+<p>Usar a fórmula em triângulos que não são retângulos, ou colocar a hipotenusa no lugar de um cateto. Peça sempre: “onde está o ângulo reto? Qual lado está de frente para ele?”.</p>
+<h2>Simuladores para ver o teorema funcionando</h2>""",
+  ['pitagoras-agua-3d', 'simulador-pitagoras-trigonometria', 'geoplano', 'missao-trigonometria']),
+]
+for _s, _t, _tema, _d, _html, _ks in ARTIGOS:
+    _c = f'<p><a href="./">← Dicas para professores</a></p><article class="card"><h1>{e(_t)}</h1>{_html}{_cartoes(_ks)}{_fecho()}</article>'
+    _ld = {"@context": "https://schema.org", "@type": "Article", "headline": _t, "description": _d, "inLanguage": "pt-BR", "about": _tema,
+           "author": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}, "publisher": {"@type": "Organization", "name": "Gamifica Educação"},
+           "datePublished": "2026-12-10", "mainEntityOfPage": f"{SITE}/dicas/{_s}.html"}
+    open(os.path.join(RAIZ, 'dicas', _s + '.html'), 'w').write(pagina(f'{_t} · Gamifica Educação' if len(_t) < 52 else _t, _d, _c, f'dicas/{_s}.html',
+        '<script type="application/ld+json">' + json.dumps(_ld, ensure_ascii=False) + '</script>'))
+    paginas_hub.append(f'dicas/{_s}.html')
 DICAS_IDX = ('<div class="card hero"><h1>Dicas para professores</h1><p class="sub">Ideias práticas para usar jogos, simuladores e ferramentas digitais em sala de aula.</p></div>'
              '<div class="card"><h2><a href="jogos-nas-aulas-de-matematica.html">Como usar jogos e simuladores nas aulas de Matemática</a></h2>'
-             '<p>Um roteiro em seis passos: do objetivo da aula à conversa final, com atenção aos alunos que têm mais dificuldade.</p></div>')
+             '<p>Um roteiro em seis passos: do objetivo da aula à conversa final, com atenção aos alunos que têm mais dificuldade.</p></div>'
+             + ''.join(f'<div class="card"><h2><a href="{_s}.html">{e(_t)}</a></h2><p>{e(_d)}</p></div>' for _s, _t, _tema, _d, _h, _k in ARTIGOS))
 open(os.path.join(RAIZ, 'dicas', 'index.html'), 'w').write(pagina('Dicas para professores · Gamifica Educação',
     'Dicas práticas para professores usarem jogos, simuladores e ferramentas digitais em sala de aula.', DICAS_IDX, 'dicas/'))
 paginas_hub += ['dicas/', 'dicas/jogos-nas-aulas-de-matematica.html']
