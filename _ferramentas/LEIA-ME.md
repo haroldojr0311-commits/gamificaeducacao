@@ -53,3 +53,8 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
 - O catálogo tem busca (nome, tema, conteúdo, descrição, BNCC), sem acento e aceitando singular/plural. Endereço com busca: `catalogo/?q=frações`.
 - `gerar_paginas.py` cria sozinho `og/<id>.png` para quem ainda não tem imagem de compartilhamento (precisa do Pillow).
 - Os cartões mostram no máximo 3 linhas de descrição; o texto completo fica na página da atividade.
+
+## Páginas para o Google (dez/2026)
+- `gerar_paginas.py` também gera `catalogo/conteudo/<tema>.html`, `catalogo/etapa/<etapa>.html` e `dicas/` (artigos), e põe tudo no sitemap.
+- Conteúdo novo? Escreva o texto de apresentação dele em `INTRO_CONT` no `gerar_paginas.py` (o script avisa com ⚠ se faltar).
+- Nunca usar tráfego, cliques ou buscas automáticas: é spam pelas regras do Google e derruba o site.
