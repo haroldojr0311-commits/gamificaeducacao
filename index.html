@@ -197,6 +197,7 @@
   /* Consolidado Geral & Ranking */
   .cons-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 4px}
   .cons-export{margin:4px 0 14px}
+  .cons-export .zap{background:#25d366;color:#fff;border-color:#1ebe5b}
   .cons-bloco{margin-top:18px}
   .cons-bloco h3,.cons-alerta h3{font-family:var(--f-display);font-size:1.15rem;margin:10px 0 8px}
   .cons-tab table{min-width:0}
@@ -2822,13 +2823,9 @@ function desenharConsolidado(){
       'Contar também as tarefas que ainda estão no prazo'),
     el('button', {class:'peq sec', disabled: cons.turma ? null : 'disabled', onclick: recarregar}, '🔄 Atualizar'));
   var exportar = el('div', {class:'linha cons-export'},
-    bt('📨 Lista para a Gestão (PDF)', function(){ pdfGestao(d); }),
-    bt('📨 Lista para a Gestão (Word)', function(){ wordGestao(d); }),
-    bt('🟢 Enviar à Gestão pelo WhatsApp', function(){ var t = document.getElementById('cons-texto'); whatsTexto(t ? t.value : textoEncaminhamento(d)); }),
-    bt('📄 Relatório completo (PDF)', function(){ pdfRelatorioGeral(d); }, ' sec'),
-    bt('📝 Relatório completo (Word)', function(){ wordRelatorioGeral(d); }, ' sec'),
-    bt('🏆 Ranking (PDF)', function(){ pdfRanking(d); }, ' sec'),
-    bt('🏆 Ranking (Word)', function(){ wordRanking(d); }, ' sec'));
+    bt('📝 Relatório (Word)', function(){ wordGestao(d); }),
+    bt('🏆 Ranking (Word)', function(){ wordRanking(d); }),
+    bt('🟢 Enviar pelo WhatsApp', function(){ var t = document.getElementById('cons-texto'); whatsTexto(t ? t.value : textoEncaminhamento(d)); }, ' zap'));
 
   var area = el('div', {id:'cons-area'});
   if(!turmas.length) area.append(el('p', {class:'vazio'}, 'Você ainda não atribuiu tarefas com turma. Atribua tarefas escolhendo a turma para ver o consolidado aqui.'));
