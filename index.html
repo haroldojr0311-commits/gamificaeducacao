@@ -1863,7 +1863,12 @@ async function abrirJogo(id){
       var remoto = await carregarDadosFerramenta(id);
       if(remoto !== null) seed = {ativo: true, dados: remoto};
     }
-    urlJogo = URL.createObjectURL(new Blob([ResultadoJogo.preparar(html, j.tema || j.conteudo || '', seed)], {type:'text/html'}));
+    var pronto = ResultadoJogo.preparar(html, j.tema || j.conteudo || '', seed);
+    if(!visitante && sessao){ /* nome do professor logado para as ferramentas (ex.: relatório à gestão) */
+      var tagProf = '<script>window.__PROF_GAMIFICA=' + JSON.stringify(/@/.test(nomeProfessor() || '') ? '' : (nomeProfessor() || '')).replace(/</g, '\\u003c') + ';<\/script>';
+      pronto = /<head[^>]*>/i.test(pronto) ? pronto.replace(/<head[^>]*>/i, function(m){ return m + tagProf; }) : tagProf + pronto;
+    }
+    urlJogo = URL.createObjectURL(new Blob([pronto], {type:'text/html'}));
     quadro = el('iframe', {title: j.nome, allow:'fullscreen; autoplay; camera; microphone; clipboard-write; xr-spatial-tracking'});
     quadro.src = urlJogo + '#livre';
     ResultadoJogo.anexar(quadro, j.nome, id);
