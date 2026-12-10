@@ -458,7 +458,7 @@ urls = ['', 'catalogo/', 'mural/', 'novidades.html', 'como-funciona.html', 'sobr
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}/{u}</loc><lastmod>{HOJE}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 open(os.path.join(RAIZ, 'sitemap.xml'), 'w').write(sm)
-open(os.path.join(RAIZ, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /protegido/\nDisallow: /_ferramentas/\nDisallow: /turma/\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(RAIZ, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /protegido/\nDisallow: /_ferramentas/\nDisallow: /turma/\nAllow: /turma/*.js\nAllow: /turma/*.css\n\nSitemap: {SITE}/sitemap.xml\n')
 # mantém o número de aplicações da página inicial (descrição e redes sociais) sempre igual ao do catálogo
 _h = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 _n = re.sub(r'\b\d+ jogos, simuladores e ferramentas educacionais', f'{TOTAL} jogos, simuladores e ferramentas educacionais', _h)

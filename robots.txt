@@ -3,5 +3,7 @@ Allow: /
 Disallow: /protegido/
 Disallow: /_ferramentas/
 Disallow: /turma/
+Allow: /turma/*.js
+Allow: /turma/*.css
 
 Sitemap: https://gamificaeducacao.com.br/sitemap.xml
