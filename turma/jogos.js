@@ -1113,4 +1113,13 @@ window.JOGOS = {
     emoji: "🏃", cor: "azul",
     conteudo: "Números e operações"
   },
+  "desafio-provao-paulista-2026": {
+    bncc: ["EM13MAT104", "EM13MAT302", "EM13MAT304", "EM13MAT308", "EM13MAT309", "EM13MAT310", "EM13MAT316"],
+    nivel: ["Ensino Médio"],
+    nome: "Desafio Provão Paulista 2026: Arena Matemática",
+    tema: "Simulado Provão Paulista e SARESP (3ª série)",
+    desc: "Simulado gamificado com os 18 descritores de Matemática do Provão Paulista e do SARESP: 72 questões no banco e um gerador que cria questões novas a cada rodada. 4 modos (Simulado Completo, Maratona, Treino por Eixo e Turbo contra o relógio), dica do professor, eliminar 2 erradas, combo, XP, figuras com as medidas, resolução passo a passo com a pegadinha de cada questão e boletim por eixo para imprimir.",
+    emoji: "🏆", cor: "amarelo",
+    conteudo: "Desafios"
+  },
 };
