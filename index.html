@@ -2686,25 +2686,55 @@ async function carregarConsolidado(){
   try{ cons.dados = calcularConsolidado(tarefas, tarefas.length ? await buscarEntregas(tarefas.map(function(t){ return t.id; })) : []); }
   catch(e){ cons.erro = 'Não foi possível buscar as notas agora. Verifique a internet e clique em Atualizar.'; }
 }
+/* Nomes: compara sem acento, sem pontuação e sem "de/da/do/dos/das/e" */
+function tokensNome(n){ return semAcento(n || '').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(function(t){ return t && !/^(de|da|do|dos|das|e)$/.test(t); }); }
+function distEd(a, b){
+  if(a === b) return 0; if(Math.abs(a.length - b.length) > 2) return 9;
+  var v = []; for(var j = 0; j <= b.length; j++) v[j] = j;
+  for(var i = 1; i <= a.length; i++){ var ant = v[0]; v[0] = i;
+    for(j = 1; j <= b.length; j++){ var t = v[j]; v[j] = Math.min(v[j] + 1, v[j - 1] + 1, ant + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = t; } }
+  return v[b.length];
+}
+function tokParecido(a, b){ return a === b || (a.length >= 4 && b.length >= 4 && a[0] === b[0] && distEd(a, b) <= 1); }
+/* mesmo aluno? primeiro nome igual (ou 1 letra de diferença) e todas as palavras do nome menor aparecem no maior */
+function mesmoAluno(a, b){
+  if(!a.length || !b.length || !tokParecido(a[0], b[0])) return false;
+  var menor = a.length <= b.length ? a : b, maior = menor === a ? b : a;
+  return menor.every(function(t){ return maior.some(function(u){ return tokParecido(t, u); }); });
+}
 function calcularConsolidado(tarefas, brutos){
-  var kT = cons.turma, alunos = {}, porId = {};
+  var kT = cons.turma, lista = [], porId = {}, extras = [];
   tarefas.forEach(function(t){ porId[t.id] = t; });
-  function add(nome, cadastrado){
-    var k = semAcento(nome || ''); if(!k) return null;
-    if(!alunos[k]) alunos[k] = {nome: String(nome).replace(/\s+/g, ' ').trim(), cadastrado: !!cadastrado, entregas: {}};
-    else if(cadastrado) alunos[k].cadastrado = true;
-    return alunos[k];
+  function novo(nome, cadastrado){ var a = {nome: String(nome).replace(/\s+/g, ' ').trim(), tok: tokensNome(nome), cadastrado: cadastrado, entregas: {}}; lista.push(a); return a; }
+  function achar(nome, soCadastrados){
+    var tk = tokensNome(nome), k = tk.join(' ');
+    if(!k) return null;
+    var pool = lista.filter(function(a){ return !soCadastrados || a.cadastrado; });
+    var ig = pool.filter(function(a){ return a.tok.join(' ') === k; });
+    if(ig.length) return ig[0];
+    var c = pool.filter(function(a){ return mesmoAluno(tk, a.tok); });
+    if(c.length > 1){ var exatos = c.filter(function(a){ return a.tok.length === tk.length; }); if(exatos.length === 1) c = exatos; }
+    return c.length === 1 ? c[0] : null;
   }
-  (cadTurmas || []).filter(function(t){ return chaveTurma(t.nome) === kT; }).forEach(function(t){ t.alunos.forEach(function(a){ add(a.nome, true); }); });
+  /* 1) lista cadastrada da turma (sem repetir nomes) */
+  (cadTurmas || []).filter(function(t){ return chaveTurma(t.nome) === kT; }).forEach(function(t){
+    t.alunos.forEach(function(a){ var k = tokensNome(a.nome).join(' '); if(k && !lista.some(function(x){ return x.tok.join(' ') === k; })) novo(a.nome, true); });
+  });
+  var temLista = lista.length > 0;
+  /* 2) entregas: junta ao aluno cadastrado mais parecido; sem lista, junta nomes parecidos entre si */
   brutos.forEach(function(r){
     var t = porId[r.atividade_id]; if(!t) return;
-    /* tarefa sem turma definida (ou de outra turma): só entra o aluno que informou esta turma */
     if(chaveTurma(t.turma) !== kT && chaveTurma(r.aluno_turma) !== kT) return;
-    var al = add(r.aluno_nome); if(!al) return;
+    if(!tokensNome(r.aluno_nome).length) return;
+    var al = achar(r.aluno_nome, temLista);
+    if(!al && temLista){ al = extras.filter(function(x){ return mesmoAluno(tokensNome(r.aluno_nome), x.tok); })[0];
+      if(!al){ al = {nome: String(r.aluno_nome).replace(/\s+/g, ' ').trim(), tok: tokensNome(r.aluno_nome), entregas: {}}; extras.push(al); } }
+    if(!al) al = novo(r.aluno_nome, false);
     var c = al.entregas[r.atividade_id], n = Number(r.nota);
     if(modo === 'ultima'){ if(!c || r.enviado_em >= c.enviado_em) al.entregas[r.atividade_id] = r; }
     else if(!c || n > Number(c.nota) || (n === Number(c.nota) && (Number(r.pontos) || 0) > (Number(c.pontos) || 0))) al.entregas[r.atividade_id] = r;
   });
+  var alunos = {}; lista.forEach(function(a, i){ alunos[i] = a; });
   var N = tarefas.length;
   var linhas = Object.keys(alunos).map(function(k){
     var al = alunos[k];
@@ -2721,11 +2751,10 @@ function calcularConsolidado(tarefas, brutos){
       pendentes: tarefas.filter(function(t, i){ return notas[i] === null; }), evol: evol};
   });
   var ranking = linhas.slice().sort(function(a, b){ return (b.media - a.media) || (b.feitas - a.feitas) || a.nome.localeCompare(b.nome, 'pt-BR'); });
-  ranking.forEach(function(l, i){
-    var ant = ranking[i - 1];
-    l.pos = ant && Math.abs(ant.media - l.media) < 1e-9 && ant.feitas === l.feitas ? ant.pos : i + 1;
-  });
-  return {tarefas: tarefas, linhas: linhas, ranking: ranking};
+  ranking.forEach(function(l, i){ l.pos = i + 1; });  /* posições 1, 2, 3… sem repetir */
+  extras = extras.map(function(x){ return {nome: x.nome, tarefas: tarefas.filter(function(t){ return x.entregas[t.id]; }).map(function(t){ return t.titulo; })}; })
+    .sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  return {tarefas: tarefas, linhas: linhas, ranking: ranking, extras: extras};
 }
 function faixaMedia(m){ return m >= 7 ? {cls:'cons-av', t:'Avançado', cor:'D9F3E7'} : m >= 5 ? {cls:'cons-ba', t:'Básico', cor:'FFF3C4'} : {cls:'cons-ab', t:'Abaixo do Básico', cor:'FDE3DF'}; }
 function setaEvol(e){ return !e ? '—' : e.d > 0 ? '↑' : e.d < 0 ? '↓' : '→'; }
@@ -2806,7 +2835,7 @@ function desenharConsolidado(){
   else if(!d) area.append(el('p', {class:'vazio'}, '⏳ Buscando tarefas e notas…'));
   else if(!d.tarefas.length) area.append(el('p', {class:'vazio'}, 'Nenhuma tarefa desta turma em “' + rotuloPeriodo() + '”. Troque o período ou o ano.'));
   else if(!d.linhas.length) area.append(el('p', {class:'vazio'}, 'Ainda não há alunos nesta turma. Cadastre a lista na aba “Cadastrar turmas” ou aguarde as primeiras entregas.'));
-  else area.append(blocoMatriz(d), blocoAlerta(d), blocoRanking(d));
+  else area.append(blocoMatriz(d), blocoExtras(d), blocoAlerta(d), blocoRanking(d));
 
   app.replaceChildren(el('div', {class:'card'},
     el('h2', {}, '📈 Consolidado Geral & Ranking'),
@@ -2872,6 +2901,13 @@ function blocoMatriz(d){
       }))));
 }
 
+function blocoExtras(d){
+  if(!d.extras || !d.extras.length) return null;
+  return el('details', {class:'cons-alerta', style:'margin-top:14px'},
+    el('summary', {style:'font-weight:800;cursor:pointer'}, '🔎 ' + d.extras.length + (d.extras.length === 1 ? ' nome que entregou' : ' nomes que entregaram') + ' mas não batem com a lista cadastrada (fora da contagem e do ranking)'),
+    el('p', {class:'sub', style:'font-size:.9rem'}, 'Podem ser nomes digitados muito diferentes ou alunos de outra turma. Se for aluno desta turma, acrescente/corrija o nome na aba “Cadastrar turmas”.'),
+    el('ul', {}, d.extras.map(function(x){ return el('li', {}, el('b', {}, x.nome), ' — ' + x.tarefas.join('; ')); })));
+}
 function blocoAlerta(d){
   var lista = alunosEmAlerta(d);
   var sel = el('select', {id:'cons-crit', style:'width:auto', onchange: function(){ cons.criterio = this.value; desenharConsolidado(); }},
@@ -2903,7 +2939,7 @@ function blocoRanking(d){
   var podio = r.filter(function(l){ return l.pos <= 3 && l.feitas > 0; }).slice(0, 3);
   return el('section', {class:'cons-bloco'},
     el('h3', {}, '🏆 Ranking geral da turma'),
-    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, '📌 Ordem pela média geral (tarefa não feita conta 0). Empate: fica na frente quem entregou mais tarefas.'),
+    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, '📌 Ordem pela média geral (tarefa não feita conta 0). Empate: fica na frente quem entregou mais tarefas; cada aluno tem uma posição (sem números repetidos).'),
     podio.length ? el('div', {class:'cons-podio'}, podio.map(function(l){
       return el('div', {class:'cons-degrau p' + l.pos}, el('span', {class:'med', 'aria-hidden':'true'}, medalha[l.pos]),
         el('b', {}, l.nome), el('span', {}, 'Média ' + fmtNota(l.media) + ' · ' + l.feitas + '/' + d.tarefas.length + ' tarefas'));
