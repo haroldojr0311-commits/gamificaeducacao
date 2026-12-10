@@ -194,6 +194,40 @@
   footer{max-width:1080px;margin:0 auto;padding:6px 16px 30px;color:var(--tinta2);font-size:.88rem;text-align:center;font-weight:600}
   footer .links-rodape a{color:var(--tinta2);font-weight:700}
   .vazio{color:var(--tinta2);padding:6px 0;font-weight:600}
+  /* Consolidado Geral & Ranking */
+  .cons-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 4px}
+  .cons-export{margin:4px 0 14px}
+  .cons-bloco{margin-top:18px}
+  .cons-bloco h3,.cons-alerta h3{font-family:var(--f-display);font-size:1.15rem;margin:10px 0 8px}
+  .cons-tab table{min-width:0}
+  .cons-tab th,.cons-tab td{white-space:nowrap;padding:8px 9px}
+  .cons-tab td.cons-nome,.cons-tab th:first-child{position:sticky;left:0;background:var(--cartao);z-index:1;white-space:normal;min-width:170px}
+  .cons-tab th:first-child{background:var(--cartao2);z-index:2}
+  .cons-ord{cursor:pointer;user-select:none}
+  .cons-ord:hover{background:#e8eefc}
+  .cons-nf{color:#9aa3b8;font-size:.82rem;font-weight:700;font-style:italic}
+  .cons-media{font-weight:900}
+  .cons-ab{background:#fde3df!important;color:#8f2416}
+  .cons-ba{background:#fff3c4!important;color:#7a5600}
+  .cons-av{background:#d9f3e7!important;color:#0b5c40}
+  .cons-evol{font-size:1.25rem;font-weight:900}
+  .cons-legenda{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;font-size:.82rem;font-weight:700;color:var(--tinta2)}
+  .cons-legenda span{padding:3px 10px;border-radius:99px;border:1.5px solid var(--linha);background:var(--cartao)}
+  .cons-tarefas{margin:6px 0 0;font-size:.9rem}
+  .cons-tarefas summary{cursor:pointer;font-weight:800}
+  .cons-tarefas ol{margin:6px 0 0 22px}
+  .cons-alerta{margin-top:20px;border:2px solid #e8a33d;border-left:8px solid var(--coral);background:#fff8ec;border-radius:var(--r);padding:14px 16px}
+  .cons-alerta-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .cons-alerta-topo h3{margin:0;color:#8f2416}
+  .cons-alerta table{min-width:0}
+  .cons-alerta textarea{width:100%;font:600 .9rem/1.5 var(--f-corpo);background:#fff;border:2px solid var(--linha);border-radius:10px;padding:10px}
+  .cons-podio{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:10px 0 14px;flex-wrap:wrap}
+  .cons-degrau{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border-radius:14px 14px 6px 6px;padding:12px 14px;min-width:150px;max-width:220px;color:var(--tinta-nota);box-shadow:var(--sombra)}
+  .cons-degrau .med{font-size:2rem}
+  .cons-degrau span:last-child{font-size:.82rem;font-weight:700}
+  .cons-degrau.p1{background:var(--n-amarelo);order:2;min-height:150px}
+  .cons-degrau.p2{background:var(--n-azul);order:1;min-height:125px}
+  .cons-degrau.p3{background:var(--n-laranja);order:3;min-height:110px}
   @media (max-width:560px){
     .grade-jogos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .nota{height:78px;font-size:38px}
@@ -1488,7 +1522,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
 
 /* ---------- abas ---------- */
 function desenharAbas(){
-  var itens = [['jogos', '🎮 Jogos'], ['simuladores', '🔬 Simuladores'], ['ferramentas', '🧰 Ferramentas'], ['turmas', '👩‍🏫 Atividades desenvolvidas'], ['cadastro', '🏫 Cadastrar turmas']];
+  var itens = [['jogos', '🎮 Jogos'], ['simuladores', '🔬 Simuladores'], ['ferramentas', '🧰 Ferramentas'], ['turmas', '👩‍🏫 Atividades desenvolvidas'], ['consolidado', '📈 Consolidado & Ranking'], ['cadastro', '🏫 Cadastrar turmas']];
   if(visitante) itens = itens.slice(0, 3);
   else if(perfil.papel === 'admin') itens.push(['admin', '🛡️ Administração']);
   abasBox.replaceChildren.apply(abasBox, itens.map(function(it){
@@ -1498,6 +1532,7 @@ function desenharAbas(){
 }
 function mostrarAba(){
   if(aba === 'turmas') carregarAtividades().then(desenharTurmas);
+  else if(aba === 'consolidado'){ cons.dados = null; app.replaceChildren(el('div', {class:'card'}, el('p', {class:'vazio'}, '⏳ Carregando turmas e tarefas…'))); Promise.all([carregarAtividades(), carregarCadTurmas()]).then(desenharConsolidado); }
   else if(aba === 'atribuir') desenharAtribuir();
   else if(aba === 'cadastro') carregarCadTurmas().then(desenharCadastro);
   else if(aba === 'simuladores' || aba === 'ferramentas') desenharJogos(aba);
@@ -2594,6 +2629,461 @@ async function baixarWord(a, linhas, media){
 }
 
 
+
+/* ---------- aba Consolidado Geral & Ranking ----------
+   Junta todas as tarefas de uma turma (no período escolhido) com as entregas dos alunos:
+   matriz de notas, média geral (tarefa não feita = 0), evolução, alerta à gestão e ranking.
+   Alunos = os cadastrados na turma (aba Cadastrar turmas) + quem entregou alguma tarefa dela. */
+var cons = {turma: '', ano: '', periodo: 'todo', de: '', ate: '', col: 'nome', dir: 1, criterio: '1', abertas: true, dados: null, erro: null};
+var BIMESTRES = {b1: ['02-01', '04-30', '1º bimestre'], b2: ['05-01', '07-15', '2º bimestre'], b3: ['07-16', '09-30', '3º bimestre'], b4: ['10-01', '12-31', '4º bimestre']};
+function dataTarefa(a){ return a.abre_em || a.criada_em; }
+function diaCurto(iso){ try{ return new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}); }catch(e){ return ''; } }
+function tarefaNoPrazo(a){ return a.ativa && (!a.fecha_em || Date.parse(a.fecha_em) > Date.now()); }
+function faixaConsolidado(){
+  if(cons.periodo === 'todo') return cons.ano ? [new Date(cons.ano + '-01-01T00:00:00'), new Date(cons.ano + '-12-31T23:59:59')] : null;
+  if(cons.periodo === 'datas') return [cons.de ? new Date(cons.de + 'T00:00:00') : null, cons.ate ? new Date(cons.ate + 'T23:59:59') : null];
+  var b = BIMESTRES[cons.periodo], ano = cons.ano || new Date().getFullYear();
+  return [new Date(ano + '-' + b[0] + 'T00:00:00'), new Date(ano + '-' + b[1] + 'T23:59:59')];
+}
+function rotuloPeriodo(){
+  if(cons.periodo === 'datas') return (cons.de ? fmtDia(cons.de) : 'início') + ' a ' + (cons.ate ? fmtDia(cons.ate) : 'hoje');
+  if(cons.periodo === 'todo') return cons.ano ? 'Ano de ' + cons.ano : 'Todo o período';
+  return BIMESTRES[cons.periodo][2] + ' de ' + (cons.ano || new Date().getFullYear());
+}
+function nomeProfessor(){ return (sessao && sessao.user.user_metadata && sessao.user.user_metadata.nome) || (perfil && perfil.nome) || (sessao ? sessao.user.email : ''); }
+function turmasComTarefas(){
+  var conta = {};
+  atividades.forEach(function(a){ Object.keys(turmasAtiv[a.id] || {}).forEach(function(k){ conta[k] = (conta[k] || 0) + 1; }); });
+  return Object.keys(conta).sort(function(x, y){ return rotuloTurma[x].localeCompare(rotuloTurma[y], 'pt-BR', {numeric:true}); }).map(function(k){ return [k, conta[k]]; });
+}
+function tarefasConsolidado(){
+  var f = faixaConsolidado();
+  return atividades.filter(function(a){
+    if(!(turmasAtiv[a.id] && turmasAtiv[a.id][cons.turma])) return false;
+    if(!cons.abertas && tarefaNoPrazo(a)) return false;
+    if(f){ var d = new Date(dataTarefa(a)); if((f[0] && d < f[0]) || (f[1] && d > f[1])) return false; }
+    return true;
+  }).sort(function(a, b){ return Date.parse(dataTarefa(a)) - Date.parse(dataTarefa(b)); });
+}
+/* Busca as entregas em lotes (o servidor devolve no máximo 1000 linhas por vez) */
+async function buscarEntregas(ids){
+  var todos = [];
+  for(var i = 0; i < ids.length; i += 80){
+    var lote = ids.slice(i, i + 80);
+    for(var de = 0; ; de += 1000){
+      var r = await sb.from('resultados').select('atividade_id,aluno_nome,aluno_turma,nota,pontos,acertos,total_questoes,enviado_em').in('atividade_id', lote).order('enviado_em', {ascending:true}).range(de, de + 999);
+      if(r.error) throw r.error;
+      todos = todos.concat(r.data || []);
+      if(!r.data || r.data.length < 1000) break;
+    }
+  }
+  return todos;
+}
+async function carregarConsolidado(){
+  cons.dados = null; cons.erro = null;
+  if(!cons.turma) return;
+  var tarefas = tarefasConsolidado();
+  try{ cons.dados = calcularConsolidado(tarefas, tarefas.length ? await buscarEntregas(tarefas.map(function(t){ return t.id; })) : []); }
+  catch(e){ cons.erro = 'Não foi possível buscar as notas agora. Verifique a internet e clique em Atualizar.'; }
+}
+function calcularConsolidado(tarefas, brutos){
+  var kT = cons.turma, alunos = {}, porId = {};
+  tarefas.forEach(function(t){ porId[t.id] = t; });
+  function add(nome, cadastrado){
+    var k = semAcento(nome || ''); if(!k) return null;
+    if(!alunos[k]) alunos[k] = {nome: String(nome).replace(/\s+/g, ' ').trim(), cadastrado: !!cadastrado, entregas: {}};
+    else if(cadastrado) alunos[k].cadastrado = true;
+    return alunos[k];
+  }
+  (cadTurmas || []).filter(function(t){ return chaveTurma(t.nome) === kT; }).forEach(function(t){ t.alunos.forEach(function(a){ add(a.nome, true); }); });
+  brutos.forEach(function(r){
+    var t = porId[r.atividade_id]; if(!t) return;
+    /* tarefa sem turma definida (ou de outra turma): só entra o aluno que informou esta turma */
+    if(chaveTurma(t.turma) !== kT && chaveTurma(r.aluno_turma) !== kT) return;
+    var al = add(r.aluno_nome); if(!al) return;
+    var c = al.entregas[r.atividade_id], n = Number(r.nota);
+    if(modo === 'ultima'){ if(!c || r.enviado_em >= c.enviado_em) al.entregas[r.atividade_id] = r; }
+    else if(!c || n > Number(c.nota) || (n === Number(c.nota) && (Number(r.pontos) || 0) > (Number(c.pontos) || 0))) al.entregas[r.atividade_id] = r;
+  });
+  var N = tarefas.length;
+  var linhas = Object.keys(alunos).map(function(k){
+    var al = alunos[k];
+    var notas = tarefas.map(function(t){ var e = al.entregas[t.id]; return e ? Math.max(0, Math.min(10, Number(e.nota) || 0)) : null; });
+    var feitas = notas.filter(function(n){ return n !== null; }).length;
+    var soma = notas.reduce(function(s, n){ return s + (n || 0); }, 0);
+    var evol = null;
+    if(N >= 2){
+      var h = Math.floor(N / 2), z = notas.map(function(n){ return n || 0; });
+      var ini = z.slice(0, h).reduce(function(s, n){ return s + n; }, 0) / h, fim = z.slice(N - h).reduce(function(s, n){ return s + n; }, 0) / h;
+      evol = {ini: ini, fim: fim, d: fim - ini > 0.5 ? 1 : fim - ini < -0.5 ? -1 : 0};
+    }
+    return {nome: al.nome, cadastrado: al.cadastrado, notas: notas, feitas: feitas, soma: soma, media: N ? soma / N : 0,
+      pendentes: tarefas.filter(function(t, i){ return notas[i] === null; }), evol: evol};
+  });
+  var ranking = linhas.slice().sort(function(a, b){ return (b.media - a.media) || (b.feitas - a.feitas) || a.nome.localeCompare(b.nome, 'pt-BR'); });
+  ranking.forEach(function(l, i){
+    var ant = ranking[i - 1];
+    l.pos = ant && Math.abs(ant.media - l.media) < 1e-9 && ant.feitas === l.feitas ? ant.pos : i + 1;
+  });
+  return {tarefas: tarefas, linhas: linhas, ranking: ranking};
+}
+function faixaMedia(m){ return m >= 7 ? {cls:'cons-av', t:'Avançado', cor:'D9F3E7'} : m >= 5 ? {cls:'cons-ba', t:'Básico', cor:'FFF3C4'} : {cls:'cons-ab', t:'Abaixo do Básico', cor:'FDE3DF'}; }
+function setaEvol(e){ return !e ? '—' : e.d > 0 ? '↑' : e.d < 0 ? '↓' : '→'; }
+function textoEvol(e){ return !e ? '—' : e.d > 0 ? 'Subiu' : e.d < 0 ? 'Caiu' : 'Estável'; }
+function alunosEmAlerta(d){
+  var N = d.tarefas.length;
+  return d.linhas.filter(function(l){
+    if(!l.pendentes.length) return false;
+    if(cons.criterio === '2') return l.pendentes.length >= 2;
+    if(cons.criterio === '50') return l.feitas < N / 2;
+    return true;
+  }).sort(function(a, b){ return (b.pendentes.length - a.pendentes.length) || a.nome.localeCompare(b.nome, 'pt-BR'); });
+}
+var CRITERIOS = {'1': '1 ou mais tarefas pendentes', '2': '2 ou mais tarefas pendentes', '50': 'menos de 50% das tarefas entregues'};
+function textoEncaminhamento(d){
+  var lista = alunosEmAlerta(d), turma = rotuloTurma[cons.turma] || '';
+  var linhas = lista.map(function(l, i){
+    return (i + 1) + '. ' + l.nome + ' — ' + l.pendentes.length + (l.pendentes.length === 1 ? ' tarefa pendente: ' : ' tarefas pendentes: ') +
+      l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; ') + '.';
+  });
+  return 'À Equipe Gestora,\n\n' +
+    'Encaminho a relação dos estudantes da turma ' + turma + ' que não realizaram atividades pedagógicas atribuídas na plataforma Gamifica Educação (' + rotuloPeriodo().toLowerCase() + '; critério: ' + CRITERIOS[cons.criterio] + '). ' +
+    'Solicito que esses estudantes sejam convidados a conversar com a equipe gestora a respeito da não realização das atividades, para que possamos, juntos, buscar a regularização das entregas e o acompanhamento da aprendizagem.\n\n' +
+    (linhas.length ? linhas.join('\n') : 'Nenhum estudante se enquadra neste critério.') +
+    '\n\nAtenciosamente,\n' + nomeProfessor() + '\n' + new Date().toLocaleDateString('pt-BR', {dateStyle:'long'});
+}
+
+function desenharConsolidado(){
+  var turmas = turmasComTarefas();
+  if(cons.turma && !turmas.some(function(t){ return t[0] === cons.turma; })){ cons.turma = ''; cons.dados = null; }
+  var anos = {}; atividades.forEach(function(a){ anos[new Date(dataTarefa(a)).getFullYear()] = 1; });
+  var anosL = Object.keys(anos).sort().reverse();
+  if(cons.ano && !anos[cons.ano]) cons.ano = '';
+
+  async function recarregar(){ area.replaceChildren(el('p', {class:'vazio'}, '⏳ Buscando tarefas e notas…')); await carregarConsolidado(); desenharConsolidado(); }
+  var selTurma = el('select', {id:'cons-turma', style:'font-weight:700', onchange: function(){ cons.turma = this.value; recarregar(); }},
+    el('option', {value:''}, '👇 Escolha a turma'),
+    turmas.map(function(t){ return el('option', {value: t[0]}, rotuloTurma[t[0]] + ' (' + t[1] + (t[1] === 1 ? ' tarefa)' : ' tarefas)')); }));
+  selTurma.value = cons.turma;
+  var selAno = el('select', {id:'cons-ano', onchange: function(){ cons.ano = this.value; recarregar(); }},
+    el('option', {value:''}, 'Todos os anos'), anosL.map(function(a){ return el('option', {value:a}, a); }));
+  selAno.value = cons.ano;
+  var selPer = el('select', {id:'cons-per', onchange: function(){ cons.periodo = this.value; recarregar(); }},
+    el('option', {value:'todo'}, 'Todo o período'),
+    Object.keys(BIMESTRES).map(function(k){ return el('option', {value:k}, BIMESTRES[k][2]); }),
+    el('option', {value:'datas'}, 'Escolher datas…'));
+  selPer.value = cons.periodo;
+  var datas = cons.periodo === 'datas' ? el('div', {class:'linha', style:'align-items:end'},
+    el('div', {}, el('label', {for:'cons-de'}, 'De'), el('input', {type:'date', id:'cons-de', value: cons.de, onchange: function(){ cons.de = this.value; recarregar(); }})),
+    el('div', {}, el('label', {for:'cons-ate'}, 'Até'), el('input', {type:'date', id:'cons-ate', value: cons.ate, onchange: function(){ cons.ate = this.value; recarregar(); }}))) : null;
+  var selModo = el('select', {id:'cons-modo', onchange: function(){ modo = this.value; recarregar(); }},
+    el('option', {value:'melhor'}, 'Contar a melhor tentativa'), el('option', {value:'ultima'}, 'Contar a última tentativa'));
+  selModo.value = modo;
+
+  var d = cons.dados, temDados = !!(d && d.linhas.length && d.tarefas.length);
+  function bt(txt, fn, extra){ return el('button', {class:'peq' + (extra || ''), disabled: temDados ? null : 'disabled', onclick: fn}, txt); }
+
+  var filtros = el('div', {class:'cons-filtros'},
+    el('div', {}, el('label', {for:'cons-turma'}, 'Turma'), selTurma),
+    el('div', {}, el('label', {for:'cons-ano'}, 'Ano'), selAno),
+    el('div', {}, el('label', {for:'cons-per'}, 'Período / bimestre'), selPer),
+    el('div', {}, el('label', {for:'cons-modo'}, 'Nota de cada tarefa'), selModo));
+  var opcoes = el('div', {class:'linha', style:'align-items:center;margin:6px 0 10px'},
+    el('label', {style:'margin:0;font-weight:600;display:flex;gap:6px;align-items:center'},
+      el('input', {type:'checkbox', style:'width:auto', checked: cons.abertas ? 'checked' : null, onchange: function(){ cons.abertas = this.checked; recarregar(); }}),
+      'Contar também as tarefas que ainda estão no prazo'),
+    el('button', {class:'peq sec', disabled: cons.turma ? null : 'disabled', onclick: recarregar}, '🔄 Atualizar'));
+  var exportar = el('div', {class:'linha cons-export'},
+    bt('📄 Relatório Geral (PDF)', function(){ pdfRelatorioGeral(d); }),
+    bt('📝 Relatório Geral (Word)', function(){ wordRelatorioGeral(d); }),
+    bt('🏆 Ranking (PDF)', function(){ pdfRanking(d); }, ' sec'),
+    bt('🏆 Ranking (Word)', function(){ wordRanking(d); }, ' sec'));
+
+  var area = el('div', {id:'cons-area'});
+  if(!turmas.length) area.append(el('p', {class:'vazio'}, 'Você ainda não atribuiu tarefas com turma. Atribua tarefas escolhendo a turma para ver o consolidado aqui.'));
+  else if(!cons.turma) area.append(el('p', {class:'vazio'}, '🏫 Escolha uma turma para ver as notas de todas as tarefas, a média geral e o ranking.'));
+  else if(cons.erro) area.append(msg('erro', cons.erro));
+  else if(!d) area.append(el('p', {class:'vazio'}, '⏳ Buscando tarefas e notas…'));
+  else if(!d.tarefas.length) area.append(el('p', {class:'vazio'}, 'Nenhuma tarefa desta turma em “' + rotuloPeriodo() + '”. Troque o período ou o ano.'));
+  else if(!d.linhas.length) area.append(el('p', {class:'vazio'}, 'Ainda não há alunos nesta turma. Cadastre a lista na aba “Cadastrar turmas” ou aguarde as primeiras entregas.'));
+  else area.append(blocoMatriz(d), blocoAlerta(d), blocoRanking(d));
+
+  app.replaceChildren(el('div', {class:'card'},
+    el('h2', {}, '📈 Consolidado Geral & Ranking'),
+    el('p', {class:'sub'}, 'Todas as tarefas da turma em uma só tabela: nota de cada tarefa, média geral (tarefa não feita conta 0), evolução, alunos com pendências e ranking. Recalcula sozinho a cada tarefa nova ou entrega.'),
+    filtros, datas, opcoes, exportar, area));
+  if(cons.turma && !d && !cons.erro) recarregar();
+}
+
+function blocoMatriz(d){
+  var N = d.tarefas.length, notasT = d.linhas.map(function(l){ return l.media; });
+  var mediaT = notasT.reduce(function(s, n){ return s + n; }, 0) / (notasT.length || 1);
+  var entregas = d.linhas.reduce(function(s, l){ return s + l.feitas; }, 0);
+  function valor(l, col){
+    if(col === 'nome') return l.nome;
+    if(col === 'feitas') return l.feitas;
+    if(col === 'soma') return l.soma;
+    if(col === 'media') return l.media;
+    if(col === 'evol') return l.evol ? l.evol.fim - l.evol.ini : -99;
+    var i = Number(col.slice(1)); return l.notas[i] === null ? -1 : l.notas[i];
+  }
+  var linhas = d.linhas.slice().sort(function(a, b){
+    var va = valor(a, cons.col), vb = valor(b, cons.col);
+    var r = typeof va === 'string' ? va.localeCompare(vb, 'pt-BR') : va - vb;
+    return (r * cons.dir) || a.nome.localeCompare(b.nome, 'pt-BR');
+  });
+  function th(col, txt, title, cls){
+    var ativo = cons.col === col;
+    return el('th', {class:'cons-ord ' + (cls || 'n'), title: (title ? title + ' · ' : '') + 'Clique para ordenar', 'aria-sort': ativo ? (cons.dir > 0 ? 'ascending' : 'descending') : 'none',
+      onclick: function(){ if(cons.col === col) cons.dir = -cons.dir; else { cons.col = col; cons.dir = col === 'nome' ? 1 : -1; } desenharConsolidado(); }},
+      txt + (ativo ? (cons.dir > 0 ? ' ▲' : ' ▼') : ''));
+  }
+  var tabela = el('div', {class:'tabela-wrap cons-tab'}, el('table', {},
+    el('thead', {}, el('tr', {},
+      th('nome', 'Aluno', null, ''),
+      d.tarefas.map(function(t, i){ return th('t' + i, 'T' + (i + 1), t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'); }),
+      th('feitas', 'Entregas'), th('soma', 'Soma'), th('media', 'Média geral', 'Soma ÷ ' + N + ' tarefas'), th('evol', 'Evolução', 'Média da 1ª metade das tarefas × média da 2ª metade'))),
+    el('tbody', {}, linhas.map(function(l){
+      var f = faixaMedia(l.media);
+      return el('tr', {},
+        el('td', {class:'cons-nome'}, l.nome, l.cadastrado ? null : el('small', {title:'Entregou tarefa, mas não está na lista cadastrada da turma'}, ' *')),
+        l.notas.map(function(n){ return n === null ? el('td', {class:'n cons-nf'}, 'Não fez') : el('td', {class:'n ' + (n >= 5 ? 'nota-alta' : 'nota-baixa')}, fmtNota(n)); }),
+        el('td', {class:'n'}, l.feitas + '/' + N),
+        el('td', {class:'n'}, fmtNota(l.soma)),
+        el('td', {class:'n cons-media ' + f.cls, title: f.t}, fmtNota(l.media)),
+        el('td', {class:'n cons-evol', title: l.evol ? 'Início ' + fmtNota(l.evol.ini) + ' → recente ' + fmtNota(l.evol.fim) : 'Precisa de 2 tarefas ou mais',
+          style: l.evol ? 'color:' + (l.evol.d > 0 ? '#12865f' : l.evol.d < 0 ? '#d62828' : '#55627f') : null}, setaEvol(l.evol)));
+    }))));
+  return el('section', {class:'cons-bloco'},
+    el('div', {class:'resumo'},
+      el('div', {}, el('b', {}, d.linhas.length), 'alunos'),
+      el('div', {}, el('b', {}, N), N === 1 ? 'tarefa' : 'tarefas'),
+      el('div', {}, el('b', {}, fmtNota(mediaT)), 'média geral da turma'),
+      el('div', {style:'background:var(--n-lilas)'}, el('b', {}, Math.round(entregas * 100 / (N * d.linhas.length || 1)) + '%'), 'das entregas feitas')),
+    el('h3', {}, '📋 Notas gerais e evolução · ' + rotuloTurma[cons.turma] + ' · ' + rotuloPeriodo()),
+    tabela,
+    el('div', {class:'cons-legenda'},
+      el('span', {class:'cons-ab'}, 'Abaixo do Básico (< 5,0)'), el('span', {class:'cons-ba'}, 'Básico (5,0 a 6,9)'), el('span', {class:'cons-av'}, 'Avançado (≥ 7,0)'),
+      el('span', {}, '↑ subiu · → estável · ↓ caiu'), d.linhas.some(function(l){ return !l.cadastrado; }) ? el('span', {}, '* entregou, mas não está na lista cadastrada') : null),
+    el('details', {class:'cons-tarefas', open: N <= 8 ? 'open' : null}, el('summary', {}, 'Tarefas da turma (' + N + ')'),
+      el('ol', {}, d.tarefas.map(function(t){
+        var j = window.JOGOS[t.jogo];
+        return el('li', {}, el('b', {}, t.titulo), ' · ' + (j ? j.nome + ' · ' : '') + 'atribuída em ' + diaCurto(dataTarefa(t)) + (t.fecha_em ? ' · prazo ' + diaCurto(t.fecha_em) : '') + (tarefaNoPrazo(t) ? ' · ainda no prazo' : ''));
+      }))));
+}
+
+function blocoAlerta(d){
+  var lista = alunosEmAlerta(d);
+  var sel = el('select', {id:'cons-crit', style:'width:auto', onchange: function(){ cons.criterio = this.value; desenharConsolidado(); }},
+    el('option', {value:'1'}, 'Mostrar alunos com 1 ou mais pendências'),
+    el('option', {value:'2'}, 'Mostrar alunos com 2 ou mais pendências'),
+    el('option', {value:'50'}, 'Mostrar alunos com menos de 50% de entregas'));
+  sel.value = cons.criterio;
+  var texto = textoEncaminhamento(d);
+  var btnCopiar = el('button', {class:'peq'}, '📋 Copiar lista/encaminhamento');
+  btnCopiar.addEventListener('click', function(){ copiar(texto, btnCopiar); });
+  return el('section', {class:'cons-alerta', 'aria-labelledby':'cons-alerta-t'},
+    el('div', {class:'cons-alerta-topo'}, el('h3', {id:'cons-alerta-t'}, '⚠️ Alerta e encaminhamento à Gestão'), sel),
+    lista.length
+      ? el('p', {}, el('b', {}, lista.length + (lista.length === 1 ? ' estudante' : ' estudantes')), ' com ' + CRITERIOS[cons.criterio] + '. Devem ser convidados a conversar com a equipe gestora sobre a não realização das atividades pedagógicas atribuídas na plataforma.')
+      : el('p', {}, '✅ Nenhum estudante com ' + CRITERIOS[cons.criterio] + '.'),
+    lista.length ? el('div', {class:'tabela-wrap'}, el('table', {},
+      el('thead', {}, el('tr', {}, el('th', {}, 'Aluno'), el('th', {class:'n'}, 'Pendentes'), el('th', {}, 'Tarefas não realizadas'))),
+      el('tbody', {}, lista.map(function(l){
+        return el('tr', {}, el('td', {class:'cons-nome'}, l.nome), el('td', {class:'n nota-baixa'}, l.pendentes.length + '/' + d.tarefas.length),
+          el('td', {}, l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; ')));
+      })))) : null,
+    el('label', {for:'cons-texto', style:'margin-top:12px'}, 'Texto pronto para a equipe gestora'),
+    el('textarea', {id:'cons-texto', readonly:'readonly', rows: String(Math.min(14, 9 + lista.length))}, texto),
+    el('div', {class:'linha', style:'margin-top:8px'}, btnCopiar));
+}
+
+function blocoRanking(d){
+  var r = d.ranking, medalha = {1:'🥇', 2:'🥈', 3:'🥉'};
+  var podio = r.filter(function(l){ return l.pos <= 3 && l.feitas > 0; }).slice(0, 3);
+  return el('section', {class:'cons-bloco'},
+    el('h3', {}, '🏆 Ranking geral da turma'),
+    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, '📌 Ordem pela média geral (tarefa não feita conta 0). Empate: fica na frente quem entregou mais tarefas.'),
+    podio.length ? el('div', {class:'cons-podio'}, podio.map(function(l){
+      return el('div', {class:'cons-degrau p' + l.pos}, el('span', {class:'med', 'aria-hidden':'true'}, medalha[l.pos]),
+        el('b', {}, l.nome), el('span', {}, 'Média ' + fmtNota(l.media) + ' · ' + l.feitas + '/' + d.tarefas.length + ' tarefas'));
+    })) : null,
+    el('div', {class:'tabela-wrap'}, el('table', {},
+      el('thead', {}, el('tr', {}, el('th', {class:'n'}, 'Posição'), el('th', {}, 'Aluno'), el('th', {class:'n'}, 'Tarefas concluídas'), el('th', {class:'n'}, 'Soma'), el('th', {class:'n'}, 'Média geral'))),
+      el('tbody', {}, r.map(function(l){
+        var f = faixaMedia(l.media);
+        return el('tr', {}, el('td', {class:'n'}, l.pos + 'º ' + (medalha[l.pos] || '')), el('td', {class:'cons-nome'}, l.nome),
+          el('td', {class:'n'}, l.feitas + '/' + d.tarefas.length), el('td', {class:'n'}, fmtNota(l.soma)), el('td', {class:'n cons-media ' + f.cls}, fmtNota(l.media)));
+      })))));
+}
+
+/* ---------- exportação do consolidado (PDF com jsPDF + autotable; Word com docx) ---------- */
+function carregarScript(src){
+  return new Promise(function(ok, falha){ var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = falha; document.head.appendChild(t); });
+}
+async function carregarPdf(){
+  if(!(window.jspdf && window.jspdf.jsPDF)) await carregarScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js');
+  var p = window.jspdf.jsPDF.API;
+  if(!p.autoTable) await carregarScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js');
+  return window.jspdf.jsPDF;
+}
+function nomeArquivoCons(tipo){ return tipo + '-' + slug(rotuloTurma[cons.turma] || 'turma') + '-' + slug(rotuloPeriodo()) + '-' + hojeISO(); }
+function cabecalhoPdf(doc, titulo){
+  var w = doc.internal.pageSize.getWidth();
+  doc.setFillColor(29, 43, 83); doc.rect(0, 0, w, 20, 'F');
+  doc.setTextColor(255, 210, 63); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('GAMIFICA EDUCAÇÃO · gamificaeducacao.com.br', 12, 8);
+  doc.setTextColor(255, 255, 255); doc.setFontSize(14); doc.text(titulo, 12, 15.5);
+  doc.setTextColor(29, 43, 83); doc.setFontSize(10);
+  doc.setFont('helvetica', 'bold'); doc.text('Turma: ', 12, 28); doc.setFont('helvetica', 'normal'); doc.text(rotuloTurma[cons.turma] || '', 26, 28);
+  doc.setFont('helvetica', 'bold'); doc.text('Período: ', 12, 33.5); doc.setFont('helvetica', 'normal'); doc.text(rotuloPeriodo(), 28, 33.5);
+  doc.setFont('helvetica', 'bold'); doc.text('Professor(a): ', 12, 39); doc.setFont('helvetica', 'normal'); doc.text(nomeProfessor(), 36, 39);
+  doc.setFont('helvetica', 'bold'); doc.text('Gerado em: ', w / 2, 28); doc.setFont('helvetica', 'normal'); doc.text(new Date().toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}), w / 2 + 20, 28);
+  doc.setFont('helvetica', 'bold'); doc.text('Critério da nota: ', w / 2, 33.5); doc.setFont('helvetica', 'normal'); doc.text(modo === 'ultima' ? 'última tentativa' : 'melhor tentativa', w / 2 + 30, 33.5);
+  return 45;
+}
+function rodapePdf(doc){
+  var n = doc.getNumberOfPages(), w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight();
+  for(var i = 1; i <= n; i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(93, 103, 133); doc.text('Gamifica Educação · Média geral = soma das notas ÷ total de tarefas (tarefa não feita = 0) · Página ' + i + ' de ' + n, w / 2, h - 6, {align:'center'}); }
+}
+function corFaixa(m){ var f = faixaMedia(m).cor; return [parseInt(f.slice(0, 2), 16), parseInt(f.slice(2, 4), 16), parseInt(f.slice(4), 16)]; }
+async function pdfRelatorioGeral(d){
+  var J; try{ J = await carregarPdf(); }catch(e){ window.alert('A biblioteca de PDF não carregou. Verifique a internet e tente de novo.'); return; }
+  var doc = new J({orientation: 'landscape', unit: 'mm', format: 'a4'});
+  var y = cabecalhoPdf(doc, 'Relatório Consolidado de Desempenho'), N = d.tarefas.length;
+  var linhas = d.linhas.slice().sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  var cab = ['Aluno'].concat(d.tarefas.map(function(t, i){ return 'T' + (i + 1); }), ['Entregas', 'Soma', 'Média geral', 'Evolução']);
+  doc.autoTable({startY: y, head: [cab], theme: 'grid',
+    body: linhas.map(function(l){ return [l.nome].concat(l.notas.map(function(n){ return n === null ? 'Não fez' : fmtNota(n); }), [l.feitas + '/' + N, fmtNota(l.soma), fmtNota(l.media), textoEvol(l.evol)]); }),
+    styles: {fontSize: N > 14 ? 6.5 : 8, cellPadding: 1.4, halign: 'center', valign: 'middle'}, headStyles: {fillColor: [47, 99, 214], textColor: 255},
+    columnStyles: {0: {halign: 'left', cellWidth: N > 14 ? 42 : 55}},
+    didParseCell: function(c){
+      if(c.section !== 'body') return;
+      var l = linhas[c.row.index], col = c.column.index;
+      if(col === N + 3) { c.cell.styles.fillColor = corFaixa(l.media); c.cell.styles.fontStyle = 'bold'; }
+      else if(col >= 1 && col <= N){ var n = l.notas[col - 1]; c.cell.styles.textColor = n === null ? [150, 150, 150] : n >= 5 ? [31, 79, 209] : [214, 40, 40]; }
+    }});
+  y = doc.lastAutoTable.finalY + 6;
+  doc.autoTable({startY: y, head: [['Nº', 'Tarefa', 'Atribuída em', 'Prazo']], theme: 'striped', styles: {fontSize: 8, cellPadding: 1.2}, headStyles: {fillColor: [29, 43, 83]},
+    body: d.tarefas.map(function(t, i){ return ['T' + (i + 1), t.titulo + (window.JOGOS[t.jogo] ? ' (' + window.JOGOS[t.jogo].nome + ')' : ''), diaCurto(dataTarefa(t)), t.fecha_em ? diaCurto(t.fecha_em) : '—']; }),
+    columnStyles: {0: {cellWidth: 12}, 2: {cellWidth: 26}, 3: {cellWidth: 22}}});
+  y = doc.lastAutoTable.finalY + 10;
+  var lista = alunosEmAlerta(d), h = doc.internal.pageSize.getHeight();
+  if(y > h - 40){ doc.addPage(); y = 18; }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(143, 36, 22);
+  doc.text('Encaminhamento à Equipe Gestora: estudantes com tarefas pendentes', 12, y);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(29, 43, 83);
+  var intro = doc.splitTextToSize('Os estudantes abaixo (' + CRITERIOS[cons.criterio] + ') não realizaram atividades pedagógicas atribuídas na plataforma Gamifica Educação e devem ser convidados a conversar com a equipe gestora a respeito da não realização dessas atividades.', doc.internal.pageSize.getWidth() - 24);
+  doc.text(intro, 12, y + 6);
+  y += 6 + intro.length * 4.2;
+  if(lista.length) doc.autoTable({startY: y, head: [['Aluno', 'Pendentes', 'Tarefas não realizadas']], theme: 'grid', styles: {fontSize: 8.5, cellPadding: 1.6}, headStyles: {fillColor: [217, 68, 47]},
+    body: lista.map(function(l){ return [l.nome, l.pendentes.length + '/' + N, l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; ')]; }),
+    columnStyles: {0: {cellWidth: 60}, 1: {cellWidth: 22, halign: 'center'}}});
+  else doc.text('Nenhum estudante se enquadra neste critério.', 12, y + 2);
+  rodapePdf(doc);
+  baixar(doc.output('blob'), nomeArquivoCons('relatorio-consolidado') + '.pdf');
+}
+async function pdfRanking(d){
+  var J; try{ J = await carregarPdf(); }catch(e){ window.alert('A biblioteca de PDF não carregou. Verifique a internet e tente de novo.'); return; }
+  var doc = new J({orientation: 'portrait', unit: 'mm', format: 'a4'});
+  var y = cabecalhoPdf(doc, 'Ranking Geral da Turma'), N = d.tarefas.length;
+  doc.autoTable({startY: y, head: [['Posição', 'Aluno', 'Tarefas concluídas', 'Soma', 'Média geral']], theme: 'grid',
+    body: d.ranking.map(function(l){ return [l.pos + 'º', l.nome, l.feitas + '/' + N, fmtNota(l.soma), fmtNota(l.media)]; }),
+    styles: {fontSize: 9.5, cellPadding: 1.8, halign: 'center'}, headStyles: {fillColor: [47, 99, 214]}, columnStyles: {1: {halign: 'left'}},
+    didParseCell: function(c){
+      if(c.section !== 'body') return;
+      var l = d.ranking[c.row.index];
+      if(c.column.index === 4){ c.cell.styles.fillColor = corFaixa(l.media); c.cell.styles.fontStyle = 'bold'; }
+      if(l.pos <= 3 && c.column.index <= 1) c.cell.styles.fontStyle = 'bold';
+    }});
+  rodapePdf(doc);
+  baixar(doc.output('blob'), nomeArquivoCons('ranking') + '.pdf');
+}
+async function prepararWord(){
+  try{ await carregarDocx(); }catch(e){}
+  if(!window.docx){ window.alert('A biblioteca do Word não carregou. Verifique a internet e tente de novo.'); return null; }
+  return window.docx;
+}
+function wordAjudantes(D, larguras){
+  var borda = {style: D.BorderStyle.SINGLE, size: 4, color: 'B8C0D9'}, bordas = {top:borda, bottom:borda, left:borda, right:borda};
+  return {
+    cel: function(texto, i, opt){
+      opt = opt || {};
+      return new D.TableCell({width: {size: larguras[i], type: D.WidthType.DXA}, borders: bordas,
+        shading: opt.fundo ? {fill: opt.fundo, type: D.ShadingType.CLEAR, color: 'auto'} : undefined,
+        margins: {top: 50, bottom: 50, left: 80, right: 80}, verticalAlign: D.VerticalAlign.CENTER,
+        children: [new D.Paragraph({alignment: opt.centro ? D.AlignmentType.CENTER : D.AlignmentType.LEFT,
+          children: [new D.TextRun({text: String(texto), bold: !!opt.negrito, size: opt.tam || 20, font: 'Arial', color: opt.cor})]})]});
+    },
+    par: function(rotulo, valor){
+      return new D.Paragraph({spacing: {after: 40}, children: [new D.TextRun({text: rotulo + ': ', bold: true, size: 22, font: 'Arial'}), new D.TextRun({text: String(valor), size: 22, font: 'Arial'})]});
+    },
+    titulo: function(t, cor){ return new D.Paragraph({spacing: {before: 240, after: 120}, children: [new D.TextRun({text: t, bold: true, size: 26, font: 'Arial', color: cor || '1D2B53'})]}); },
+    texto: function(t){ return new D.Paragraph({spacing: {after: 100}, alignment: D.AlignmentType.JUSTIFIED, children: [new D.TextRun({text: t, size: 21, font: 'Arial'})]}); }
+  };
+}
+function wordCabecalho(D, w, titulo){
+  return [
+    new D.Paragraph({alignment: D.AlignmentType.CENTER, spacing: {after: 40}, children: [new D.TextRun({text: 'GAMIFICA EDUCAÇÃO', bold: true, size: 20, font: 'Arial', color: 'B7791F'})]}),
+    new D.Paragraph({alignment: D.AlignmentType.CENTER, spacing: {after: 200}, children: [new D.TextRun({text: titulo, bold: true, size: 34, font: 'Arial', color: '1D2B53'})]}),
+    w.par('Turma', rotuloTurma[cons.turma] || ''), w.par('Período', rotuloPeriodo()), w.par('Professor(a)', nomeProfessor()),
+    w.par('Gerado em', new Date().toLocaleString('pt-BR', {dateStyle: 'long', timeStyle: 'short'})),
+    w.par('Critério da nota', modo === 'ultima' ? 'última tentativa de cada aluno' : 'melhor tentativa de cada aluno')];
+}
+async function wordRelatorioGeral(d){
+  var D = await prepararWord(); if(!D) return;
+  var N = d.tarefas.length, total = 15136, fixas = [3000, 1000, 900, 1100, 1100];   // A4 deitado, margens de 1,5 cm
+  var lt = Math.max(450, Math.floor((total - fixas.reduce(function(s, n){ return s + n; }, 0)) / Math.max(1, N)));
+  var larg = [fixas[0]].concat(d.tarefas.map(function(){ return lt; }), fixas.slice(1));
+  var soma = larg.reduce(function(s, n){ return s + n; }, 0), w = wordAjudantes(D, larg), tam = N > 14 ? 15 : 18;
+  var linhas = d.linhas.slice().sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  var cab = new D.TableRow({tableHeader: true, children: [w.cel('Aluno', 0, {negrito: true, fundo: 'E3E7FA', tam: tam})]
+    .concat(d.tarefas.map(function(t, i){ return w.cel('T' + (i + 1), i + 1, {negrito: true, fundo: 'E3E7FA', centro: true, tam: tam}); }),
+      ['Entregas', 'Soma', 'Média geral', 'Evolução'].map(function(t, i){ return w.cel(t, N + 1 + i, {negrito: true, fundo: 'E3E7FA', centro: true, tam: tam}); }))});
+  var corpo = linhas.map(function(l){
+    return new D.TableRow({cantSplit: true, children: [w.cel(l.nome, 0, {tam: tam})]
+      .concat(l.notas.map(function(n, i){ return w.cel(n === null ? 'Não fez' : fmtNota(n), i + 1, {centro: true, tam: tam, cor: n === null ? '8A8A8A' : n >= 5 ? '1F4FD1' : 'D62828'}); }),
+        [w.cel(l.feitas + '/' + N, N + 1, {centro: true, tam: tam}), w.cel(fmtNota(l.soma), N + 2, {centro: true, tam: tam}),
+         w.cel(fmtNota(l.media), N + 3, {centro: true, negrito: true, fundo: faixaMedia(l.media).cor, tam: tam}), w.cel(textoEvol(l.evol), N + 4, {centro: true, tam: tam})])});
+  });
+  var lt2 = [900, 9636, 2300, 2300], w2 = wordAjudantes(D, lt2);
+  var tabTarefas = new D.Table({width: {size: 15136, type: D.WidthType.DXA}, columnWidths: lt2, rows: [new D.TableRow({tableHeader: true, children: ['Nº', 'Tarefa', 'Atribuída em', 'Prazo'].map(function(t, i){ return w2.cel(t, i, {negrito: true, fundo: 'E3E7FA'}); })})]
+    .concat(d.tarefas.map(function(t, i){ return new D.TableRow({cantSplit: true, children: [w2.cel('T' + (i + 1), 0, {centro: true}), w2.cel(t.titulo + (window.JOGOS[t.jogo] ? ' (' + window.JOGOS[t.jogo].nome + ')' : ''), 1), w2.cel(diaCurto(dataTarefa(t)), 2, {centro: true}), w2.cel(t.fecha_em ? diaCurto(t.fecha_em) : '—', 3, {centro: true})]}); }))});
+  var lista = alertaWord(D, d);
+  var doc = new D.Document({creator: nomeProfessor(), title: 'Relatório Consolidado de Desempenho',
+    sections: [{properties: {page: {size: {width: 11906, height: 16838, orientation: D.PageOrientation.LANDSCAPE}, margin: {top: 851, bottom: 851, left: 851, right: 851}}},
+      children: wordCabecalho(D, w, 'Relatório Consolidado de Desempenho').concat([
+        new D.Paragraph({spacing: {after: 120}, children: []}),
+        new D.Table({width: {size: soma, type: D.WidthType.DXA}, columnWidths: larg, rows: [cab].concat(corpo)}),
+        new D.Paragraph({spacing: {before: 100}, children: [new D.TextRun({text: 'Média geral = soma das notas ÷ ' + N + ' tarefas (tarefa não feita conta 0). Faixas: abaixo de 5,0 = Abaixo do Básico; 5,0 a 6,9 = Básico; 7,0 ou mais = Avançado.', italics: true, size: 18, font: 'Arial', color: '5D6785'})]}),
+        w.titulo('Tarefas atribuídas'), tabTarefas]).concat(lista)}]});
+  baixar(await D.Packer.toBlob(doc), nomeArquivoCons('relatorio-consolidado') + '.docx');
+}
+function alertaWord(D, d){
+  var lista = alunosEmAlerta(d), larg = [4200, 1400, 9536], w = wordAjudantes(D, larg);
+  var out = [w.titulo('Encaminhamento à Equipe Gestora: estudantes com tarefas pendentes', '8F2416'),
+    w.texto('Os estudantes abaixo (' + CRITERIOS[cons.criterio] + ') não realizaram atividades pedagógicas atribuídas na plataforma Gamifica Educação e devem ser convidados a conversar com a equipe gestora a respeito da não realização dessas atividades.')];
+  if(!lista.length) return out.concat([w.texto('Nenhum estudante se enquadra neste critério.')]);
+  return out.concat([new D.Table({width: {size: 15136, type: D.WidthType.DXA}, columnWidths: larg, rows: [new D.TableRow({tableHeader: true, children: ['Aluno', 'Pendentes', 'Tarefas não realizadas'].map(function(t, i){ return w.cel(t, i, {negrito: true, fundo: 'FDE3DF'}); })})]
+    .concat(lista.map(function(l){ return new D.TableRow({cantSplit: true, children: [w.cel(l.nome, 0), w.cel(l.pendentes.length + '/' + d.tarefas.length, 1, {centro: true, negrito: true, cor: 'D62828'}),
+      w.cel(l.pendentes.map(function(t){ return t.titulo + ' (' + diaCurto(dataTarefa(t)) + ')'; }).join('; '), 2)]}); }))}),
+    new D.Paragraph({spacing: {before: 360}, children: [new D.TextRun({text: '______________________________________', size: 22, font: 'Arial'})]}),
+    new D.Paragraph({children: [new D.TextRun({text: nomeProfessor(), size: 22, font: 'Arial'})]})]);
+}
+async function wordRanking(d){
+  var D = await prepararWord(); if(!D) return;
+  var larg = [1200, 4238, 1600, 1200, 1400], w = wordAjudantes(D, larg), N = d.tarefas.length;
+  var cab = new D.TableRow({tableHeader: true, children: ['Posição', 'Aluno', 'Tarefas concluídas', 'Soma', 'Média geral'].map(function(t, i){ return w.cel(t, i, {negrito: true, fundo: 'E3E7FA', centro: i !== 1}); })});
+  var corpo = d.ranking.map(function(l){
+    return new D.TableRow({cantSplit: true, children: [w.cel(l.pos + 'º', 0, {centro: true, negrito: l.pos <= 3}), w.cel(l.nome, 1, {negrito: l.pos <= 3}),
+      w.cel(l.feitas + '/' + N, 2, {centro: true}), w.cel(fmtNota(l.soma), 3, {centro: true}), w.cel(fmtNota(l.media), 4, {centro: true, negrito: true, fundo: faixaMedia(l.media).cor})]});
+  });
+  var doc = new D.Document({creator: nomeProfessor(), title: 'Ranking Geral da Turma',
+    sections: [{properties: {page: {size: {width: 11906, height: 16838}, margin: {top: 1134, bottom: 1134, left: 1134, right: 1134}}},
+      children: wordCabecalho(D, w, 'Ranking Geral da Turma').concat([new D.Paragraph({spacing: {after: 120}, children: []}),
+        new D.Table({width: {size: 9638, type: D.WidthType.DXA}, columnWidths: larg, rows: [cab].concat(corpo)}),
+        new D.Paragraph({spacing: {before: 100}, children: [new D.TextRun({text: 'Ordem pela média geral (soma ÷ ' + N + ' tarefas; tarefa não feita = 0). Empate: mais tarefas concluídas.', italics: true, size: 18, font: 'Arial', color: '5D6785'})]})])}]});
+  baixar(await D.Packer.toBlob(doc), nomeArquivoCons('ranking') + '.docx');
+}
 
 /* ---------- aba Administração ---------- */
 async function carregarContas(){

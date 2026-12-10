@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-12-10",
+    "hora": "10:36",
+    "titulo": "Nova aba: Consolidado Geral & Ranking",
+    "texto": "Escolha a turma e o bimestre e veja todas as tarefas numa só tabela: nota de cada uma, entregas, soma, média geral (tarefa não feita conta 0) e evolução. Mostra os alunos com tarefas pendentes, com texto pronto para encaminhar à equipe gestora, e o ranking geral com pódio. Relatório e ranking em PDF e Word."
+  },
+  {
+    "data": "2026-12-10",
     "hora": "09:37",
     "titulo": "Novo jogo: Desafio Provão Paulista 2026",
     "texto": "Simulado gamificado da 3ª série com os 18 descritores de Matemática do Provão Paulista e do SARESP: 72 questões no banco e questões novas geradas a cada rodada, 4 modos de treino, dicas, resolução passo a passo com a pegadinha de cada questão e boletim por eixo para imprimir.",
