@@ -2756,7 +2756,7 @@ function calcularConsolidado(tarefas, brutos){
     .sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
   return {tarefas: tarefas, linhas: linhas, ranking: ranking, extras: extras};
 }
-function faixaMedia(m){ return m >= 7 ? {cls:'cons-av', t:'Avançado', cor:'D9F3E7'} : m >= 5 ? {cls:'cons-ba', t:'Básico', cor:'FFF3C4'} : {cls:'cons-ab', t:'Abaixo do Básico', cor:'FDE3DF'}; }
+function faixaMedia(m){ return m >= 8 ? {cls:'cons-av', t:'Adequado', cor:'D9F3E7'} : m >= 5 ? {cls:'cons-ba', t:'Básico', cor:'FFF3C4'} : {cls:'cons-ab', t:'Abaixo do Básico', cor:'FDE3DF'}; }
 function setaEvol(e){ return !e ? '—' : e.d > 0 ? '↑' : e.d < 0 ? '↓' : '→'; }
 function textoEvol(e){ return !e ? '—' : e.d > 0 ? 'Subiu' : e.d < 0 ? 'Caiu' : 'Estável'; }
 function alunosEmAlerta(d){
@@ -2893,7 +2893,7 @@ function blocoMatriz(d){
     el('h3', {}, '📋 Notas gerais e evolução · ' + rotuloTurma[cons.turma] + ' · ' + rotuloPeriodo()),
     tabela,
     el('div', {class:'cons-legenda'},
-      el('span', {class:'cons-ab'}, 'Abaixo do Básico (< 5,0)'), el('span', {class:'cons-ba'}, 'Básico (5,0 a 6,9)'), el('span', {class:'cons-av'}, 'Avançado (≥ 7,0)'),
+      el('span', {class:'cons-ab'}, 'Abaixo do Básico (< 5,0)'), el('span', {class:'cons-ba'}, 'Básico (5,0 a 7,9)'), el('span', {class:'cons-av'}, 'Adequado (≥ 8,0)'),
       el('span', {}, '↑ subiu · → estável · ↓ caiu'), d.linhas.some(function(l){ return !l.cadastrado; }) ? el('span', {}, '* entregou, mas não está na lista cadastrada') : null),
     el('details', {class:'cons-tarefas', open: N <= 8 ? 'open' : null}, el('summary', {}, 'Tarefas da turma (' + N + ')'),
       el('ol', {}, d.tarefas.map(function(t){
@@ -3149,7 +3149,7 @@ async function wordRelatorioGeral(d){
       children: wordCabecalho(D, w, 'Relatório Consolidado de Desempenho').concat([
         new D.Paragraph({spacing: {after: 120}, children: []}),
         new D.Table({width: {size: soma, type: D.WidthType.DXA}, columnWidths: larg, rows: [cab].concat(corpo)}),
-        new D.Paragraph({spacing: {before: 100}, children: [new D.TextRun({text: 'Média geral = soma das notas ÷ ' + N + ' tarefas (tarefa não feita conta 0). Faixas: abaixo de 5,0 = Abaixo do Básico; 5,0 a 6,9 = Básico; 7,0 ou mais = Avançado.', italics: true, size: 18, font: 'Arial', color: '5D6785'})]}),
+        new D.Paragraph({spacing: {before: 100}, children: [new D.TextRun({text: 'Média geral = soma das notas ÷ ' + N + ' tarefas (tarefa não feita conta 0). Faixas: abaixo de 5,0 = Abaixo do Básico; 5,0 a 7,9 = Básico; 8,0 ou mais = Adequado.', italics: true, size: 18, font: 'Arial', color: '5D6785'})]}),
         w.titulo('Tarefas atribuídas'), tabTarefas]).concat(lista)}]});
   baixar(await D.Packer.toBlob(doc), nomeArquivoCons('relatorio-consolidado') + '.docx');
 }
