@@ -804,9 +804,9 @@ window.JOGOS = {
     conteudo: "Números e operações",
     bncc: ["EF06MA03", "EF07MA02", "EF09MA14", "EM13MAT303"],
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
-    nome: "Calculadora Científica e Comum",
-    tema: "Uso da calculadora",
-    desc: "Duas calculadoras em uma: a Comum, para as contas do dia a dia, e a Científica, inspirada na calculadora mais usada nas escolas, com visor que mostra frações, potências e raízes como no livro. Tem 💡 Explica as teclas, erros explicados, fita de cálculos e Desafio com 10 missões (desconto, Pitágoras, rampa, juros e grupos) que envia a nota.",
+    nome: "Calculadoras: Comum, Científica e Financeira",
+    tema: "Uso da calculadora e matemática financeira",
+    desc: "Três calculadoras em uma: a Comum, para as contas do dia a dia; a Científica, inspirada na mais usada nas escolas, com visor que mostra frações, potências e raízes como no livro; e a Financeira no estilo HP 12c (RPN), com n, i, PV, PMT, FV, NPV e IRR e exemplos guiados que apertam as teclas com você. Tem 💡 Explica as teclas e Desafio com 10 missões que envia a nota.",
     emoji: "🧮", cor: "amarelo",
     tipo: "simulador"
   },

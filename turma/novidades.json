@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-11",
+    "hora": "11:08",
+    "titulo": "Calculadora Financeira no estilo HP 12c",
+    "texto": "A Calculadora ganhou a aba Financeira, no estilo HP 12c: RPN com pilha visível, juros, parcelas (n, i, PV, PMT, FV), BEG/END, VPL e TIR, e 5 exemplos guiados que apertam as teclas junto com o aluno. As funções SHIFT da científica ficaram maiores e mais fáceis de ler.",
+    "link": "/catalogo/calculadora-cientifica.html",
+    "jogo": "calculadora-cientifica"
+  },
+  {
+    "data": "2026-12-11",
     "hora": "09:30",
     "titulo": "Novo simulador: Calculadora Científica e Comum",
     "texto": "Calculadora Comum e Científica (no estilo da mais usada nas escolas) com visor que mostra frações, potências e raízes como no livro, botão 💡 Explica as teclas, erros explicados em linguagem simples e Desafio com 10 missões do dia a dia que envia a nota.",
