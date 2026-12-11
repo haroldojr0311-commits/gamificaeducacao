@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-11",
+    "hora": "09:30",
+    "titulo": "Novo simulador: Calculadora Científica e Comum",
+    "texto": "Calculadora Comum e Científica (no estilo da mais usada nas escolas) com visor que mostra frações, potências e raízes como no livro, botão 💡 Explica as teclas, erros explicados em linguagem simples e Desafio com 10 missões do dia a dia que envia a nota.",
+    "link": "/catalogo/calculadora-cientifica.html",
+    "jogo": "calculadora-cientifica"
+  },
+  {
     "data": "2026-12-10",
     "hora": "10:36",
     "titulo": "Nova aba: Consolidado Geral & Ranking",

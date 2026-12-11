@@ -800,6 +800,16 @@ window.JOGOS = {
     desc: "Toda a emoção do Kahoot, feita para a sua sala: você projeta, os alunos respondem pelo celular em gamificaeducacao.com.br/vivo com um código. Cinco tipos de pergunta (múltipla escolha, verdadeiro ou falso, resposta numérica, ordenar etapas e enquete), fórmulas como no livro, música, ranking animado, pódio e relatório da turma. Crie seus quizzes ou importe de planilha.",
     emoji: "⚡", cor: "lilas", ferramenta: true
   },
+  "calculadora-cientifica": {
+    conteudo: "Números e operações",
+    bncc: ["EF06MA03", "EF07MA02", "EF09MA14", "EM13MAT303"],
+    nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
+    nome: "Calculadora Científica e Comum",
+    tema: "Uso da calculadora",
+    desc: "Duas calculadoras em uma: a Comum, para as contas do dia a dia, e a Científica, inspirada na calculadora mais usada nas escolas, com visor que mostra frações, potências e raízes como no livro. Tem 💡 Explica as teclas, erros explicados, fita de cálculos e Desafio com 10 missões (desconto, Pitágoras, rampa, juros e grupos) que envia a nota.",
+    emoji: "🧮", cor: "amarelo",
+    tipo: "simulador"
+  },
   "calculadora-grafica": {
     conteudo: "Funções e trigonometria",
     bncc: ["EF09MA06", "EM13MAT302", "EM13MAT402", "EM13MAT306"],
