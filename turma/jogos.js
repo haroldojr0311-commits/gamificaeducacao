@@ -6,6 +6,14 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "missao-pefm-lingua-inglesa": {
+    nivel: ["Superior"],
+    nome: "Missão PEFM-SP: Desafio FGV Língua Inglesa",
+    tema: "Concurso SEDUC-SP 2026 · PEFM Língua Inglesa",
+    desc: "Game para professores de Inglês estudarem as 20 questões específicas e a discursiva do concurso SEDUC-SP (Edital 01/2026, banca FGV): 209 questões inéditas nos 6 eixos do edital mais BNCC e autores (Krashen, Vygotsky, Canale & Swain, Kachru, Jenkins, Kumaravadivelu, Willis), com 12 textos-base, Raio-X de cada alternativa, marca-texto e lupa. Questões e alternativas sorteadas a cada rodada, simulado de 20 questões com cronômetro, trilha com mini-aulas e selos, Desafio Relâmpago com combo, Laboratório do Erro, 10 discursivas com resposta-modelo e painel com CSV.",
+    emoji: "🌐", cor: "verde",
+    conteudo: "Formação docente e concursos"
+  },
   "missao-pefm-arte": {
     nivel: ["Superior"],
     nome: "Missão PEFM-SP: Desafio FGV Arte",
