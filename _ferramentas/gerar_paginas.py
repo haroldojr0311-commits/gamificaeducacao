@@ -638,6 +638,30 @@ ARTIGOS = [
 <p>Usar a fórmula em triângulos que não são retângulos, ou colocar a hipotenusa no lugar de um cateto. Peça sempre: “onde está o ângulo reto? Qual lado está de frente para ele?”.</p>
 <h2>Simuladores para ver o teorema funcionando</h2>""",
   ['pitagoras-agua-3d', 'simulador-pitagoras-trigonometria', 'geoplano', 'missao-trigonometria']),
+ ('como-ensinar-potencias-e-raizes', 'Como ensinar potências e raízes quadradas para alunos com dificuldade', 'Potências e raízes',
+  'Como ensinar potenciação e radiciação a alunos com dificuldade: multiplicação repetida, quadrados no papel, raiz como caminho de volta, erros comuns e jogos.',
+  """<p class="sub">Muitos alunos chegam ao 8º ano achando que 2<sup>3</sup> é 6. Não é falta de atenção: ninguém mostrou o que a potência representa.</p>
+<h2>1. Potência é multiplicação repetida</h2>
+<p>Comece com a definição em palavras simples. Em <b>a<sup>n</sup></b>, a <b>base a</b> é o número que se repete e o <b>expoente n</b> diz quantas vezes ele aparece na multiplicação.</p>
+<p style="text-align:center;font-size:1.2rem"><b>2<sup>3</sup> = 2 × 2 × 2 = 8</b></p>
+<p>Leia em voz alta com a turma: “dois elevado a três é o dois multiplicado por ele mesmo três vezes”. Peça que o aluno sempre escreva a multiplicação por extenso antes do resultado, pelo menos nas primeiras semanas.</p>
+<p><b>Erro comum:</b> multiplicar a base pelo expoente (2<sup>3</sup> = 2 × 3 = 6). A conta escrita por extenso desfaz esse engano na hora.</p>
+<h2>2. O quadrado no papel quadriculado</h2>
+<p>Por que 3<sup>2</sup> se lê “três ao quadrado”? Porque um quadrado de lado 3 tem 3 × 3 = <b>9</b> quadradinhos. Peça que os alunos pintem quadrados de lado 1, 2, 3, 4 e 5 e contem: 1, 4, 9, 16 e 25. Esses são os <b>quadrados perfeitos</b>.</p>
+<p>No dia a dia: um quarto de 4 m por 4 m precisa de 4<sup>2</sup> = 16 placas de piso de 1 m por 1 m. Com o cubo é igual: uma caixa com 2 cubinhos de comprimento, 2 de largura e 2 de altura guarda 2<sup>3</sup> = 8 cubinhos.</p>
+<h2>3. A raiz quadrada é o caminho de volta</h2>
+<p>Se a potência parte do lado e chega à área, a raiz quadrada faz o contrário: parte da área e descobre o lado. <b>√49 = 7</b> porque <b>7<sup>2</sup> = 49</b>.</p>
+<p><b>Exemplo resolvido:</b> um terreno quadrado tem 64 m² de área. Quantos metros de cerca são necessários para contorná-lo?</p>
+<ul><li>Passo 1: o lado é o número que, ao quadrado, dá 64. Como 8 × 8 = 64, o lado mede √64 = 8 m.</li>
+<li>Passo 2: o quadrado tem 4 lados iguais, então a cerca mede 4 × 8 = 32 m.</li></ul>
+<p><b>Erro comum:</b> dividir por 2 (√64 = 32). Peça a prova real: 32 × 32 dá 1 024, muito longe de 64.</p>
+<h2>4. Raízes que não são exatas</h2>
+<p>Quanto é √20? Não há número inteiro que, ao quadrado, dê 20. Mas 4<sup>2</sup> = 16 e 5<sup>2</sup> = 25, então √20 fica <b>entre 4 e 5</b>, mais perto de 4. Na calculadora, √20 ≈ 4,47.</p>
+<p><b>Outro cuidado:</b> a raiz de uma soma não é a soma das raízes. √(9 + 16) = √25 = 5, enquanto √9 + √16 = 3 + 4 = 7.</p>
+<h2>5. Para a próxima aula</h2>
+<p>Entregue papel quadriculado e peça que cada dupla recorte quadrados de lado 1 a 10, escrevendo atrás a área. Depois, faça um jogo rápido: você fala uma área (“81!”) e as duplas levantam o quadrado certo, dizendo o lado em voz alta (“raiz de 81 é 9!”). Em dez minutos a turma pratica potência e raiz ao mesmo tempo, e o material fica na sala para consultas.</p>
+<h2>Jogos e simuladores para praticar</h2>""",
+  ['memoria-potencia-valor', 'memoria-raiz-valor', 'uno-potenciacao', 'uno-radiciacao', 'potencia-raiz-turbo', 'sete-leis-fundamentais'], '2026-12-13'),
 ]
 for _s, _t, _tema, _d, _html, _ks, *_dt in ARTIGOS:
     _c = f'<p><a href="./">← Dicas para professores</a></p><article class="card"><h1>{e(_t)}</h1>{_html}{_cartoes(_ks)}{_fecho()}</article>'
