@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-18",
+    "hora": "15:52",
+    "titulo": "Novo jogo: Doces da Tabuada",
+    "texto": "Troque os doces e junte 3 com o mesmo resultado: 3×8, 24 e 4×6 valem 24! São 12 fases em 3 mundos, com doces especiais, dicas, tabuada de bolso e modo desafio sem a ajuda das cores. Pode ser atribuído à turma e envia a nota.",
+    "link": "/catalogo/doces-da-tabuada.html",
+    "jogo": "doces-da-tabuada"
+  },
+  {
+    "data": "2026-12-18",
     "hora": "15:38",
     "titulo": "Nova ferramenta: Leitor de QR Code",
     "texto": "Leia QR Codes pela câmera ou por uma foto, com lanterna e histórico, e crie seus próprios códigos. No modo caça ao tesouro, cada pista vira um cartão numerado pronto para imprimir.",
