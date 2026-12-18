@@ -6,6 +6,15 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "leitor-qrcode": {
+    conteudo: "Sorteios e dinâmicas",
+    nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
+    nome: "Leitor de QR Code",
+    tema: "Ferramenta do professor",
+    desc: "Leia QR Codes pela câmera do celular, tablet ou computador (ou a partir de uma foto), com lanterna, troca de câmera e histórico. Crie seus próprios códigos com legenda e cores e monte uma caça ao tesouro: cada pista vira um cartão numerado para baixar ou imprimir.",
+    emoji: "🔳", cor: "coral", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "missao-pefm-lingua-inglesa": {
     nivel: ["Superior"],
     nome: "Missão PEFM-SP: Desafio FGV Língua Inglesa",
