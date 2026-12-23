@@ -14,6 +14,9 @@ HOJE = datetime.date.today().isoformat()
 J = json.loads(subprocess.run(['node', '-e', "global.window={};require(process.argv[1]);console.log(JSON.stringify(window.JOGOS))",
                                os.path.join(RAIZ, 'turma', 'jogos.js')], capture_output=True, text=True, check=True).stdout)
 J.pop('demo-porcentagem', None)
+# itens ocultados pelo administrador no portal: não entram no catálogo público nem na contagem
+OCULTOS_PUBLICO = ['soap-express-esf']
+for _k in OCULTOS_PUBLICO: J.pop(_k, None)
 e = lambda s: html.escape(str(s or ''), quote=True)
 def tipo(v): return v.get('tipo') or ('ferramenta' if v.get('ferramenta') else 'jogo')
 NOME_TIPO = {'jogo': 'Jogo', 'simulador': 'Simulador', 'ferramenta': 'Ferramenta do professor'}

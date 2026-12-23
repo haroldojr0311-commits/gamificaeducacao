@@ -310,7 +310,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Show da Proporção",
     tema: "Proporcionalidade",
-    desc: "Show de perguntas de regra de três valendo um milhão.",
+    desc: "Show de perguntas sobre proporção e regra de três valendo um milhão. Errou? O aluno recebe uma dica e tem segunda chance, e o jogo continua até a 16ª pergunta. Tem treino antes de valer nota, 4 ajudas e resolução passo a passo.",
     emoji: "🎤", cor: "amarelo",
     conteudo: "Proporção e porcentagem"
   },
