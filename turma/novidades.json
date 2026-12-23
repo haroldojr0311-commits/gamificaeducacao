@@ -1,6 +1,86 @@
 [
   {
     "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Missão Bhaskara: os 3 cofres",
+    "texto": "Cada equação do 2º grau tranca um cofre com 4 travas: achar a, b e c, calcular o delta, ver quantas raízes existem e usar a fórmula de Bhaskara. São 3 cofres, do fácil ao difícil, com dica, segunda chance, resolução passo a passo e laboratório da parábola.",
+    "link": "/catalogo/missao-bhaskara.html",
+    "jogo": "missao-bhaskara"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo simulador: Corrida de Táxi: Função Afim",
+    "texto": "Mude a bandeirada e o preço por km, dirija o táxi e veja a reta nascer no gráfico. Compare duas empresas, descubra qual é a mais barata e resolva 12 desafios com nota: calcular a corrida, montar a função e decidir.",
+    "link": "/catalogo/corrida-taxi-funcao-afim.html",
+    "jogo": "corrida-taxi-funcao-afim"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Brasil em Blocos",
+    "texto": "O mapa do Brasil virou 27 blocos coloridos. O aluno toca no mapa para achar as regiões, os estados e as capitais em 15 desafios, com dica e correção na hora. Tem também um mapa falado para explorar antes de jogar.",
+    "link": "/catalogo/brasil-em-blocos.html",
+    "jogo": "brasil-em-blocos"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Balança Química",
+    "texto": "Nenhum átomo some e nenhum aparece: aumente e diminua as moléculas até os dois lados ficarem iguais. Conte átomos, balanceie reações e chegue à fotossíntese, com as moléculas desenhadas e uma tabela que mostra o que falta.",
+    "link": "/catalogo/balanca-quimica.html",
+    "jogo": "balanca-quimica"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: My Day in English",
+    "texto": "Do despertador à hora de dormir, tudo em inglês: ouça a pronúncia, reconheça as ações do dia, escolha o verbo certo e monte frases completas. São 12 desafios com nota e um dicionário falado com 16 ações.",
+    "link": "/catalogo/my-day-in-english.html",
+    "jogo": "my-day-in-english"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Redação em Apuros",
+    "texto": "O jornal da escola vai fechar e o aluno é o revisor. Mas ou mais, mal ou mau, há ou a, os quatro porquês, crase e concordância, com truques simples para decidir e a caça à palavra errada nas frases.",
+    "link": "/catalogo/redacao-em-apuros.html",
+    "jogo": "redacao-em-apuros"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Central dos Encontros: MMC e MDC",
+    "texto": "Dois ônibus saem juntos: quando se encontram de novo? Veja o MMC na linha do tempo, reparta materiais sem sobra com o MDC e aprenda a saber qual dos dois usar em cada problema. São 12 desafios com nota e laboratório.",
+    "link": "/catalogo/central-encontros-mmc-mdc.html",
+    "jogo": "central-encontros-mmc-mdc"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo simulador: Escala dos Terremotos: Logaritmo",
+    "texto": "Compare dois tremores e descubra por que um ponto a mais na magnitude balança o chão 10 vezes mais. O logaritmo aparece como uma contagem de multiplicações, com laboratório, explicação do zero e 12 desafios com nota.",
+    "link": "/catalogo/escala-terremotos-logaritmo.html",
+    "jogo": "escala-terremotos-logaritmo"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Novo jogo: Painel de Matrizes",
+    "texto": "Toda tela é uma matriz de pontos: acenda luzes com 0 e 1, gire, espelhe e inverta a imagem. Depois leia posições, some, transponha e multiplique linha com coluna, com as cores mostrando cada passo.",
+    "link": "/catalogo/painel-matrizes.html",
+    "jogo": "painel-matrizes"
+  },
+  {
+    "data": "2026-12-23",
+    "hora": "14:29",
+    "titulo": "Nova ferramenta: Gerador de Listas de Exercícios",
+    "texto": "Escolha entre 20 habilidades de Matemática da BNCC, do 6º ano ao Ensino Médio, e a lista sai pronta para imprimir ou salvar em PDF. Até 4 versões com números diferentes, dificuldade do básico ao avançado e gabarito com resolução.",
+    "link": "/catalogo/gerador-listas.html",
+    "jogo": "gerador-listas"
+  },
+  {
+    "data": "2026-12-23",
     "hora": "14:03",
     "titulo": "Show da Proporção: agora com segunda chance",
     "texto": "Errar não acaba mais o jogo: o aluno recebe uma dica, tenta de novo e segue até a 16ª pergunta. Também há um treino de 3 perguntas que não vale nota.",

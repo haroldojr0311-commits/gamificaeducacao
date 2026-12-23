@@ -487,6 +487,10 @@ INTRO_CONT = {
  'História': 'Jogos e atividades para revisar fatos, períodos e personagens da História de forma divertida.',
  'Educação e Tecnologia': 'Recursos sobre o uso da tecnologia e da inteligência artificial na educação.',
  'Inclusão': 'Recursos pensados para a inclusão e para alunos com necessidades educacionais específicas.',
+ 'Química': 'Jogos para entender átomos, moléculas e reações, vendo as quantidades mudarem na tela.',
+ 'Língua Portuguesa': 'Jogos de ortografia, crase, concordância e escrita, com truques simples para decidir na hora de escrever.',
+ 'Língua Inglesa': 'Atividades para ouvir, reconhecer e montar frases em inglês sobre situações do dia a dia.',
+ 'Geografia': 'Jogos com mapas para conhecer regiões, estados e capitais do Brasil.',
  'Astronomia': 'Simuladores para explorar o Sistema Solar, as estrelas e os movimentos dos astros.',
  'Física': 'Simuladores de Física para visualizar fenômenos e testar hipóteses mudando os valores.'}
 INTRO_NIVEL = {

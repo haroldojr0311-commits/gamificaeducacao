@@ -6,6 +6,97 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "missao-bhaskara": {
+    conteudo: "Álgebra",
+    bncc: ["EF09MA09"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Missão Bhaskara: os 3 cofres",
+    tema: "Equação do 2º grau",
+    desc: "Cada equação do 2º grau tranca um cofre com 4 travas: achar a, b e c, calcular o delta, ver quantas raízes existem e usar a fórmula de Bhaskara. São 3 cofres, do fácil ao difícil, com dica, segunda chance, resolução passo a passo e laboratório da parábola.",
+    emoji: "🔐", cor: "laranja", ferramenta: false
+  },
+  "corrida-taxi-funcao-afim": {
+    conteudo: "Funções e trigonometria",
+    bncc: ["EF09MA06", "EM13MAT302", "EM13MAT501"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Corrida de Táxi: Função Afim",
+    tema: "Função do 1º grau",
+    desc: "Mude a bandeirada e o preço por km, dirija o táxi e veja a reta nascer no gráfico. Compare duas empresas, descubra qual é a mais barata e resolva 12 desafios com nota: calcular a corrida, montar a função e decidir.",
+    emoji: "🚕", cor: "amarelo", ferramenta: false,
+    tipo: "simulador"
+  },
+  "brasil-em-blocos": {
+    conteudo: "Geografia",
+    bncc: ["EF04GE05"],
+    nivel: ["Fundamental 1", "Fundamental 2"],
+    nome: "Brasil em Blocos",
+    tema: "Regiões, estados e capitais",
+    desc: "O mapa do Brasil virou 27 blocos coloridos. O aluno toca no mapa para achar as regiões, os estados e as capitais em 15 desafios, com dica e correção na hora. Tem também um mapa falado para explorar antes de jogar.",
+    emoji: "🗺️", cor: "verde", ferramenta: false
+  },
+  "balanca-quimica": {
+    conteudo: "Química",
+    bncc: ["EF09CI02", "EM13CNT101"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Balança Química",
+    tema: "Balanceamento de equações químicas",
+    desc: "Nenhum átomo some e nenhum aparece: aumente e diminua as moléculas até os dois lados ficarem iguais. Conte átomos, balanceie reações e chegue à fotossíntese, com as moléculas desenhadas e uma tabela que mostra o que falta.",
+    emoji: "⚗️", cor: "verde", ferramenta: false
+  },
+  "my-day-in-english": {
+    conteudo: "Língua Inglesa",
+    bncc: ["EF06LI17", "EF06LI19"],
+    nivel: ["Fundamental 2"],
+    nome: "My Day in English",
+    tema: "Rotina diária e presente simples",
+    desc: "Do despertador à hora de dormir, tudo em inglês: ouça a pronúncia, reconheça as ações do dia, escolha o verbo certo e monte frases completas. São 12 desafios com nota e um dicionário falado com 16 ações.",
+    emoji: "🌅", cor: "lilas", ferramenta: false
+  },
+  "redacao-em-apuros": {
+    conteudo: "Língua Portuguesa",
+    bncc: ["EF67LP32", "EF06LP11"],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Redação em Apuros",
+    tema: "Ortografia, crase e concordância",
+    desc: "O jornal da escola vai fechar e o aluno é o revisor. Mas ou mais, mal ou mau, há ou a, os quatro porquês, crase e concordância, com truques simples para decidir e a caça à palavra errada nas frases.",
+    emoji: "📰", cor: "coral", ferramenta: false
+  },
+  "central-encontros-mmc-mdc": {
+    conteudo: "Números e operações",
+    bncc: ["EF06MA06", "EF07MA01"],
+    nivel: ["Fundamental 2"],
+    nome: "Central dos Encontros: MMC e MDC",
+    tema: "MMC e MDC",
+    desc: "Dois ônibus saem juntos: quando se encontram de novo? Veja o MMC na linha do tempo, reparta materiais sem sobra com o MDC e aprenda a saber qual dos dois usar em cada problema. São 12 desafios com nota e laboratório.",
+    emoji: "🚌", cor: "azul", ferramenta: false
+  },
+  "escala-terremotos-logaritmo": {
+    conteudo: "Funções e trigonometria",
+    bncc: ["EM13MAT305"],
+    nivel: ["Ensino Médio", "Superior"],
+    nome: "Escala dos Terremotos: Logaritmo",
+    tema: "Logaritmo",
+    desc: "Compare dois tremores e descubra por que um ponto a mais na magnitude balança o chão 10 vezes mais. O logaritmo aparece como uma contagem de multiplicações, com laboratório, explicação do zero e 12 desafios com nota.",
+    emoji: "🌋", cor: "coral", ferramenta: false,
+    tipo: "simulador"
+  },
+  "painel-matrizes": {
+    conteudo: "Álgebra",
+    nivel: ["Ensino Médio", "Superior"],
+    nome: "Painel de Matrizes",
+    tema: "Matrizes",
+    desc: "Toda tela é uma matriz de pontos: acenda luzes com 0 e 1, gire, espelhe e inverta a imagem. Depois leia posições, some, transponha e multiplique linha com coluna, com as cores mostrando cada passo.",
+    emoji: "🟩", cor: "verde", ferramenta: false
+  },
+  "gerador-listas": {
+    conteudo: "Gerar materiais",
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Gerador de Listas de Exercícios",
+    tema: "Ferramenta do professor",
+    desc: "Escolha entre 20 habilidades de Matemática da BNCC, do 6º ano ao Ensino Médio, e a lista sai pronta para imprimir ou salvar em PDF. Até 4 versões com números diferentes, dificuldade do básico ao avançado e gabarito com resolução.",
+    emoji: "📋", cor: "laranja", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "doces-da-tabuada": {
     conteudo: "Números e operações",
     bncc: ["EF06MA03", "EF04MA04"],
