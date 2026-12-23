@@ -582,12 +582,14 @@
   .lp-esq h2{margin:8px 0 6px;font-size:1.6rem}
   .lp-esq p{font-size:1rem;margin-bottom:12px}
   .lp-esq .lp-cta{flex-wrap:nowrap}
+  .lp-telas a:nth-of-type(n+5){display:none}
   .lp-esq .lp-cta button.sec,.lp-esq .lp-chips,.lp-esq .lp-pill{display:none}
   .lp-esq .lp-cta button.grande{flex:1.5;padding:12px 8px}
   .lp-esq .lp-cta a.sec{flex:1;justify-content:center;align-items:center;padding:12px 6px;text-align:center}
 }
 .lp-cta button.grande {
-  background: var(--coral) !important;
+  color: #fff !important;
+  background: #c93a26 !important;
   border-color: var(--coral) !important;
   box-shadow: 0 4px 14px rgba(217,68,47,.35) !important;
 }
@@ -606,7 +608,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="turma/supabase-config.js"></script>
-<script src="turma/jogos.js?v=20261223142959"></script>
+<script src="turma/jogos.js?v=20261223145918"></script>
 <script src="turma/qr.js"></script>
 <script src="turma/resultado-jogo.js?v=20261208074326"></script>
 <script>ResultadoJogo.protegerPagina();</script>
@@ -1415,7 +1417,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
         el('li', {}, '✔ Sem instalar nada'), el('li', {}, '✔ Celular, tablet e computador'), el('li', {}, '✔ Habilidades da BNCC indicadas')),
       el('p', {class:'lp-micro'}, el('b', {}, 'Menos de R$ 0,34 por dia no plano anual'), ' · Pix ou cartão · 7 dias para desistir')),
     direto ? el('div', {class:'lp-login'}, cartaoLogin)
-      : el('div', {class:'lp-telas'}, Object.keys(CAPTURAS).filter(function(id){ return window.JOGOS[id] && !OCULTOS[id] && tipoDe(id) !== 'ferramenta' && window.JOGOS[id].conteudo !== 'Formação docente e concursos'; }).slice(0, 4).map(function(id){
+      : el('div', {class:'lp-telas'}, Object.keys(CAPTURAS).filter(function(id){ return window.JOGOS[id] && !OCULTOS[id] && tipoDe(id) !== 'ferramenta' && window.JOGOS[id].conteudo !== 'Formação docente e concursos'; }).slice(0, 6).map(function(id){
           return el('a', {href:'catalogo/' + id + '.html', title:'Conhecer ' + window.JOGOS[id].nome}, el('img', {src:'capturas/' + id + '.webp', alt:'Tela do jogo ' + window.JOGOS[id].nome, width:'640', height:'400'}));
         }), el('p', {}, '✨ Últimos lançamentos: clique para conhecer cada um')));
   var dlg = null;

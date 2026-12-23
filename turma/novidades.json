@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-23",
+    "hora": "14:59",
+    "titulo": "5 atividades agora cabem certinho no celular",
+    "texto": "Gerador de Provas, Escada das Progressões, Gerador de Sudoku, Laboratório de Exponenciais e Roda-Gigante Trigonométrica foram ajustados para a tela do celular.",
+    "link": "/catalogo/montador-de-provas.html",
+    "jogo": "montador-de-provas"
+  },
+  {
+    "data": "2026-12-23",
     "hora": "14:29",
     "titulo": "Novo jogo: Missão Bhaskara: os 3 cofres",
     "texto": "Cada equação do 2º grau tranca um cofre com 4 travas: achar a, b e c, calcular o delta, ver quantas raízes existem e usar a fórmula de Bhaskara. São 3 cofres, do fácil ao difícil, com dica, segunda chance, resolução passo a passo e laboratório da parábola.",

@@ -168,7 +168,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Aventura do Pi",
     tema: "Geometria plana",
-    desc: "Plataforma com portões de perímetro e área das figuras planas.",
+    desc: "Jogo de plataforma com 7 mundos: pule, quebre blocos e abra os portões calculando perímetro e área das figuras planas. No primeiro portão o aluno lembra a fórmula; nos outros, aplica em uma conta.",
     emoji: "🥧", cor: "laranja",
     conteudo: "Geometria plana"
   },
@@ -177,7 +177,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Dossiê Geométrico",
     tema: "Figuras e sólidos",
-    desc: "Investigação: abra as pistas e descubra qual é a figura geométrica.",
+    desc: "O aluno vira investigador: abre pistas e descobre qual é a figura geométrica em até 60 segundos por caso. Cada pista custa pontos, então vale pensar antes. Dá para jogar sozinho ou em dupla.",
     emoji: "🕵️", cor: "coral",
     conteudo: "Geometria plana"
   },
@@ -185,7 +185,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Projeto Ômega",
     tema: "Escape room",
-    desc: "Resolva os enigmas das 4 portas antes que o tempo acabe.",
+    desc: "O laboratório foi trancado! Resolva os enigmas e destrave as 4 portas antes que o tempo acabe. O professor escolhe a turma (7º, 8º ou 9º ano) e o tempo; caem equações, sequências, área, perímetro e sistemas.",
     emoji: "🔐", cor: "lilas",
     conteudo: "Desafios"
   },
@@ -220,7 +220,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Forca Financeira",
     tema: "Educação Financeira",
-    desc: "Adivinhe 10 termos de educação financeira antes que as moedas acabem.",
+    desc: "Descubra termos de educação financeira pela dica, antes que as moedas acabem. Cada acerto rende saldo, cada erro custa uma moeda, e dá para comprar uma letra quando apertar.",
     emoji: "💰", cor: "verde",
     conteudo: "Educação Financeira"
   },
@@ -310,7 +310,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Invasão Alienígena",
     tema: "Porcentagem",
-    desc: "Calcule porcentagens para defender a Terra dos invasores.",
+    desc: "Calcule porcentagens para defender a Terra dos invasores. São 5 missões com treino antes, 2 chefões, dicas, radar de ajuda e relatório no final.",
     emoji: "👾", cor: "azul",
     conteudo: "Proporção e porcentagem"
   },
@@ -374,7 +374,7 @@ window.JOGOS = {
     nivel: ["Ensino Médio", "Superior"],
     nome: "Laboratório de Funções",
     tema: "Função do 2º grau",
-    desc: "Raízes, vértice e gráfico da parábola, passo a passo.",
+    desc: "Desvende a parábola passo a passo: descubra os coeficientes, calcule o discriminante, as raízes e o vértice e construa o gráfico. Cada acerto vale pontos, e a turma disputa o ranking.",
     emoji: "📈", cor: "azul",
     conteudo: "Funções e trigonometria"
   },
@@ -392,7 +392,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão Geometria Espacial 3D",
     tema: "Geometria espacial",
-    desc: "Conte vértices, arestas e faces dos sólidos girando em 3D.",
+    desc: "Gire os sólidos em 3D, descubra seus nomes e conte vértices, arestas e faces em uma missão espacial. Tem modo estudo para aprender antes, ranking e área do professor.",
     emoji: "🧊", cor: "lilas",
     conteudo: "Geometria espacial"
   },
@@ -410,7 +410,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "UNO da Potenciação",
     tema: "Potências",
-    desc: "UNO contra o Prof. Robô com perguntas relâmpago de potências.",
+    desc: "Jogo de cartas contra o Prof. Robô ou com um colega: jogue pela cor ou pelo valor, como 2⁴ sobre 16. Colocar a potência sobre o seu resultado vale o dobro. Tem dicas e tabela de consulta.",
     emoji: "🃏", cor: "coral",
     conteudo: "Números e operações"
   },
@@ -464,7 +464,7 @@ window.JOGOS = {
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Urna Eletrônica",
     tema: "Simulador",
-    desc: "Simulador de votação com boletim de urna e zerésima.",
+    desc: "Simule uma votação na sala: teclado numérico, voto em branco, corrige e confirma, com zerésima no começo e boletim de urna no final. Configure os candidatos e use em eleições de turma ou em projetos.",
     emoji: "🗳️", cor: "amarelo", ferramenta: true,
     tipo: "simulador"
   },
@@ -501,7 +501,7 @@ window.JOGOS = {
     nivel: ["Superior"],
     nome: "Derivada e Integral",
     tema: "Cálculo",
-    desc: "Veja no gráfico a integral definida como área e a derivada como inclinação.",
+    desc: "Veja a reta secante virar tangente quando h se aproxima de zero e a integral definida aparecer como área. São 7 funções com aplicações reais, animação e pontos para arrastar no gráfico.",
     emoji: "∫", cor: "azul", ferramenta: true,
     tipo: "simulador"
   },
@@ -565,7 +565,7 @@ window.JOGOS = {
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Cronômetro de Atividades",
     tema: "Ferramenta do professor",
-    desc: "Contagem regressiva grande para projetar, com cores de alerta e alarme no fim.",
+    desc: "Contagem regressiva grande para projetar, com tempos prontos de 30 segundos a 45 minutos, botão de mais 1 minuto, cores de alerta, aviso quando falta 1 minuto e alarme no fim. Também funciona como cronômetro.",
     emoji: "⏱️", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
