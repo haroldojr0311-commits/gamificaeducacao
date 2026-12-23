@@ -695,6 +695,7 @@ open(os.path.join(RAIZ, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDis
 # mantém o número de aplicações da página inicial (descrição e redes sociais) sempre igual ao do catálogo
 _h = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 _n = re.sub(r'\b\d+ jogos, simuladores e ferramentas educacionais', f'{TOTAL} jogos, simuladores e ferramentas educacionais', _h)
+_n = re.sub(r'\b\d+ aplicações', f'{TOTAL} aplicações', _n)
 if _n != _h: open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8').write(_n)
 print(f'{TOTAL} aplicações · {len(urls)} URLs no sitemap')
 
