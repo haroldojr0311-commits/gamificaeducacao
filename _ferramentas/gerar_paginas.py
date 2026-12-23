@@ -26,7 +26,8 @@ NIVEIS = ['Fundamental 1', 'Fundamental 2', 'Ensino Médio', 'Superior']
 cont = {t: sum(1 for v in J.values() if tipo(v) == t) for t in NOME_TIPO}
 TOTAL = len(J)
 
-CSS = """
+# fontes próprias (pasta fontes/): sem depender do Google, mais rápido e sem enviar dados do visitante
+CSS = open(os.path.join(RAIZ, 'fontes', 'fontes.css'), encoding='utf-8').read() + """
 :root{--chao:#f3f6fb;--q:rgba(47,91,170,.11);--tinta:#1d2b53;--tinta2:#55627f;--linha:#d9e1ee;--marca:#ffd23f;--azul:#2f63d6;--verde:#12865f;--fd:'Fredoka','Nunito',system-ui,sans-serif;--fc:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background-color:var(--chao);background-image:linear-gradient(var(--q) 1px,transparent 1px),linear-gradient(90deg,var(--q) 1px,transparent 1px);background-size:26px 26px;color:var(--tinta);font-family:var(--fc);font-size:17px;line-height:1.6}
@@ -148,8 +149,8 @@ def pagina(titulo, desc, corpo, caminho, extra_head='', absoluto=False):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Gamifica Educação"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{imagem}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{imagem}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" href="/fontes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontes/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+
 <style>{CSS}</style>
 {extra_head}
 </head>
@@ -701,6 +702,21 @@ _h = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 _n = re.sub(r'\b\d+ jogos, simuladores e ferramentas educacionais', f'{TOTAL} jogos, simuladores e ferramentas educacionais', _h)
 _n = re.sub(r'\b\d+ aplicações', f'{TOTAL} aplicações', _n)
 if _n != _h: open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8').write(_n)
+
+# ---------- apresentação da página inicial já pronta no HTML (aparece antes do JavaScript; o site a troca pela versão com botões ativos) ----------
+_ih = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
+_caps = re.findall(r"'([a-z0-9-]+)':1", re.search(r'var CAPTURAS = \{(.*?)\};', _ih, re.S).group(1))
+_top = [k for k in _caps if k in J and tipo(J[k]) != 'ferramenta' and J[k].get('conteudo') != 'Formação docente e concursos'][:6]
+_hero = ('<div class="lp lp-pre"><section class="lp-hero" aria-label="Apresentação"><div class="lp-esq"><span class="lp-pill">🎓 Feito por professor, para a sala de aula</span>'
+ '<h2>Jogos e simuladores para a turma aprender de forma <em>lúdica</em></h2>'
+ f'<p>{TOTAL} atividades prontas para a sua aula. A turma joga pelo celular, por um link, e as notas já chegam prontas para você, sem corrigir nada à mão.</p>'
+ '<div class="lp-cta"><button type="button" class="grande">⏱️ Experimentar grátis · 10 min</button><button type="button" class="sec">💳 Assinar por R$ 14,90 ao mês</button><a href="catalogo/" class="sec">📚 Ver o catálogo</a></div>'
+ '<ul class="lp-chips"><li>✔ Sem instalar nada</li><li>✔ Celular, tablet e computador</li><li>✔ Habilidades da BNCC indicadas</li></ul>'
+ '<p class="lp-micro"><b>Menos de R$ 0,34 por dia no plano anual</b> · Pix ou cartão · 7 dias para desistir</p></div><div class="lp-telas">'
+ + ''.join(f'<a href="catalogo/{k}.html"><img src="capturas/{k}.webp" alt="Tela do jogo {e(J[k]["nome"])}" width="640" height="400"></a>' for k in _top)
+ + '<p>✨ Últimos lançamentos: clique para conhecer cada um</p></div></section></div>')
+_novo = re.sub(r'<!--apresentacao-->.*?<!--/apresentacao-->', lambda m: '<!--apresentacao-->' + _hero + '<!--/apresentacao-->', _ih, flags=re.S)
+if _novo != _ih: open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8').write(_novo)
 print(f'{TOTAL} aplicações · {len(urls)} URLs no sitemap')
 
 # ---------------------------------------------------------------------------

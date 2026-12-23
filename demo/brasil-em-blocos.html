@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><script>
+/* Ponte entre os jogos e o portal da turma (Gamefica Ação Matemática).
+   - Recebe do portal o nome e a turma do aluno.
+   - Envia ao portal a nota quando o jogo termina.
+   Fora do portal (arquivo aberto sozinho) ou no modo livre não faz nada. */
+(function(){
+  'use strict';
+  var noPortal = false;
+  try { noPortal = window.parent && window.parent !== window; } catch(e){ noPortal = true; }
+  // Aberto pelo próprio portal (professor/assinante): jogo completo, sem envio de nota
+  if (/(^|#)livre\b/.test(location.hash || '')) noPortal = false;
+
+  var ouvintes = [];
+  var campos = [];
+  var contagem = {certas: 0, total: 0};
+
+  function preencher(c){
+    if (!G.aluno) return;
+    var el = document.querySelector(c.sel);
+    if (!el || el.dataset.gamificaNome === '1') return;
+    el.value = G.aluno.slice(0, c.max || 80);
+    el.readOnly = true;
+    el.title = 'Nome informado ao abrir a atividade';
+    el.dataset.gamificaNome = '1';
+    try { el.dispatchEvent(new Event('input', {bubbles: true})); } catch(e){}
+  }
+  function preencherTodos(){ campos.forEach(preencher); }
+
+  var G = window.GAMIFICA = {
+    noPortal: noPortal,
+    aluno: '',
+    /* Estado guardado pelo jogo na tentativa anterior (se o aluno recarregou a página) */
+    estado: null,
+    /* Guarda o andamento do jogo (objeto simples). Chame a cada fase/pergunta; ao recarregar, G.estado volta aqui. */
+    salvarEstado: function(obj){ if(!noPortal) return false; try { window.parent.postMessage({tipo: 'gamifica-estado', estado: obj}, '*'); return true; } catch(e){ return false; } },
+    turma: '',
+    /* Chama fn(nome, turma) quando o nome do aluno chegar */
+    professor: '',
+    aoReceberAluno: function(fn){ if (G.aluno) fn(G.aluno, G.turma, G.professor); else ouvintes.push(fn); },
+    /* Coloca o nome do aluno no campo indicado (e trava), mesmo se ele aparecer depois */
+    preencherNome: function(seletor, max){ campos.push({sel: seletor, max: max}); preencherTodos(); },
+    /* Envia a nota: acertos de um total (a nota é acertos ÷ total × 10) */
+    enviar: function(acertos, total, pontos){
+      if (!noPortal) return false;
+      acertos = Math.round(Number(acertos)); total = Math.round(Number(total));
+      if (!(total >= 1) || !(acertos >= 0)) return false;
+      if (acertos > total) acertos = total;
+      if (total > 200){ acertos = Math.round(acertos * 100 / total); total = 100; }
+      pontos = Math.max(0, Math.round(Number(pontos) || 0));
+      try { window.parent.postMessage({tipo: 'gamifica-resultado', acertos: acertos, total: total, pontos: pontos}, '*'); } catch(e){ return false; }
+      return true;
+    },
+    /* Progresso ao vivo (painel do professor): acertos e respondidas até agora, de um total previsto */
+    progresso: function(acertos, respondidas, total, pontos){
+      if (!noPortal) return false;
+      try { window.parent.postMessage({tipo: 'gamifica-progresso', acertos: Math.max(0, Math.round(Number(acertos) || 0)), respondidas: Math.max(0, Math.round(Number(respondidas) || 0)), total: Math.max(0, Math.round(Number(total) || 0)), pontos: Math.max(0, Math.round(Number(pontos) || 0))}, '*'); return true; } catch(e){ return false; }
+    },
+    /* Contador simples de perguntas (para jogos com perguntas espalhadas) */
+    zerar: function(){ contagem.certas = 0; contagem.total = 0; },
+    contar: function(certa){ contagem.total++; if (certa) contagem.certas++; },
+    contagem: function(){ return {certas: contagem.certas, total: contagem.total}; },
+    enviarContagem: function(pontos){ return contagem.total ? G.enviar(contagem.certas, contagem.total, pontos) : false; },
+    /* Aviso discreto na tela do jogo */
+    aviso: function(texto){
+      if (!noPortal) return;
+      var d = document.getElementById('gamifica-aviso');
+      if (!d){
+        d = document.createElement('div');
+        d.id = 'gamifica-aviso';
+        d.setAttribute('role', 'status');
+        d.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483647;' +
+          'background:#065f46;color:#fff;font:700 15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;' +
+          'padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92vw;text-align:center;transition:opacity .4s';
+        document.body.appendChild(d);
+      }
+      d.textContent = texto; d.style.opacity = '1';
+      clearTimeout(d._t); d._t = setTimeout(function(){ d.style.opacity = '0'; }, 6000);
+    }
+  };
+
+  if (!noPortal) return;
+
+  window.addEventListener('message', function(ev){
+    if (ev.source !== window.parent) return;
+    var d = ev.data;
+    if (!d || d.tipo !== 'gamifica-aluno' || typeof d.nome !== 'string') return;
+    G.aluno = d.nome.trim().replace(/\s+/g, ' ');
+    G.turma = typeof d.turma === 'string' ? d.turma.trim() : '';
+    G.professor = typeof d.professor === 'string' ? d.professor.trim() : '';
+    G.estado = (d.estado && typeof d.estado === 'object') ? d.estado : null;
+    preencherTodos();
+    var fs = ouvintes; ouvintes = [];
+    fs.forEach(function(fn){ try { fn(G.aluno, G.turma, G.professor); } catch(e){} });
+  });
+
+  function observar(){
+    try { new MutationObserver(preencherTodos).observe(document.body, {childList: true, subtree: true}); } catch(e){}
+  }
+  if (document.body) observar(); else document.addEventListener('DOMContentLoaded', observar);
+})();
+
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brasil em Blocos</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:18px;line-height:1.5;color:var(--tx);background:var(--fundo) fixed}
+h1,h2,h3{font-family:var(--fonte,'Fredoka'),'Nunito',system-ui,sans-serif;line-height:1.15;margin:0 0 10px;font-weight:600}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.barra{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--barra);color:#fff;position:sticky;top:0;z-index:5}
+.barra b{flex:1;font-family:var(--fonte,'Fredoka'),sans-serif;font-weight:600;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;min-width:44px;height:44px;font-weight:800;padding:0 12px}
+main{max-width:940px;margin:0 auto;padding:16px 14px 50px}
+.cx{background:var(--papel);border-radius:var(--raio,18px);padding:20px;margin-bottom:14px;border:var(--borda,0);box-shadow:var(--somb,0 10px 30px -16px rgba(0,0,0,.5))}
+.capa{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}.capa .arte{width:100%}.capa .arte>svg{width:100%;max-height:250px}
+.capa h1{font-size:clamp(1.8rem,5vw,2.7rem)}.sub{opacity:.8;margin:0 0 14px}
+.nome{width:100%;padding:13px;border:2px solid var(--linha);border-radius:12px;background:#fff;color:#1b2440;margin-bottom:10px}
+.bt{border:0;border-radius:14px;padding:13px 20px;font-weight:800;background:var(--cor);color:var(--corTx,#fff);min-height:50px;transition:transform .12s}
+.bt:hover{transform:translateY(-2px)}.bt:active{transform:none}.bt:disabled{opacity:.45;cursor:default;transform:none}
+.bt.s{background:transparent;border:2px solid var(--cor2);color:var(--tx)}.bt.g{width:100%;font-size:1.15rem}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.card{text-align:left;background:var(--papel2);border:2px solid var(--linha);border-radius:14px;padding:14px;color:var(--tx)}.card b{display:block;font-size:1.05rem}.card span{font-size:.92rem;opacity:.85}
+button.card:hover{border-color:var(--cor)}
+.trilha{display:flex;gap:4px;margin:0 0 12px}.trilha i{flex:1;height:10px;border-radius:9px;background:rgba(127,127,127,.35)}.trilha i.c{background:#19a974}.trilha i.e{background:#e8604c}.trilha i.a{background:#ffd23f;box-shadow:0 0 0 2px #fff}
+.info{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.perg{font-size:1.22rem;font-weight:700;margin:0 0 14px}.fig{margin:0 0 14px;text-align:center}.fig svg{max-width:100%;height:auto}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op{display:flex;align-items:center;gap:10px;text-align:left;background:var(--papel2);border:2px solid var(--linha);border-radius:14px;padding:12px 14px;font-weight:700;min-height:58px}
+.op i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cor2);color:var(--cor2Tx,#fff);font-weight:800;font-size:.9rem}
+.op:hover:enabled{border-color:var(--cor)}.op.ok{border-color:#19a974;background:#d8f6e8;color:#0b4d34}.op.no{border-color:#e8604c;background:#fde3de;color:#7a2013;text-decoration:line-through}
+.campos{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.campos label{font-weight:800;display:flex;align-items:center;gap:8px}.campos input{width:104px;padding:11px;border:2px solid var(--linha);border-radius:12px;font-size:1.2rem;font-weight:800;text-align:center;background:#fff;color:#1b2440}
+.dica{border-left:6px solid #f3b61f;background:#fff6d9;color:#4d3a00;border-radius:10px;padding:10px 14px;margin:12px 0;font-weight:600}
+.ret{border-radius:14px;padding:14px 16px;margin-top:14px}.ret.ok{background:#d8f6e8;color:#0b4d34}.ret.no{background:#fde3de;color:#6d1d10}.ret ol{margin:8px 0 12px;padding-left:22px}.ret li{margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 5px}.fr>span:last-child{padding:0 5px}
+.rz{white-space:nowrap}.rz>span{border-top:2px solid currentColor;padding:0 3px}var,.v{font-family:'STIX Two Text','Cambria Math',Georgia,serif;font-style:italic;font-weight:600}
+sup{font-size:.68em;line-height:0}sub{font-size:.68em;line-height:0}
+.pals{display:flex;flex-wrap:wrap;gap:8px}.pal{background:var(--papel2);border:2px solid var(--linha);border-radius:10px;padding:9px 13px;font-weight:700;font-size:1.1rem}.pal.x{border-color:var(--cor);background:var(--cor);color:var(--corTx,#fff)}
+.vaga{min-height:58px;border:2px dashed var(--cor2);border-radius:14px;padding:8px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+input[type=range]{width:100%;accent-color:var(--cor);height:30px}.ctl{margin:6px 0}.ctl label{font-weight:800;display:flex;justify-content:space-between}
+.mt{display:inline-grid;gap:4px 12px;padding:6px 12px;border-left:3px solid currentColor;border-right:3px solid currentColor;border-radius:10px;vertical-align:middle;font-weight:800;text-align:center;margin:4px}
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.placar div{background:var(--papel2);border-radius:14px;padding:12px}.placar b{display:block;font-size:1.8rem;font-family:var(--fonte,'Fredoka'),sans-serif}
+details{margin:8px 0}summary{font-weight:800;cursor:pointer}.tab{border-collapse:collapse;width:100%}.tab td,.tab th{border:1px solid var(--linha);padding:7px;text-align:center}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+@media(max-width:640px){.capa{grid-template-columns:1fr}.capa .arte>svg{max-height:170px}.ops{grid-template-columns:1fr}.cx{padding:16px 14px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.barra,.bt,button{display:none!important}body{background:#fff}}
+
+:root{--fonte:'Bowlby One';--fundo:#0b6e4f;--barra:#073b2a;--tx:#12301f;--papel:#fffbea;--papel2:#fff;--linha:#d8d2a8;--cor:#0b6e4f;--cor2:#1b4f9c;--raio:16px}
+h1,h2,h3{font-weight:400}.mapa{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:430px;margin:0 auto}.mapa button,.mapa i{aspect-ratio:1;border:0;border-radius:10px;font:800 1.05rem 'Nunito',sans-serif;font-style:normal;color:#17202a;display:grid;place-items:center;padding:0}.mapa button:hover:enabled{transform:scale(1.07)}.mapa .c{outline:4px solid #19a974;outline-offset:1px}.mapa .er{opacity:.3}.leg{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:12px;font-weight:700;font-size:.92rem}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-1px}</style></head><body><header class="barra" id="barra"></header><main id="app"></main><script>/* Núcleo das atividades do Gamifica Educação */
+const $=(s,r)=>(r||document).querySelector(s), app=()=>$('#app');
+let _r=Math.random;
+const semente=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rnd=(a,b)=>a+Math.floor(_r()*(b-a+1)), um=l=>l[rnd(0,l.length-1)];
+const mist=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=rnd(0,i);[l[i],l[j]]=[l[j],l[i]]}return l};
+const N=(x,c)=>(x<0?'−':'')+Math.abs(x).toLocaleString('pt-BR',{maximumFractionDigits:c==null?2:c}), reais=x=>'R$ '+x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const par=x=>x<0?'('+N(x)+')':N(x), fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`, rz=x=>`<span class="rz">√<span>${x}</span></span>`, V=x=>`<var>${x}</var>`;
+const mdc=(a,b)=>b?mdc(b,a%b):Math.abs(a), mmc=(a,b)=>a*b/mdc(a,b);
+const matriz=(m,cel)=>`<span class="mt" style="grid-template-columns:repeat(${m[0].length},auto)">${m.map((l,i)=>l.map((x,j)=>`<span${cel?cel(i,j):''}>${typeof x==='number'?N(x):x}</span>`).join('')).join('')}</span>`;
+const G=window.GAMIFICA||{noPortal:false,enviar(){return false},progresso(){},salvarEstado(){},aoReceberAluno(){},preencherNome(){},aviso(){}};
+let som=true,ac=null;
+function tom(f,d,t,q,v){if(!som)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);o.type=q||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.13,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const SOM={ok(){[523,659,784].forEach((f,i)=>tom(f,.22,i*.09))},no(){tom(210,.28,0,'sawtooth',.06);tom(160,.34,.12,'sawtooth',.06)},tec(){tom(620,.06,0,'sine',.07)},fim(){[523,659,784,1047,784,1047].forEach((f,i)=>tom(f,.3,i*.13))}};
+function falar(t,l){if(!som||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||'pt-BR';u.rate=.88;const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===u.lang);if(v)u.voice=v;speechSynthesis.speak(u)}
+let CFG,P=null,nomeAtual='';
+const guarda=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('gm_'+CFG.id+'_'+k));localStorage.setItem('gm_'+CFG.id+'_'+k,JSON.stringify(v))}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tela(titulo,h,volta){if(window.speechSynthesis)speechSynthesis.cancel();
+  $('#barra').innerHTML=`${volta?'<button id="volta" aria-label="Voltar à tela anterior">← Voltar</button>':''}<b>${CFG.emoji} ${titulo}</b><button id="bsom" aria-label="Ligar ou desligar o som" aria-pressed="${som}">${som?'🔊':'🔇'}</button><button id="bcheia" aria-label="Tela cheia">⛶</button>`;
+  if(volta)$('#volta').onclick=()=>{SOM.tec();volta()};
+  $('#bsom').onclick=e=>{som=!som;if(!som&&window.speechSynthesis)speechSynthesis.cancel();e.currentTarget.textContent=som?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',som)};
+  $('#bcheia').onclick=()=>{const d=document;try{d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()}catch(e){}};
+  app().innerHTML=h;window.scrollTo(0,0)}
+function inicio(){
+  const tot=CFG.fases.length*CFG.porFase;
+  tela(CFG.nome,`<section class="cx capa"><div><h1>${CFG.nome}</h1><p class="sub">${CFG.sub}</p>
+   <input class="nome" id="nome" maxlength="60" placeholder="Seu nome${G.noPortal?' completo':' (opcional)'}" aria-label="Seu nome" value="${esc(nomeAtual)}">
+   ${P&&!P.fim&&!P.treino?'<button class="bt g" id="cont" style="margin-bottom:8px">Continuar a partida</button>':''}
+   <button class="bt g" id="jogar">Jogar: ${tot} desafios valendo nota</button></div><div class="arte">${CFG.arte}</div></section>
+   <section class="cards"><button class="card" id="apr"><b>📖 Aprender</b><span>A ideia explicada do zero, com exemplo.</span></button>
+   ${CFG.lab?`<button class="card" id="lab"><b>${CFG.labNome||'🔬 Laboratório'}</b><span>${CFG.labDesc}</span></button>`:''}
+   ${CFG.fases.map((f,i)=>`<button class="card tr" data-f="${i}"><b>🎯 Treinar: ${f.nome}</b><span>${f.desc} Não vale nota.</span></button>`).join('')}</section>
+   ${rank()}`);
+  const pega=()=>{const c=$('#nome');nomeAtual=c.value.trim();return nomeAtual};
+  $('#jogar').onclick=()=>{pega();comecar(false)};if($('#cont'))$('#cont').onclick=()=>{pega();SOM.tec();questao()};
+  $('#apr').onclick=()=>{pega();SOM.tec();tela('Aprender',`<section class="cx">${CFG.aprender}</section><div class="linha">${CFG.lab?'<button class="bt" id="il">Ir para o laboratório</button>':''}<button class="bt ${CFG.lab?'s':''}" id="ij">Começar os desafios</button></div>`,inicio);if($('#il'))$('#il').onclick=lab;$('#ij').onclick=()=>comecar(false)};
+  if(CFG.lab)$('#lab').onclick=()=>{pega();SOM.tec();lab()};
+  document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>{pega();comecar(true,+b.dataset.f)});
+  if(G.noPortal)G.preencherNome('#nome',60);
+}
+function lab(){tela((CFG.labNome||'🔬 Laboratório').replace(/^\S+ /,''),'<div id="labx"></div>',inicio);CFG.lab($('#labx'))}
+function rank(){const r=guarda('rank')||[];return r.length?`<section class="cx" style="margin-top:14px"><h3>🏆 Melhores neste aparelho</h3><table class="tab">${r.slice(0,5).map((x,i)=>`<tr><td>${i+1}º</td><td>${esc(x.n)}</td><td>${x.a} acertos</td><td>${x.p} pts</td></tr>`).join('')}</table></section>`:''}
+function monta(s,treino,f){_r=semente(s);const qs=[],vistos=new Set();
+  const fases=treino?[f]:CFG.fases.map((_,i)=>i);
+  if(CFG.reset)CFG.reset();
+  fases.forEach(k=>{for(let j=0;j<CFG.porFase;j++){let q,t=0;do{q=CFG.fases[k].gerar(j)}while(vistos.has(q.ch||q.t+(q.fig||''))&&t++<60);vistos.add(q.ch||q.t+(q.fig||''));q.fase=k;
+    if(q.ops){const c=q.ops[0],u=[...new Set(q.ops.map(String))].slice(0,4);q.ops=mist(u);q.ci=q.ops.indexOf(String(c))}qs.push(q)}});
+  _r=Math.random;return qs}
+function comecar(treino,f){SOM.tec();const s=Math.floor(Math.random()*1e9);P={s,treino,f,qs:monta(s,treino,f),i:0,ac:0,pts:0,comb:0,res:[],t0:Date.now()};questao()}
+function salva(){if(!P.treino&&!P.fim)G.salvarEstado({s:P.s,i:P.i,ac:P.ac,pts:P.pts,comb:P.comb,res:P.res})}
+G.aoReceberAluno(n=>{nomeAtual=n;const e=G.estado;if(e&&e.s&&!P){P={s:e.s,treino:false,qs:monta(e.s,false),i:e.i,ac:e.ac,pts:e.pts,comb:e.comb||0,res:e.res||[],t0:Date.now()};if(P.i>=P.qs.length)P=null}if($('#jogar'))inicio()});
+function questao(){
+  const q=P.qs[P.i],fz=CFG.fases[q.fase];let tent=0,pronto=false;
+  tela(P.treino?'Treino':fz.nome,`<div class="trilha">${P.qs.map((_,i)=>`<i class="${P.res[i]===1?'c':P.res[i]===0?'e':i===P.i?'a':''}"></i>`).join('')}</div>
+  <section class="cx"><div class="info"><span>${P.treino?'Treino':'Desafio'} ${P.i+1} de ${P.qs.length}</span><span>${P.treino?'não vale nota':`${P.pts} pontos${P.comb>1?` · 🔥 ${P.comb} seguidos`:''}`}</span></div>
+  ${q.fig?`<div class="fig">${q.fig}</div>`:''}<p class="perg">${q.t}</p>${q.fala?'<button class="bt s" id="ouvir" style="margin-bottom:12px">🔈 Ouvir</button>':''}<div id="area"></div><div id="ajuda"></div><div id="ret" aria-live="polite"></div></section>`,()=>{if(P.treino)P=null;inicio()});
+  if(q.fala){$('#ouvir').onclick=()=>falar(q.fala,q.idioma);if(q.auto)falar(q.fala,q.idioma)}
+  const A=$('#area');
+  const julga=(ok,marca)=>{if(pronto)return;
+    if(!ok&&tent===0){tent=1;SOM.no();if(marca)marca(false);$('#ajuda').innerHTML=`<div class="dica"><b>Quase! Você tem mais uma chance.</b><br>💡 ${q.dica}</div>`;return}
+    pronto=true;if(marca)marca(ok);A.querySelectorAll('button,input').forEach(x=>x.disabled=true);$('#ajuda').innerHTML='';
+    if(ok){SOM.ok();P.ac++;P.comb++;P.pts+=(tent?60:100)+Math.min(P.comb-1,5)*10}else{SOM.no();P.comb=0;if(q.mostra)q.mostra(A)}
+    P.res[P.i]=ok?1:0;const ult=P.i>=P.qs.length-1;
+    $('#ret').innerHTML=`<div class="ret ${ok?'ok':'no'}"><b>${ok?um(['Isso mesmo!','Acertou!','Muito bem!','Perfeito!']):'Não foi desta vez. Veja como se faz:'}</b>${q.r&&!ok?`<br>Resposta: <b>${q.r}</b>`:''}<ol>${q.p.map(x=>`<li>${x}</li>`).join('')}</ol><button class="bt" id="prox">${ult?'Ver resultado':'Próximo'} →</button></div>`;
+    P.i++;if(!P.treino){G.progresso(P.ac,P.i,P.qs.length,P.pts);salva()}
+    $('#prox').onclick=()=>{SOM.tec();ult?fim():questao()};$('#prox').focus({preventScroll:true});$('#ret').scrollIntoView({block:'nearest',behavior:'smooth'})};
+  if(q.ops){A.innerHTML=`<div class="ops">${q.ops.map((o,i)=>`<button class="op" data-i="${i}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('')}</div>`;
+    A.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.ci;julga(ok,o=>{b.classList.add(o?'ok':'no');b.disabled=true;if(pronto&&!o)A.querySelector(`[data-i="${q.ci}"]`).classList.add('ok')})})}
+  else if(q.campos){A.innerHTML=`<div class="campos">${q.campos.map((c,i)=>`<label>${c.r}<input inputmode="text" autocomplete="off" data-i="${i}" aria-label="resposta ${i+1}"></label>`).join('')}<button class="bt" id="conf">Conferir</button></div>`;
+    const ins=[...A.querySelectorAll('input')],le=x=>{const s=x.value.trim().replace(/[−–]/g,'-').replace(/\s/g,'').replace(/^R\$/,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return s===''?NaN:Number(s)};
+    const c=()=>{const v=ins.map(le);if(v.some(isNaN)){$('#ajuda').innerHTML='<div class="dica">Preencha com números. Para negativo, use o sinal de menos, como em −3.</div>';return}
+      const g=q.campos.map(c=>c.v),ig=(a,b)=>Math.abs(a-b)<(q.tol||.001);let ok=v.every((x,i)=>ig(x,g[i]));if(!ok&&q.livre){const a=v.slice().sort((x,y)=>x-y),b=g.slice().sort((x,y)=>x-y);ok=a.every((x,i)=>ig(x,b[i]))}julga(ok)};
+    $('#conf').onclick=c;ins.forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'&&!pronto){e.preventDefault();c()}});q.r=q.r||q.campos.map(c=>`${c.r} ${N(c.v)}`).join(' &nbsp; ');if(innerWidth>700)ins[0].focus()}
+  else if(q.toque){A.innerHTML=`<div class="pals">${q.toque.map((w,i)=>`<button class="pal" data-i="${i}">${w}</button>`).join('')}</div>`;A.querySelectorAll('.pal').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.erro;julga(ok,()=>{b.classList.add('x');if(!ok)b.disabled=true})})}
+  else if(q.ordem){let e=[];const banco=mist(q.ordem.map((w,i)=>[w,i]));const d=()=>{A.innerHTML=`<div class="vaga" aria-label="sua frase">${e.map((k,n)=>`<button class="pal x" data-n="${n}">${banco[k][0]}</button>`).join('')}</div><div class="pals">${banco.map((w,k)=>`<button class="pal bk" data-k="${k}" ${e.includes(k)?'disabled style="opacity:.25"':''}>${w[0]}</button>`).join('')}</div><button class="bt" id="conf" style="margin-top:12px" ${e.length<banco.length?'disabled':''}>Conferir</button>`;
+      A.querySelectorAll('.x').forEach(b=>b.onclick=()=>{e.splice(+b.dataset.n,1);SOM.tec();d()});A.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{e.push(+b.dataset.k);SOM.tec();d()});
+      $('#conf').onclick=()=>julga(e.map(k=>banco[k][0]).join(' ')===q.ordem.join(' '))};d()}
+  else q.montar(A,julga);
+}
+function fim(){
+  const t=P.qs.length,nota=P.ac/t*10,al=nomeAtual||'Jogador';P.fim=true;SOM.fim();
+  if(P.treino){const f=P.f,a=P.ac;P=null;tela('Treino concluído',`<section class="cx" style="text-align:center"><h2>Treino concluído</h2><p>Você acertou ${a} de ${t}.</p><div class="linha" style="justify-content:center"><button class="bt" id="a">Jogar valendo nota</button><button class="bt s" id="b">Treinar de novo</button></div></section>`,inicio);$('#a').onclick=()=>comecar(false);$('#b').onclick=()=>comecar(true,f);return}
+  const env=G.enviar(P.ac,t,P.pts);if(env)G.aviso('📤 Nota enviada ao professor');
+  const r=guarda('rank')||[];r.push({n:al,a:P.ac,p:P.pts});r.sort((a,b)=>b.a-a.a||b.p-a.p);guarda('rank',r.slice(0,20));
+  const er=P.qs.filter((_,i)=>P.res[i]===0);
+  tela('Resultado',`<section class="cx" style="text-align:center"><h2>${nota>=9?'Excelente':nota>=7?'Muito bom':nota>=5?'Bom caminho':'Vamos treinar mais um pouco'}, ${esc(al)}!</h2><p style="font-size:2rem;margin:0 0 10px">${[5,7,9].map(x=>nota>=x?'⭐':'☆').join('')}</p>
+  <div class="placar"><div><b>${P.ac}/${t}</b>acertos</div><div><b>${N(nota,1)}</b>nota</div><div><b>${P.pts}</b>pontos</div></div></section>
+  ${er.length?`<section class="cx"><h3>🔁 Revise o que errou</h3>${er.map(q=>`<details><summary>${q.t}</summary><ol>${q.p.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}</section>`:''}
+  <section class="cx"><h3>✏️ Desafio no caderno</h3><ol>${CFG.fixar.map(f=>`<li>${f[0]}</li>`).join('')}</ol><details><summary>Mostrar gabarito</summary><ol>${CFG.fixar.map(f=>`<li>${f[1]}</li>`).join('')}</ol></details></section>
+  <div class="linha"><button class="bt" id="a">Jogar de novo</button><button class="bt s" id="b">👤 Outro aluno</button><button class="bt s" id="c">🖨️ Imprimir</button></div>${rank()}`,()=>{P=null;inicio()});
+  $('#a').onclick=()=>comecar(false);$('#b').onclick=()=>{P=null;nomeAtual='';inicio();const n=$('#nome');if(n&&!n.readOnly)n.focus()};$('#c').onclick=()=>window.print();
+}
+function JOGO(c){CFG=c;document.title=c.nome;inicio()}
+
+const RG={N:['Norte','#7bc96f'],NE:['Nordeste','#ffb347'],CO:['Centro-Oeste','#ffe066'],SE:['Sudeste','#7fb7ff'],S:['Sul','#e79cf0']};
+/* sigla:[nome, capital, região, linha, coluna] */
+const UF={RR:['Roraima','Boa Vista','N',0,1],AP:['Amapá','Macapá','N',0,2],AM:['Amazonas','Manaus','N',1,1],PA:['Pará','Belém','N',1,2],MA:['Maranhão','São Luís','NE',1,3],CE:['Ceará','Fortaleza','NE',1,4],RN:['Rio Grande do Norte','Natal','NE',1,5],AC:['Acre','Rio Branco','N',2,0],RO:['Rondônia','Porto Velho','N',2,1],TO:['Tocantins','Palmas','N',2,2],PI:['Piauí','Teresina','NE',2,3],PE:['Pernambuco','Recife','NE',2,4],PB:['Paraíba','João Pessoa','NE',2,5],MT:['Mato Grosso','Cuiabá','CO',3,1],GO:['Goiás','Goiânia','CO',3,2],DF:['Distrito Federal','Brasília','CO',3,3],BA:['Bahia','Salvador','NE',3,4],AL:['Alagoas','Maceió','NE',3,5],MS:['Mato Grosso do Sul','Campo Grande','CO',4,1],MG:['Minas Gerais','Belo Horizonte','SE',4,3],ES:['Espírito Santo','Vitória','SE',4,4],SE:['Sergipe','Aracaju','NE',4,5],SP:['São Paulo','São Paulo','SE',5,2],RJ:['Rio de Janeiro','Rio de Janeiro','SE',5,3],PR:['Paraná','Curitiba','S',6,2],SC:['Santa Catarina','Florianópolis','S',7,2],RS:['Rio Grande do Sul','Porto Alegre','S',8,2]};
+const SG=Object.keys(UF);
+const mapa=(o={})=>`<div class="mapa" role="group" aria-label="Mapa do Brasil em blocos">${SG.map(s=>`<${o.fixo?'i':'button'} data-s="${s}" style="grid-row:${UF[s][3]+1};grid-column:${UF[s][4]+1};background:${o.cinza?'#dfe6d8':RG[UF[s][2]][1]}" ${o.fixo?'':`aria-label="${o.mudo?s:UF[s][0]}"`}>${o.vazio?(o.vazio===s?'?':''):s}</${o.fixo?'i':'button'}>`).join('')}</div>`;
+const leg=`<div class="leg">${Object.values(RG).map(r=>`<span><i style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</div>`;
+const toc=(certos,cz)=>(el,julga)=>{el.innerHTML=mapa({cinza:cz,mudo:true})+(cz?'':leg);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=certos.includes(b.dataset.s);julga(ok,o=>{b.classList.add(o?'c':'er');if(!o)b.disabled=true})})};
+const mos=c=>A=>c.forEach(s=>A.querySelector(`[data-s="${s}"]`).classList.add('c'));
+const da=s=>({AC:'do Acre',AL:'de Alagoas',AP:'do Amapá',AM:'do Amazonas',BA:'da Bahia',CE:'do Ceará',DF:'do Distrito Federal',ES:'do Espírito Santo',GO:'de Goiás',MA:'do Maranhão',MT:'de Mato Grosso',MS:'de Mato Grosso do Sul',MG:'de Minas Gerais',PA:'do Pará',PB:'da Paraíba',PR:'do Paraná',PE:'de Pernambuco',PI:'do Piauí',RJ:'do Rio de Janeiro',RN:'do Rio Grande do Norte',RS:'do Rio Grande do Sul',RO:'de Rondônia',RR:'de Roraima',SC:'de Santa Catarina',SP:'de São Paulo',SE:'de Sergipe',TO:'do Tocantins'})[s];
+JOGO({id:'brasil-em-blocos',nome:'Brasil em Blocos',emoji:'🗺️',sub:'27 blocos, 5 regiões e todas as capitais. Toque no mapa e percorra o país.',porFase:5,arte:mapa({fixo:true}).replace('max-width','max-width').replace('class="mapa"','class="mapa" style="max-width:190px;gap:3px;font-size:.5rem"'),
+fases:[{nome:'Regiões',desc:'Encontrar os estados de cada região.',gerar(j){const k=um(Object.keys(RG)),l=SG.filter(s=>UF[s][2]===k);if(j%2===0)return{t:`Toque em um estado da região <b>${RG[k][0]}</b>.`,montar:toc(l,true),mostra:mos(l),dica:{N:'Fica na parte de cima do mapa, onde está a Floresta Amazônica.',NE:'Fica no alto, à direita, com muito litoral.',CO:'Fica no meio, à esquerda, onde está o Pantanal.',SE:'Fica no centro, à direita, com o estado mais populoso do país.',S:'Fica na parte de baixo, a mais fria.'}[k],r:l.join(', '),p:[`Estados da região ${RG[k][0]}: ${l.map(s=>UF[s][0]).join(', ')}.`]};
+   const s=um(SG.filter(x=>x!=='DF'));return{t:`Em qual região fica o estado ${da(s)}?`,ops:[RG[UF[s][2]][0],...mist(Object.keys(RG).filter(x=>x!==UF[s][2])).map(x=>RG[x][0])],dica:`A sigla é ${s}. Vizinhos de região: ${mist(SG.filter(x=>x!==s&&UF[x][2]===UF[s][2])).slice(0,2).map(x=>UF[x][0]).join(' e ')}.`,p:[`${UF[s][0]} (${s}) fica na região <b>${RG[UF[s][2]][0]}</b>.`]}}},
+ {nome:'Estados no mapa',desc:'Achar o estado e reconhecer a sigla.',gerar(j){const s=um(SG);if(j%3===2){const o=mist(SG.filter(x=>x!==s&&x[0]===s[0])).concat(mist(SG.filter(x=>x!==s&&x[0]!==s[0]))).slice(0,3);return{t:`Qual é a sigla ${da(s)}?`,ops:[s,...o],dica:`A capital é ${UF[s][1]}. A sigla usa letras do nome.`,p:[`${UF[s][0]}: <b>${s}</b>.`]}}
+   return{t:`Toque no bloco ${da(s)}.`,montar:toc([s],false),mostra:mos([s]),dica:`Fica na região ${RG[UF[s][2]][0]}. Veja a cor na legenda. A sigla começa com ${s[0]}.`,r:s,p:[`${UF[s][0]} é o bloco <b>${s}</b>, na região ${RG[UF[s][2]][0]}.`]}}},
+ {nome:'Capitais',desc:'Ligar cada capital ao seu estado.',gerar(j){const s=um(SG.filter(x=>!['SP','RJ'].includes(x))),viz=mist(SG.filter(x=>x!==s&&UF[x][2]===UF[s][2])).concat(mist(SG.filter(x=>UF[x][2]!==UF[s][2]))).slice(0,3);if(j%2===0)return{t:s==='DF'?'Qual cidade é a capital do Brasil e fica no Distrito Federal?':`Qual é a capital ${da(s)}?`,ops:[UF[s][1],...viz.map(x=>UF[x][1])],dica:`Começa com a letra ${UF[s][1][0]}.`,p:[`Capital ${da(s)}: <b>${UF[s][1]}</b>.`]};
+   return{t:`<b>${UF[s][1]}</b> é a capital de qual bloco? Toque no mapa.`,montar:toc([s],false),mostra:mos([s]),dica:`Fica na região ${RG[UF[s][2]][0]}, e a sigla começa com ${s[0]}.`,r:`${UF[s][0]} (${s})`,p:[`${UF[s][1]} é a capital ${da(s)} (<b>${s}</b>).`]}}}],
+aprender:`<h2>26 estados + Distrito Federal</h2><p>O Brasil tem 27 unidades: 26 estados e o Distrito Federal, onde fica Brasília, a capital do país. Elas se agrupam em 5 regiões.</p>${mapa({fixo:true})}${leg}<table class="tab" style="margin-top:14px">${Object.entries(RG).map(([k,r])=>`<tr><th>${r[0]}</th><td>${SG.filter(s=>UF[s][2]===k).map(s=>UF[s][0]).join(', ')}</td></tr>`).join('')}</table><div class="dica">Neste mapa, cada unidade virou um bloco do mesmo tamanho. A posição é aproximada: na vida real, o Amazonas é muito maior que Sergipe. Compare com um mapa oficial do IBGE.</div>`,
+labNome:'🧭 Explorar o mapa',labDesc:'Toque em um bloco e conheça o estado e a capital.',
+lab(el){el.innerHTML=`<section class="cx"><div id="inf" aria-live="polite" style="min-height:92px;text-align:center"><h3>Toque em um bloco</h3></div>${mapa()}${leg}</section>`;el.querySelectorAll('.mapa button').forEach(b=>b.onclick=()=>{const u=UF[b.dataset.s];el.querySelectorAll('.c').forEach(x=>x.classList.remove('c'));b.classList.add('c');$('#inf').innerHTML=`<h3>${u[0]} (${b.dataset.s})</h3>Capital: <b>${u[1]}</b> · Região <b>${RG[u[2]][0]}</b>`;tom(420+u[3]*50,.1);falar(`${u[0]}. Capital: ${u[1]}`)})},
+fixar:[['Escreva os três estados da região Sul e suas capitais.','Paraná (Curitiba), Santa Catarina (Florianópolis) e Rio Grande do Sul (Porto Alegre).'],['Qual região tem mais estados? Quantos?','Nordeste, com 9 estados.'],['Escolha uma região que você quer conhecer. Escreva o nome de dois estados e um motivo para a viagem.','Resposta pessoal.']]});
+</script><script src="demo.js" data-id="brasil-em-blocos"></script>
+<script src="../estat.js" defer></script>
+</body></html>

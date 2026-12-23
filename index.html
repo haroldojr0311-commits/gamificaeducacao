@@ -27,10 +27,15 @@
 <link rel="canonical" href="https://gamificaeducacao.com.br/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gamificaeducacao.com.br/#site", "name": "Gamifica Educação", "url": "https://gamificaeducacao.com.br/", "inLanguage": "pt-BR", "description": "Jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico."}, {"@type": "Organization", "@id": "https://gamificaeducacao.com.br/#org", "name": "Gamifica Educação", "url": "https://gamificaeducacao.com.br/", "logo": "https://gamificaeducacao.com.br/icone-512.png", "founder": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" href="/fontes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* quem já entrou neste aparelho (ou abriu um link especial) não vê a apresentação enquanto o portal carrega */
+try{ var k = Object.keys(localStorage); if(location.search || location.hash || localStorage.getItem('gm_ultimo_login') || k.some(function(x){ return /^sb-.*auth-token/.test(x); })) document.documentElement.className = 'tem-conta'; }catch(e){}</script>
 <style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fontes/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fontes/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fontes/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fontes/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   /* Mesmo visual do portal: caderno quadriculado e jogos como post-its coloridos */
   :root{
     --chao:#f3f6fb; --quadro:rgba(47,91,170,.11); --cartao:#ffffff; --cartao2:#f7f9fd;
@@ -45,6 +50,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0}
+  /* reserva o espaço antes de o JavaScript montar a página: nada pula na tela */
+  #app:has(.pre-texto){min-height:300vh}
+  .tem-conta #app:has(.pre-texto){min-height:90vh}
+  .tem-conta .lp-pre{display:none}
+  .lp-pre + .pre-texto{margin-top:16px}
+  header.topo .in{min-height:48px}
   body{background-color:var(--chao);background-image:linear-gradient(var(--quadro) 1px,transparent 1px),linear-gradient(90deg,var(--quadro) 1px,transparent 1px);background-size:26px 26px;color:var(--tinta);font-family:var(--f-corpo);font-size:16px;line-height:1.5;min-height:100vh}
   h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.15;margin:0}
   button,input,select{font:inherit;color:inherit}
@@ -392,7 +403,7 @@
     .lp-fixo{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--hero-bg);box-shadow:0 -6px 18px -8px rgba(0,0,0,.45)}
     .lp-fixo button{flex:1;white-space:nowrap;margin:0;padding:11px 8px;font-size:.95rem;border-radius:12px;font-weight:800}
     .lp-fixo .a{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);color:#fff}
-    .lp-fixo .b{background:var(--coral);border:2px solid var(--coral);color:#fff}
+    .lp-fixo .b{background:#c93a26;border:2px solid #c93a26;color:#fff}
     body:has(.lp-fixo) footer{padding-bottom:84px}
   }
   .teste-gratis{margin:18px 20px 22px;padding:14px;border-radius:12px;background:#eef2ff;text-align:center}
@@ -521,11 +532,9 @@
 .cartao-jogo.gm-anim-pronto:nth-child(6) { animation-delay: .25s; }
 .cartao-jogo.gm-anim-pronto:nth-child(7) { animation-delay: .30s; }
 .cartao-jogo.gm-anim-pronto:nth-child(8) { animation-delay: .35s; }
-.lp-vitrine a {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .4s ease, transform .4s ease;
-}
+/* os cartões da página inicial ficam sempre visíveis: não esconder com opacity (a animação não disparava e a seção sumia) */
+.lp-vitrine a { transition: transform .2s ease; }
+@media(min-width:900px){ .lp-vitrine{grid-template-columns:repeat(4,1fr)!important} .lp-vitrine.gratis,.lp-benef{grid-template-columns:repeat(3,1fr)!important} .lp-vitrine .nota{height:150px} }
 @media (prefers-reduced-motion: reduce){ .lp-vitrine a{opacity:1;transform:none} }
 .lp-vitrine a.gm-vis {
   opacity: 1;
@@ -602,7 +611,7 @@
   <div id="usuario"></div>
 </div></header>
 <nav class="abas" id="abas" hidden></nav>
-<main id="app"><div class="card"><h2 style="margin:0 0 8px">Jogos, simuladores e ferramentas para a sala de aula</h2><p style="margin:0 0 10px">O Gamifica Educação reúne 141 jogos, simuladores e ferramentas educacionais para professores do Fundamental 1, do Fundamental 2, do Ensino Médio e do Superior. Funciona no navegador do computador, do tablet e do celular, com ranking, pódio, tarefas com nota para a turma e tabelas para imprimir.</p><p style="margin:0"><a href="catalogo/">Ver o catálogo completo</a> · <a href="como-funciona.html">Como funciona</a> · <a href="dicas/">Dicas para professores</a> · <span aria-live="polite">Carregando o portal…</span></p></div></main>
+<main id="app"><!--apresentacao--><div class="lp lp-pre"><section class="lp-hero" aria-label="Apresentação"><div class="lp-esq"><span class="lp-pill">🎓 Feito por professor, para a sala de aula</span><h2>Jogos e simuladores para a turma aprender de forma <em>lúdica</em></h2><p>141 atividades prontas para a sua aula. A turma joga pelo celular, por um link, e as notas já chegam prontas para você, sem corrigir nada à mão.</p><div class="lp-cta"><button type="button" class="grande">⏱️ Experimentar grátis · 10 min</button><button type="button" class="sec">💳 Assinar por R$ 14,90 ao mês</button><a href="catalogo/" class="sec">📚 Ver o catálogo</a></div><ul class="lp-chips"><li>✔ Sem instalar nada</li><li>✔ Celular, tablet e computador</li><li>✔ Habilidades da BNCC indicadas</li></ul><p class="lp-micro"><b>Menos de R$ 0,34 por dia no plano anual</b> · Pix ou cartão · 7 dias para desistir</p></div><div class="lp-telas"><a href="catalogo/missao-bhaskara.html"><img src="capturas/missao-bhaskara.webp" alt="Tela do jogo Missão Bhaskara: os 3 cofres" width="640" height="400"></a><a href="catalogo/corrida-taxi-funcao-afim.html"><img src="capturas/corrida-taxi-funcao-afim.webp" alt="Tela do jogo Corrida de Táxi: Função Afim" width="640" height="400"></a><a href="catalogo/brasil-em-blocos.html"><img src="capturas/brasil-em-blocos.webp" alt="Tela do jogo Brasil em Blocos" width="640" height="400"></a><a href="catalogo/balanca-quimica.html"><img src="capturas/balanca-quimica.webp" alt="Tela do jogo Balança Química" width="640" height="400"></a><a href="catalogo/my-day-in-english.html"><img src="capturas/my-day-in-english.webp" alt="Tela do jogo My Day in English" width="640" height="400"></a><a href="catalogo/redacao-em-apuros.html"><img src="capturas/redacao-em-apuros.webp" alt="Tela do jogo Redação em Apuros" width="640" height="400"></a><p>✨ Últimos lançamentos: clique para conhecer cada um</p></div></section></div><!--/apresentacao--><div class="card pre-texto"><h2 style="margin:0 0 8px">Jogos, simuladores e ferramentas para a sala de aula</h2><p style="margin:0 0 10px">O Gamifica Educação reúne 141 jogos, simuladores e ferramentas educacionais para professores do Fundamental 1, do Fundamental 2, do Ensino Médio e do Superior. Funciona no navegador do computador, do tablet e do celular, com ranking, pódio, tarefas com nota para a turma e tabelas para imprimir.</p><p style="margin:0"><a href="catalogo/">Ver o catálogo completo</a> · <a href="como-funciona.html">Como funciona</a> · <a href="dicas/">Dicas para professores</a> · <span aria-live="polite">Carregando o portal…</span></p></div></main>
 <footer>Desenvolvido por <i>Prof. Dr. Haroldo Aleixo de Lima Junior</i><br><span class="links-rodape"><a href="catalogo/">Catálogo (<span id="totalApps">141</span> aplicações)</a> · <a href="mural/">Mural Eletrônico</a> · <a href="novidades.html">Novidades</a> · <a href="como-funciona.html">Como funciona</a> · <a href="sobre.html">Sobre</a> · <a href="dicas/">Dicas para professores</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></span></footer>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 
@@ -972,7 +981,7 @@ function desenharCompra(planoIni){
   var total = el('p', {class:'sub', style:'font-weight:700'}, '');
   function opPlano(m, titulo, preco, extra){
     return el('button', {type:'button', class:'op-plano', 'data-m': m, onclick: function(){ escolhido = m; atualizaTotal(); }},
-      m === 12 ? el('span', {class:'selo'}, '⭐ Mais escolhido') : null,
+      m === 12 ? el('span', {class:'selo'}, '⭐ Melhor preço') : null,
       el('b', {}, titulo), el('span', {class:'v'}, preco), el('small', {}, extra));
   }
   var planos = el('div', {class:'planos-op'},
@@ -1398,7 +1407,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
   var ids = idsJogos().filter(function(k){ return k !== 'demo-porcentagem'; });
   var tipos = {jogo:0, simulador:0, ferramenta:0};
   ids.forEach(function(id){ var t = tipoDe(id); tipos[t] = (tipos[t] || 0) + 1; });
-  var destaque = ['aventura-do-pi','invasao-alienigena','tabuada-turbo','projeto-omega','fracoes-visuais','forca-financeira','tesouro-das-integrais','calculadora-imc']
+  var destaque = ['corpo-humano-interativo','roda-gigante','projeto-omega','investcity','sistema-solar-3d','jogo-xadrez','linha-do-tempo-3d','aventura-do-pi']
     .filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
   if(destaque.length < 8) ids.forEach(function(id){ if(destaque.length < 8 && destaque.indexOf(id) < 0 && tipoDe(id) === 'jogo') destaque.push(id); });
   function num(n, rot){ return el('div', {}, el('b', {}, String(n)), el('span', {}, rot)); }
@@ -1448,11 +1457,11 @@ function montarApresentacao(cartaoLogin, retorno, direto){
       el('div', {}, el('div', {class:'n'}, '3'), el('h3', {}, 'Acompanhe os resultados'), el('p', {}, 'Ranking, pódio e notas por aluno e por turma, prontos para imprimir.'))));
 
   /* demonstrações que abrem sem cadastro */
-  var demosIds = ['tabuada-turbo','invasao-alienigena','fracoes-visuais','jogo-hanoi'].filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
+  var demosIds = ['tabuada-turbo','brasil-em-blocos','my-day-in-english','invasao-alienigena','fracoes-visuais','jogo-hanoi'].filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
   var demos = demosIds.length ? el('section', {class:'lp-sec'},
     el('h2', {}, '🕹️ Jogue agora, sem cadastro'),
     el('p', {class:'sub'}, 'Abra um jogo completo e veja como a sua turma vai aprender. Não precisa de login nem de e-mail.'),
-    el('div', {class:'lp-vitrine'}, demosIds.map(function(id){ var j = window.JOGOS[id];
+    el('div', {class:'lp-vitrine gratis'}, demosIds.map(function(id){ var j = window.JOGOS[id];
       return el('a', {href:'demo/' + id + '.html'},
         el('span', {class:'lp-selo'}, 'GRÁTIS'),
         el('div', {class:'nota', style:corDe(id)}, capDe(id), el('span', {class:'emoji', 'aria-hidden':'true'}, j.emoji || '🎮')),
@@ -1486,7 +1495,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
   var plano = el('section', {class:'lp-sec', id:'plano'},
     el('h2', {}, '💳 Escolha o seu plano: tudo liberado nos dois'),
     el('div', {class:'lp-plano', style:'margin-top:12px'},
-      el('div', {class:'card pro'}, el('span', {class:'selo'}, '⭐ Mais escolhido'), el('h3', {}, 'Plano Pró Anual'),
+      el('div', {class:'card pro'}, el('span', {class:'selo'}, '⭐ Melhor preço'), el('h3', {}, 'Plano Pró Anual'),
         el('div', {class:'preco'}, reais(PRECO_ANUAL_MES), el('small', {}, ' por mês')),
         el('p', {class:'dia'}, reais(PRECO_ANUAL) + ' à vista por 12 meses · economize ' + reais(PRECO_MES * 12 - PRECO_ANUAL)),
         el('ul', {class:'ok'}, el('li', {}, 'Todas as ' + ids.length + ' atividades liberadas'), el('li', {}, 'Tarefas com link e prazo para as turmas'),
@@ -1514,7 +1523,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
     faq('E se eu não gostar?', 'Você pode desistir em até 7 dias depois da compra e receber o valor de volta. Basta pedir pelo WhatsApp.'),
     faq('O aluno precisa criar conta?', 'Não. O aluno entra pelo link enviado pelo professor e informa só o nome e a turma.'),
     faq('Preciso instalar algum programa?', 'Não. Tudo abre direto no navegador, no celular, no tablet ou no computador.'),
-    faq('Para quais níveis de ensino?', 'Fundamental 1, Fundamental 2, Ensino Médio e Superior, com atividades de Matemática, Educação Financeira, saúde e outras áreas.'),
+    faq('Para quais níveis de ensino?', 'Fundamental 1, Fundamental 2, Ensino Médio e Superior, com atividades de Matemática, Educação Financeira, Português, Inglês, Geografia, História, Ciências, Química e outras áreas.'),
     faq('Posso testar antes de comprar?', 'Sim. Use a degustação grátis de 10 minutos ou abra um dos jogos de demonstração, sem cadastro.'));
 
   var fecho = el('section', {class:'lp-final'},
@@ -3680,8 +3689,6 @@ iniciar();
 
   function init() {
     initCardAnimations();
-    initVitrineAnim();
-    injectMockupSVG();
     animateCounters();
     // MutationObserver para cartões injetados dinamicamente
     var mo = new MutationObserver(function(muts) {

@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-23",
+    "hora": "15:15",
+    "titulo": "Teste grátis de Geografia e Inglês, sem cadastro",
+    "texto": "Brasil em Blocos e My Day in English entraram nas demonstrações grátis: 5 minutos por dia em cada jogo, sem login e sem e-mail. O site também ficou mais rápido no celular.",
+    "link": "/catalogo/#demos",
+    "jogo": "brasil-em-blocos"
+  },
+  {
+    "data": "2026-12-23",
     "hora": "14:59",
     "titulo": "5 atividades agora cabem certinho no celular",
     "texto": "Gerador de Provas, Escada das Progressões, Gerador de Sudoku, Laboratório de Exponenciais e Roda-Gigante Trigonométrica foram ajustados para a tela do celular.",
