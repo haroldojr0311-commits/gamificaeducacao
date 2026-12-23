@@ -346,7 +346,7 @@ window.JOGOS = {
     nivel: ["Ensino Médio", "Superior"],
     nome: "Roda-Gigante Trigonométrica",
     tema: "Trigonometria",
-    desc: "A cabine gira e a altura vira gráfico: seno, cosseno, quadrantes e ângulos notáveis.",
+    desc: "Gire a roda-gigante e veja o seno e o cosseno na altura da cabine, com o gráfico se formando ao lado. Tem exploração livre, desafio e exercícios.",
     emoji: "🎡", cor: "lilas",
     conteudo: "Funções e trigonometria"
   },
@@ -355,7 +355,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Leitor de Gabaritos",
     tema: "Ferramenta do professor",
-    desc: "Corrija cartões-resposta pela câmera do celular e veja as notas.",
+    desc: "Corrija provas de papel com a câmera do celular: cadastre a turma e o gabarito (digitado, colado ou por arquivo), aponte para o cartão-resposta e veja a nota. Usa o mesmo cartão do Gerador de Provas.",
     emoji: "📷", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
