@@ -480,6 +480,7 @@ INTRO_CONT = {
  'Avaliação e notas': 'Ferramentas para o professor corrigir, calcular médias e organizar notas com rapidez.',
  'Organização da sala': 'Ferramentas para organizar a turma: mapa da sala, cronômetro e recursos para a rotina da aula.',
  'Gerar materiais': 'Ferramentas que geram fichas, listas e materiais impressos prontos para usar com os alunos.',
+ 'Livros digitais': 'Livros completos do Prof. Haroldo para ler direto no site, com explicações simples, exemplos resolvidos, exercícios em níveis e respostas comentadas. Leitura exclusiva para assinantes.',
  'Sorteios e dinâmicas': 'Sorteadores, roletas e dinâmicas para escolher alunos, formar grupos e animar a aula.',
  'Ao vivo com a turma': 'Quizzes, enquetes e nuvens de palavras ao vivo: os alunos respondem pelo celular e o resultado aparece no projetor.',
  'Saúde e bem-estar': 'Ferramentas e atividades sobre saúde, hábitos e bem-estar, com cálculos aplicados ao dia a dia.',
@@ -752,7 +753,9 @@ for k, v in J_TODOS.items():
     if k not in prot and k not in SEM_ARQUIVO: pend.append(f'{k}: falta protegido/{k}.json (rode proteger.mjs)')
 # ids antigos mantidos só para links já compartilhados (o jogo foi incorporado a outro)
 APELIDOS = {'missao-pefm-sp-ciencias': 'missao-fgv-ciencias-see-sp'}
-for k in sorted(prot - set(J_TODOS) - set(APELIDOS)): pend.append(f'protegido/{k}.json sem item no catálogo (turma/jogos.js)')
+for k in sorted(prot - set(J_TODOS) - set(APELIDOS)):
+    if k.startswith('livro-mn3-'): continue  # partes cifradas do livro digital (abertas pelo leitor)
+    pend.append(f'protegido/{k}.json sem item no catálogo (turma/jogos.js)')
 for n in json.load(open(os.path.join(RAIZ, 'turma', 'novidades.json'), encoding='utf-8')):
     jid = n.get('jogo') or n.get('id')
     if jid and jid not in J_TODOS: pend.append(f'novidade "{n.get("titulo")}" aponta para jogo inexistente "{jid}"')
