@@ -754,7 +754,7 @@ for k, v in J_TODOS.items():
 # ids antigos mantidos só para links já compartilhados (o jogo foi incorporado a outro)
 APELIDOS = {'missao-pefm-sp-ciencias': 'missao-fgv-ciencias-see-sp'}
 for k in sorted(prot - set(J_TODOS) - set(APELIDOS)):
-    if k.startswith('livro-mn3-'): continue  # partes cifradas do livro digital (abertas pelo leitor)
+    if k.startswith(('livro-mn2-','livro-mn3-')): continue  # partes cifradas do livro digital (abertas pelo leitor)
     pend.append(f'protegido/{k}.json sem item no catálogo (turma/jogos.js)')
 for n in json.load(open(os.path.join(RAIZ, 'turma', 'novidades.json'), encoding='utf-8')):
     jid = n.get('jogo') or n.get('id')

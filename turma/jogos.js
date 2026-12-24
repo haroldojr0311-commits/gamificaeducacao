@@ -97,6 +97,16 @@ window.JOGOS = {
     emoji: "📋", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-2": {
+    conteudo: "Livros digitais",
+    bncc: ["EM13MAT101", "EM13MAT303", "EM13MAT304", "EM13MAT305", "EM13MAT307", "EM13MAT309", "EM13MAT313", "EM13MAT507", "EM13MAT508"],
+    nivel: ["Ensino Médio"],
+    nome: "Livro: Matemática em Níveis — 2ª série",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo da 2ª série do Ensino Médio, com 84 páginas: 12 capítulos sobre potências e notação científica, equações, função exponencial, logaritmo, PA, PG, juros simples e compostos, área de superfície e volumes. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, situações-problema no padrão SAEB, SARESP, Prova Paulista e ENEM, simulado geral com 36 questões e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📗", cor: "verde", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-3": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT301", "EM13MAT302", "EM13MAT306", "EM13MAT307", "EM13MAT308", "EM13MAT310", "EM13MAT311", "EM13MAT312", "EM13MAT314", "EM13MAT316", "EM13MAT506"],
