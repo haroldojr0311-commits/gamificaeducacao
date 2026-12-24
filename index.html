@@ -617,7 +617,7 @@ try{ var k = Object.keys(localStorage); if(/[?&](convite|pagamento|jogo)=/.test(
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="turma/supabase-config.js"></script>
-<script src="turma/jogos.js?v=20261224101315"></script>
+<script src="turma/jogos.js?v=20261224115856"></script>
 <script src="turma/qr.js"></script>
 <script src="turma/resultado-jogo.js?v=20261208074326"></script>
 <script>ResultadoJogo.protegerPagina();</script>
@@ -1888,7 +1888,7 @@ async function abrirJogo(id){
     el('div', {class:'player-barra'},
       el('button', {class:'peq', onclick: voltarDoJogo}, '← Voltar'),
       el('h2', {}, j.emoji + ' ' + j.nome),
-      (visitante || perfil.papel !== 'admin') ? null : el('button', {class:'peq', title:'Compartilhar um link de teste (1 hora)', onclick: function(){
+      (visitante || perfil.papel !== 'admin' || /^livro-/.test(id)) ? null : el('button', {class:'peq', title:'Compartilhar um link de teste (1 hora)', onclick: function(){
         compartilharJogo(id, document.getElementById('partilha'));
       }}, '🔗'),
       el('button', {class:'peq', 'aria-label':'Tela cheia', onclick: function(){
@@ -1897,6 +1897,7 @@ async function abrirJogo(id){
     el('div', {id:'partilha', style:'display:none;padding:12px 16px;background:#eef2ff;border-bottom:1px solid #d6dcea;font-size:14px'}),
     miolo);
   document.body.append(p); document.body.style.overflow = 'hidden';
+  if(visitante && /^livro-/.test(id)){ miolo.textContent = '📖 O livro digital é exclusivo para assinantes. Entre com o seu login e senha para ler.'; return; }
   try{
     var r = visitante
       ? await fetch(FUNCOES + 'jogo', {method:'POST', headers:{'Content-Type':'application/json', 'apikey': window.SUPABASE_KEY}, body: JSON.stringify({jogo: id, convite: visitante.token})})

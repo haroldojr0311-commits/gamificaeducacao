@@ -90,6 +90,7 @@
     }
     if(r.status === 410){ cartao('⏰', 'O tempo de teste acabou', 'Este acesso de teste durou 1 hora. Para continuar, entre com o seu login e senha.'); return; }
     if(r.status === 404){ cartao('🔗', 'Link inválido', 'Este link não existe mais ou foi removido.'); return; }
+    if(r.status === 403){ cartao('📖', 'Exclusivo para assinantes', 'Este conteúdo só abre no site Gamifica Educação, entrando com o seu login e senha de assinante.'); return; }
     if(!r.ok){ cartao('😕', 'Não foi possível abrir', 'Tente de novo em instantes.'); return; }
 
     var html = await r.text();
