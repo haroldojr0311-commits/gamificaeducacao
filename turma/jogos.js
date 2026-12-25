@@ -117,6 +117,16 @@ window.JOGOS = {
     emoji: "📕", cor: "coral", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-8": {
+    conteudo: "Livros digitais",
+    bncc: ["EF08MA01", "EF08MA02", "EF08MA03", "EF08MA04", "EF08MA05", "EF08MA06", "EF08MA07", "EF08MA08", "EF08MA09", "EF08MA10", "EF08MA11", "EF08MA12", "EF08MA13", "EF08MA14", "EF08MA15", "EF08MA16", "EF08MA17", "EF08MA18", "EF08MA19", "EF08MA20", "EF08MA21", "EF08MA22", "EF08MA23", "EF08MA24", "EF08MA25", "EF08MA26", "EF08MA27"],
+    nivel: ["Fundamental 2"],
+    nome: "Livro: Matemática em Níveis — 8º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 8º ano do Ensino Fundamental, com 184 páginas: 24 capítulos sobre potências, notação científica, raízes, dízimas e fração geratriz, porcentagem, lucro e prejuízo, contagem, expressões algébricas, monômios e polinômios, equação com duas incógnitas, sistemas de equações, equações do tipo ax² = b, sequências, grandezas proporcionais, congruência de triângulos, quadriláteros, mediatriz e bissetriz, polígonos regulares, transformações geométricas, área, volume, probabilidade, média, moda e mediana, gráficos e pesquisa por amostra. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📗", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
