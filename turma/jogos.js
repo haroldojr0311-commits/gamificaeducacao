@@ -97,6 +97,16 @@ window.JOGOS = {
     emoji: "📋", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-1": {
+    conteudo: "Livros digitais",
+    bncc: ["EM13MAT101", "EM13MAT103", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
+    nivel: ["Ensino Médio"],
+    nome: "Livro: Matemática em Níveis — 1ª série",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo da 1ª série do Ensino Médio, com 72 páginas: 9 capítulos sobre números reais, potenciação e radiciação, Teorema de Pitágoras, conceito de função, função afim e função quadrática. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, situações-problema no padrão SAEB, SARESP, Prova Paulista e ENEM, simulado geral com 36 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "lilas", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-2": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT303", "EM13MAT304", "EM13MAT305", "EM13MAT307", "EM13MAT309", "EM13MAT313", "EM13MAT507", "EM13MAT508"],
