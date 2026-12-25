@@ -97,6 +97,16 @@ window.JOGOS = {
     emoji: "📋", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-6": {
+    conteudo: "Livros digitais",
+    bncc: ["EF06MA01", "EF06MA02", "EF06MA03", "EF06MA04", "EF06MA05", "EF06MA06", "EF06MA07", "EF06MA08", "EF06MA09", "EF06MA10", "EF06MA11", "EF06MA12", "EF06MA13", "EF06MA14", "EF06MA15", "EF06MA16", "EF06MA17", "EF06MA18", "EF06MA19", "EF06MA20", "EF06MA21", "EF06MA22", "EF06MA23", "EF06MA24", "EF06MA25", "EF06MA26", "EF06MA27", "EF06MA28", "EF06MA29", "EF06MA30", "EF06MA31", "EF06MA32", "EF06MA33", "EF06MA34"],
+    nivel: ["Fundamental 2"],
+    nome: "Livro: Matemática em Níveis — 6º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 6º ano do Ensino Fundamental, com 176 páginas: 19 capítulos sobre sistema de numeração, operações, potenciação, igualdade, múltiplos e divisores, frações, decimais, porcentagem, razão e partilha, ângulos, polígonos, plano cartesiano, prismas e pirâmides, medidas, área e volume, probabilidade, tabelas, gráficos e fluxogramas. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📙", cor: "laranja", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
