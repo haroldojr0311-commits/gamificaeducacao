@@ -423,6 +423,7 @@ try{ var k = Object.keys(localStorage); if(/[?&](convite|pagamento|jogo)=/.test(
   .player-barra{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--hero-bg);color:#fff;padding-top:max(8px,env(safe-area-inset-top))}
   .player-barra h2{font-size:1.05rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .player-barra button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+  .player.livro-cheio .player-barra,.player.livro-cheio #partilha{display:none!important}
   .player iframe{flex:1;width:100%;border:0;background:#fff}
   .player .carregando{flex:1;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;text-align:center;padding:20px}
 
@@ -1864,7 +1865,7 @@ window.addEventListener('message', async function(ev){
   }
   if(d.livroMN !== 'pedir') return;
   var id = String(d.id || '');
-  if(!/^livro-mn[123]-[0-9]{2}$/.test(id)) return;
+  if(!/^livro-mn[1-9]-[0-9]{2}$/.test(id)) return;
   if(visitante || !sessao || !perfil || perfil.papel === 'visitante'){
     responder({livroMN:'erro', id:id, msg:'📖 O livro digital está disponível só para quem tem login de assinante do Gamifica Educação.'}); return;
   }
@@ -1876,6 +1877,33 @@ window.addEventListener('message', async function(ev){
     responder({livroMN:'parte', id:id, dados: await r.text()});
   }catch(e){ responder({livroMN:'erro', id:id, msg:'Não foi possível carregar esta parte do livro. Verifique a internet e tente de novo.'}); }
 });
+
+/* Tela cheia dos livros: esconde a barra do portal (funciona até no iPhone) e, onde dá, usa a tela cheia do aparelho */
+function mudarTelaLivro(on){
+  var p = document.getElementById('player'); if(!p) return;
+  p.classList.toggle('livro-cheio', on);
+  var q = p.querySelector('iframe'); try{ q.contentWindow.__livroMudouTela(on); }catch(_){}
+}
+window.__livroTelaCheia = function(){
+  var p = document.getElementById('player'); if(!p) return;
+  var on = !p.classList.contains('livro-cheio'); mudarTelaLivro(on);
+  if(on){ var fs = p.requestFullscreen || p.webkitRequestFullscreen; try{ var f = fs && fs.call(p); if(f && f.catch) f.catch(function(){}); }catch(_){} }
+  else if(document.fullscreenElement || document.webkitFullscreenElement){ try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(_){} }
+};
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function(n){ document.addEventListener(n, function(){
+  if(!document.fullscreenElement && !document.webkitFullscreenElement && document.querySelector('.player.livro-cheio')) mudarTelaLivro(false);
+}); });
+/* Zoom com pinça e tela cheia em todos os livros (id "livro-..."): turma/livro-leitor.js */
+async function prepararLivro(html){
+  var alvo = 'function largura(){';
+  if(html.indexOf(alvo) < 0) return html;
+  try{
+    var r = await fetch('turma/livro-leitor.js?v=1'); if(!r.ok) return html;
+    var js = await r.text();
+    html = html.replace(alvo, function(){ return 'window.__LIVRO={redesenhar:function(){desenhar();},passar:function(n){ir(atual+n);}};\n' + alvo + ' if(window.__LARGURA) return window.__LARGURA();'; });
+    return html.replace(/<head[^>]*>/i, function(m){ return m + '<script>' + js + '<\/script>'; });
+  }catch(e){ return html; }
+}
 
 async function abrirJogo(id){
   var j = window.JOGOS[id];
@@ -1892,6 +1920,7 @@ async function abrirJogo(id){
         compartilharJogo(id, document.getElementById('partilha'));
       }}, '🔗'),
       el('button', {class:'peq', 'aria-label':'Tela cheia', onclick: function(){
+        if(/^livro-/.test(id)){ window.__livroTelaCheia(); return; }
         if(document.fullscreenElement) document.exitFullscreen(); else if(p.requestFullscreen) p.requestFullscreen().catch(function(){});
       }}, '⛶')),
     el('div', {id:'partilha', style:'display:none;padding:12px 16px;background:#eef2ff;border-bottom:1px solid #d6dcea;font-size:14px'}),
@@ -1907,6 +1936,7 @@ async function abrirJogo(id){
     if(r.status === 401){ expulsar('encerrada'); return; }
     if(!r.ok){ var e = await r.json().catch(function(){ return {}; }); throw new Error(e.erro || 'Erro ' + r.status); }
     var html = await r.text();
+    if(/^livro-/.test(id)) html = await prepararLivro(html);
     if(!document.getElementById('player')) return;
     var seed = {ativo: false, dados: {}};
     if(!visitante && sessao){
