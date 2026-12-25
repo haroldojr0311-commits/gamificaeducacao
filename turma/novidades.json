@@ -1,9 +1,17 @@
 [
   {
+    "data": "2026-12-25",
+    "hora": "00:10",
+    "titulo": "Coleção Matemática em Níveis ampliada: 1ª, 2ª e 3ª séries",
+    "texto": "Os três livros digitais do Prof. Haroldo ganharam novos capítulos e simulados maiores. A 1ª série agora tem 116 páginas, a 2ª tem 112 e a 3ª tem 124, com revisão para o Provão Paulista. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-matematica-em-niveis-1",
+    "jogo": "livro-matematica-em-niveis-1"
+  },
+  {
     "data": "2026-12-24",
     "hora": "21:30",
     "titulo": "Novo: livro digital Matemática em Níveis — 1ª série",
-    "texto": "A coleção do Prof. Haroldo para o Ensino Médio está completa! O livro da 1ª série tem 72 páginas sobre números reais, potências, Teorema de Pitágoras, função afim e função quadrática, com exemplos resolvidos, exercícios em 4 níveis, simulado de 36 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "texto": "A coleção do Prof. Haroldo para o Ensino Médio está completa! O livro da 1ª série tem 116 páginas sobre números reais, proporção, porcentagem, equações, Teorema de Pitágoras, áreas, funções e gráficos, com exemplos resolvidos, exercícios em 4 níveis, simulado de 50 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
     "link": "/?jogo=livro-matematica-em-niveis-1",
     "jogo": "livro-matematica-em-niveis-1"
   },
@@ -11,7 +19,7 @@
     "data": "2026-12-24",
     "hora": "18:00",
     "titulo": "Novo: livro digital Matemática em Níveis — 2ª série",
-    "texto": "O livro completo do Prof. Haroldo para a 2ª série do Ensino Médio chegou ao site: 84 páginas sobre potências, equações, exponencial, logaritmo, progressões, juros, área de superfície e volumes, com exemplos resolvidos, exercícios em 4 níveis, simulado de 36 questões e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "texto": "O livro completo do Prof. Haroldo para a 2ª série do Ensino Médio chegou ao site: 112 páginas sobre potências, equações, exponencial, logaritmo, progressões, juros, geometria plana e volumes, com exemplos resolvidos, exercícios em 4 níveis, simulado de 44 questões e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
     "link": "/?jogo=livro-matematica-em-niveis-2",
     "jogo": "livro-matematica-em-niveis-2"
   },
@@ -19,7 +27,7 @@
     "data": "2026-12-24",
     "hora": "10:13",
     "titulo": "Novo: livro digital Matemática em Níveis — 3ª série",
-    "texto": "O livro completo do Prof. Haroldo para a 3ª série do Ensino Médio chegou ao site: 108 páginas com explicações simples, exemplos resolvidos, exercícios em 4 níveis, simulado e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "texto": "O livro completo do Prof. Haroldo para a 3ª série do Ensino Médio chegou ao site: 124 páginas com explicações simples, exemplos resolvidos, exercícios em 4 níveis, simulado e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
     "link": "/?jogo=livro-matematica-em-niveis-3",
     "jogo": "livro-matematica-em-niveis-3"
   },
