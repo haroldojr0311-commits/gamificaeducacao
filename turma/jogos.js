@@ -127,6 +127,16 @@ window.JOGOS = {
     emoji: "📗", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-9": {
+    conteudo: "Livros digitais",
+    bncc: ["EF09MA01", "EF09MA02", "EF09MA03", "EF09MA04", "EF09MA05", "EF09MA06", "EF09MA07", "EF09MA08", "EF09MA09", "EF09MA10", "EF09MA11", "EF09MA12", "EF09MA13", "EF09MA14", "EF09MA15", "EF09MA16", "EF09MA17", "EF09MA18", "EF09MA19", "EF09MA20", "EF09MA21", "EF09MA22", "EF09MA23"],
+    nivel: ["Fundamental 2"],
+    nome: "Livro: Matemática em Níveis — 9º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 9º ano do Ensino Fundamental, com 188 páginas: 26 capítulos sobre números irracionais e reais, potências e raízes, notação científica, porcentagens sucessivas e juros compostos, velocidade e densidade, proporção e escala, produtos notáveis, fatoração, equação do 2º grau, fórmula de Bhaskara, funções, função afim, função quadrática, retas paralelas, teorema de Tales, semelhança de triângulos, relações métricas, teorema de Pitágoras, distância e ponto médio, ângulos na circunferência, polígonos regulares, vistas e perspectiva, volume de prismas e cilindros, probabilidade, gráficos e pesquisa. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📒", cor: "amarelo", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
