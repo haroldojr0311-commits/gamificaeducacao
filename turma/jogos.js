@@ -107,6 +107,16 @@ window.JOGOS = {
     emoji: "📙", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-matematica-em-niveis-7": {
+    conteudo: "Livros digitais",
+    bncc: ["EF07MA01", "EF07MA02", "EF07MA03", "EF07MA04", "EF07MA05", "EF07MA06", "EF07MA07", "EF07MA08", "EF07MA09", "EF07MA10", "EF07MA11", "EF07MA12", "EF07MA13", "EF07MA14", "EF07MA15", "EF07MA16", "EF07MA17", "EF07MA18", "EF07MA19", "EF07MA20", "EF07MA21", "EF07MA22", "EF07MA23", "EF07MA24", "EF07MA25", "EF07MA26", "EF07MA27", "EF07MA28", "EF07MA29", "EF07MA30", "EF07MA31", "EF07MA32", "EF07MA33", "EF07MA34", "EF07MA35", "EF07MA36", "EF07MA37"],
+    nivel: ["Fundamental 2"],
+    nome: "Livro: Matemática em Níveis — 7º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 7º ano do Ensino Fundamental, com 192 páginas: 22 capítulos sobre mmc e mdc, números inteiros, frações, números racionais, porcentagem, razão e proporção, regra de três, sequências, equações do 1º grau, fluxogramas, ângulos, triângulos, polígonos regulares, circunferência e o número π, simetria, área, volume, probabilidade, média, pesquisa e gráfico de setores. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📕", cor: "coral", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
