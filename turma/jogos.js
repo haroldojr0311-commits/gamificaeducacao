@@ -147,6 +147,16 @@ window.JOGOS = {
     emoji: "📕", cor: "coral", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-estatistica-da-teoria-a-pratica": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: Estatística Aplicada às Ciências Sociais — da Teoria à Prática",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Estatística Descritiva para cursos de gestão, negócios e comunicação, com 160 páginas: 17 capítulos que começam pela base (frações, porcentagem e arredondamento) e passam por coleta de dados, tabelas de frequência, gráficos, média, mediana, moda, quartis, boxplot, desvio padrão, coeficiente de variação, tabelas cruzadas, correlação, reta de tendência e números-índice. Cálculos à mão e depois no Excel, muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações de Administração, Contábeis, Economia, Relações Internacionais, Publicidade, Relações Públicas, Logística, Marketing e outros cursos, formulário, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📗", cor: "verde", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
