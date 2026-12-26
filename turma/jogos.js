@@ -637,7 +637,7 @@ window.JOGOS = {
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Calculadora de Notas e Médias",
     tema: "Ferramenta do professor",
-    desc: "Escolha as avaliações e os pesos, cole os nomes, digite as notas e veja quem foi aprovado.",
+    desc: "Escolha as avaliações e os pesos, cole os nomes, digite as notas e veja quem foi aprovado. Copie a coluna de médias de uma vez para o Excel ou Google Planilhas e use o Modo Digitação para lançar as notas na SED sem se perder na lista.",
     emoji: "🧮", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },

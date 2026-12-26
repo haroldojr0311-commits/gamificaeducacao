@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-26",
+    "hora": "13:30",
+    "titulo": "Calculadora de Notas: copie todas as médias de uma vez",
+    "texto": "Agora a Calculadora de Notas e Médias copia a coluna inteira de notas, com ou sem os nomes, para colar no Excel, no Google Planilhas ou em outro diário que aceite. E o novo Modo Digitação mostra as notas em letra grande, na ordem da chamada, para você lançar na SED sem se perder: ele marca onde você parou e deixa tirar da lista os alunos inativos.",
+    "link": "/catalogo/calculadora-notas.html",
+    "jogo": "calculadora-notas"
+  },
+  {
+    "data": "2026-12-26",
     "hora": "08:26",
     "titulo": "Novo: livro digital de Estatística para cursos de negócios",
     "texto": "Chegou mais um livro do Prof. Haroldo para o Ensino Superior: Da Média à Decisão: Estatística Descritiva para Ciências Sociais Aplicadas. São 160 páginas de estatística descritiva, com cálculos à mão e no Excel, exemplos resolvidos, exercícios em 4 níveis, situações dos cursos de gestão, negócios e comunicação, formulário e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
