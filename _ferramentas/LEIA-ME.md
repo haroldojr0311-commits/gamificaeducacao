@@ -66,4 +66,4 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
 - `turma/livro-leitor.js` dá a todos os livros a pinça para zoom, o toque duplo, a tela cheia (inclusive no iPhone) e a tela de proteção sem falso alarme.
   O `index.html` (função `prepararLivro`) embute esse arquivo sozinho em todo item com id `livro-...`. Livro novo não precisa de nada a mais,
   desde que use o mesmo leitor (precisa ter `function largura(){`, `desenhar()`, `ir()`, `atual`, `#palco`, `#folha`, `#cv`, `#barra`).
-- As partes das páginas seguem `livro-mnN-XX` (N de 1 a 9). Ao mudar o `livro-leitor.js`, aumente o `?v=` em `prepararLivro`.
+- As partes das páginas seguem `livro-mnN-XX` (N de 1 a 9; 4 = livro de Cálculo). Ao mudar o `livro-leitor.js`, aumente o `?v=` em `prepararLivro`.

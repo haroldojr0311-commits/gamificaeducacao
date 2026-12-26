@@ -137,6 +137,16 @@ window.JOGOS = {
     emoji: "📒", cor: "amarelo", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-calculo-da-teoria-a-pratica": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: Cálculo Diferencial e Integral — da Teoria à Prática",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Cálculo Diferencial e Integral para cursos de Engenharia, com 160 páginas: 17 capítulos que começam pela base (frações, equações e funções) e chegam a limites, derivadas, máximos e mínimos, taxas relacionadas, integrais, substituição, integração por partes, áreas, volumes e trabalho. Explicações simples com muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações-problema das Engenharias Civil, Mecânica, de Produção, Elétrica, de Computação, Química e Ambiental, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📕", cor: "coral", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-25",
+    "hora": "22:58",
+    "titulo": "Novo: livro digital de Cálculo para Engenharia",
+    "texto": "Chegou o primeiro livro do Prof. Haroldo para o Ensino Superior: Cálculo Diferencial e Integral, da Teoria à Prática. São 160 páginas que começam pela base e vão até as aplicações da integral, com exemplos resolvidos, exercícios em 4 níveis, situações de sete engenharias, formulário e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-calculo-da-teoria-a-pratica",
+    "jogo": "livro-calculo-da-teoria-a-pratica"
+  },
+  {
+    "data": "2026-12-25",
     "hora": "20:11",
     "titulo": "Novo: livro digital Matemática em Níveis — 9º ano",
     "texto": "A coleção do Prof. Haroldo para o Ensino Fundamental está completa, do 6º ao 9º ano! O livro do 9º ano tem 188 páginas e trabalha as 23 habilidades da BNCC, com exemplos resolvidos, exercícios em 4 níveis, simulado de 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
