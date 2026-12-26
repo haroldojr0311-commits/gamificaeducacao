@@ -147,11 +147,11 @@ window.JOGOS = {
     emoji: "📕", cor: "coral", ferramenta: true,
     tipo: "ferramenta"
   },
-  "livro-estatistica-da-teoria-a-pratica": {
+  "livro-da-media-a-decisao": {
     conteudo: "Livros digitais",
     bncc: [],
     nivel: ["Superior"],
-    nome: "Livro: Estatística Aplicada às Ciências Sociais — da Teoria à Prática",
+    nome: "Livro: Da Média à Decisão — Estatística Descritiva para Ciências Sociais Aplicadas",
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Estatística Descritiva para cursos de gestão, negócios e comunicação, com 160 páginas: 17 capítulos que começam pela base (frações, porcentagem e arredondamento) e passam por coleta de dados, tabelas de frequência, gráficos, média, mediana, moda, quartis, boxplot, desvio padrão, coeficiente de variação, tabelas cruzadas, correlação, reta de tendência e números-índice. Cálculos à mão e depois no Excel, muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações de Administração, Contábeis, Economia, Relações Internacionais, Publicidade, Relações Públicas, Logística, Marketing e outros cursos, formulário, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📗", cor: "verde", ferramenta: true,
