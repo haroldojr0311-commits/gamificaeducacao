@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como ensinar função do 2º grau: da tabela à parábola</title>
+<meta name="description" content="Como ensinar função do 2º grau a alunos com dificuldade: tabela e gráfico, papel de a, b e c, raízes, vértice, exemplo resolvido e erro comum.">
+<link rel="canonical" href="https://gamificaeducacao.com.br/dicas/como-ensinar-funcao-do-2-grau.html">
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../icone.svg?v=3">
+<link rel="apple-touch-icon" href="../icone-180.png?v=3">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1d2b53">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gamifica Educação"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como ensinar função do 2º grau: da tabela à parábola"><meta property="og:description" content="Como ensinar função do 2º grau a alunos com dificuldade: tabela e gráfico, papel de a, b e c, raízes, vértice, exemplo resolvido e erro comum."><meta property="og:url" content="https://gamificaeducacao.com.br/dicas/como-ensinar-funcao-do-2-grau.html">
+<meta property="og:image" content="https://gamificaeducacao.com.br/capa.png?v=4"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gamificaeducacao.com.br/capa.png?v=4">
+<link rel="preload" href="/fontes/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontes/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fontes/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fontes/fredoka-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fontes/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/fontes/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--chao:#f3f6fb;--q:rgba(47,91,170,.11);--tinta:#1d2b53;--tinta2:#55627f;--linha:#d9e1ee;--marca:#ffd23f;--azul:#2f63d6;--verde:#12865f;--fd:'Fredoka','Nunito',system-ui,sans-serif;--fc:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background-color:var(--chao);background-image:linear-gradient(var(--q) 1px,transparent 1px),linear-gradient(90deg,var(--q) 1px,transparent 1px);background-size:26px 26px;color:var(--tinta);font-family:var(--fc);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.2;margin:0 0 10px}
+a{color:var(--azul)}
+.topo{background:linear-gradient(135deg,#1d2b53,#2f4aa0);color:#fff;padding:14px 16px}
+.topo .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topo a.marca{color:#fff;text-decoration:none;font-family:var(--fd);font-size:1.5rem;font-weight:700}.topo a.marca span{color:var(--marca)}
+.topo nav{display:flex;gap:6px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:15px}
+.topo nav a.cta{background:var(--marca);color:#1d2b53}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+.card{background:#fff;border:2px solid var(--linha);border-radius:18px;padding:22px;margin-bottom:18px}
+.hero{text-align:center;padding:30px 20px}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.8rem)}
+.sub{color:var(--tinta2)}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0}
+.numeros div{background:#f7f9fd;border:2px solid var(--linha);border-radius:14px;padding:12px;text-align:center}
+.numeros b{display:block;font-family:var(--fd);font-size:2.2rem;line-height:1.1}
+.bt{display:inline-block;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 20px;background:var(--marca);color:#1d2b53;border:2px solid #e0ad00;box-shadow:0 3px 0 #e0ad00;margin:4px}
+.bt.sec{background:#fff;border-color:var(--linha);box-shadow:0 3px 0 var(--linha)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--linha);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--tinta);transition:transform .15s}
+.item:hover{transform:translateY(-3px)}
+.item .nota{height:104px;display:grid;place-items:center;font-size:50px;position:relative;line-height:1}
+.item .c{padding:10px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .tema{align-self:flex-start;font-size:12px;font-weight:800;color:var(--tinta2);background:#eef2fb;border-radius:99px;padding:2px 9px;line-height:1.5}
+.item h3{font-size:1.05rem;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item p{margin:0;font-size:14px;color:var(--tinta2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.item .mais{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--azul)}
+.item:hover,.item:focus-visible{border-color:#9db4e6;box-shadow:0 8px 22px rgba(29,43,83,.10)}
+.busca{display:flex;gap:8px;align-items:center;margin:0 0 14px;position:relative}
+.busca input{flex:1;font:inherit;font-size:17px;padding:13px 14px 13px 44px;border:2px solid var(--linha);border-radius:14px;background:#fff;color:var(--tinta);min-width:0}
+.busca input:focus{outline:3px solid #2f63d6;outline-offset:1px;border-color:#2f63d6}
+.busca::before{content:'🔎';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.busca button{font:inherit;font-weight:800;border:2px solid var(--linha);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--tinta)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item[hidden],.vazio[hidden],.busca button[hidden]{display:none}
+.contagem{font-weight:800;color:var(--tinta2);font-size:14px;margin:0 0 12px}
+.vazio{text-align:center;padding:30px 10px;color:var(--tinta2)}.vazio b{display:block;font-size:2rem}
+@media(max-width:700px){.topo nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.topo nav::-webkit-scrollbar{display:none}.topo nav a{white-space:nowrap;flex:none}.topo nav a.cta{order:-1}}
+@media(max-width:600px){.grade{grid-template-columns:1fr;gap:10px}.item{flex-direction:row;min-height:118px}.item .nota{width:96px;height:auto;flex:none;font-size:40px}.item .nota:has(img.cap){height:auto}.item .c{padding:10px 12px 12px}.item p{-webkit-line-clamp:2}.item .mais{display:none}.item .selo-demo{top:auto;bottom:6px;right:auto;left:6px;font-size:.65rem;padding:2px 7px}
+}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filtros button{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:#1d2b53;color:#fff;border-color:#1d2b53}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{background:#eef2ff;border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px}
+.nota{position:relative;overflow:hidden}.nota img.cap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.item .nota:has(img.cap){font-size:0;height:120px}
+figure.captura{margin:16px 0}figure.captura img{display:block;width:100%;max-width:640px;height:auto;border-radius:14px;border:2px solid var(--linha)}figure.captura figcaption{font-size:.9rem;font-weight:700;color:var(--tinta2);margin-top:6px}
+.sobre{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}.sobre img{width:100%;height:auto;border-radius:50%;border:5px solid var(--marca);display:block}
+.sobre h1{margin:0 0 4px}.sobre .cargo{font-weight:800;color:var(--tinta2);margin:0 0 12px}
+@media(max-width:600px){.sobre{grid-template-columns:1fr;text-align:center}.sobre img{max-width:180px;margin:0 auto}}
+.cab-app{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center}
+.cab-app .nota{height:130px;border-radius:16px;display:grid;place-items:center;font-size:64px}
+@media(max-width:600px){.cab-app{grid-template-columns:1fr}.cab-app .nota{height:100px}}
+details{border:2px solid var(--linha);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:#fff}
+details summary{font-weight:800;cursor:pointer}
+details p{margin:8px 0 0}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.passos div{background:#f7f9fd;border:2px solid var(--linha);border-radius:14px;padding:14px;position:relative;padding-top:42px}
+.passos div::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--marca);font-weight:900;display:grid;place-items:center}
+.legal h2{font-size:1.25rem;margin-top:22px}.legal li{margin:4px 0}
+footer{text-align:center;color:var(--tinta2);font-size:14px;padding:20px 16px 30px}
+footer a{margin:0 6px}
+.pular{position:absolute;left:-9999px;top:8px;background:#ffd23f;color:#1d2b53;font-weight:800;padding:10px 16px;border-radius:12px;z-index:100;text-decoration:none}
+.pular:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2f63d6;outline-offset:2px}
+.topo a:focus-visible{outline-color:#ffd23f}
+button.bt{font:inherit;cursor:pointer}
+.selo-demo{position:absolute;top:8px;right:8px;z-index:2;background:#12865f;color:#fff;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px}
+.form label{display:block;font-weight:800;margin-top:12px}
+.form input[type=text],.form input[type=email],.form textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--linha);border-radius:12px;background:#fff;color:var(--tinta)}
+.form textarea{min-height:110px;resize:vertical}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.form .check input{margin-top:6px;width:20px;height:20px;flex:none}
+.form .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.form .bt{margin-top:14px}
+.status{margin:10px 0 0;font-weight:700;min-height:1.4em}.status.ok{color:#0b6b4a}.status.erro{color:#b3261e}
+.compartilhar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.compartilhar .ok{font-weight:800;color:#0b6b4a}
+.share-menu{width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.share-menu[hidden]{display:none}
+.share-menu a,.share-menu button{font:inherit;font-weight:700;border:2px solid var(--linha);border-radius:12px;padding:9px 12px;background:#fff;color:inherit;text-decoration:none;cursor:pointer}
+.novi{display:grid;gap:12px}.novi article{border:2px solid var(--linha);border-radius:16px;padding:14px 16px;background:#fff}
+.novi time{font-size:.85rem;font-weight:800;color:var(--tinta2)}.novi h3{margin:4px 0}.novi p{margin:6px 0 0}
+@media(max-width:600px){.card .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -22px 12px;padding:2px 22px}.card .filtros::-webkit-scrollbar{display:none}.filtros button{white-space:nowrap;flex:none}
+.hero{padding:22px 16px}.numeros{grid-template-columns:repeat(4,1fr);gap:6px}.numeros div{padding:8px 2px;font-size:12px;line-height:1.25}.numeros b{font-size:1.5rem}
+#demos p:last-child{display:flex;overflow-x:auto;scrollbar-width:none}#demos .bt{white-space:nowrap;flex:none;padding:10px 14px}}
+a.tag{color:inherit;text-decoration:none}a.tag:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como ensinar função do 2º grau: da tabela à parábola", "description": "Como ensinar função do 2º grau a alunos com dificuldade: tabela e gráfico, papel de a, b e c, raízes, vértice, exemplo resolvido e erro comum.", "inLanguage": "pt-BR", "about": "Função do 2º grau", "author": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}, "publisher": {"@type": "Organization", "name": "Gamifica Educação"}, "datePublished": "2026-12-27", "mainEntityOfPage": "https://gamificaeducacao.com.br/dicas/como-ensinar-funcao-do-2-grau.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://gamificaeducacao.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Como ensinar função do 2º grau: da tabela à parábola", "item": "https://gamificaeducacao.com.br/dicas/como-ensinar-funcao-do-2-grau.html"}]}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="in"><a class="marca" href="../">Gamifica <span>Educação</span></a>
+<nav><a href="../catalogo/">Catálogo</a><a href="../mural/">Mural</a><a href="../como-funciona.html">Como funciona</a><a href="../sobre.html">Sobre</a><a class="cta" href="../">Entrar · degustação grátis</a></nav></div></header>
+<main id="conteudo">
+<p><a href="./">← Dicas para professores</a></p><article class="card"><h1>Como ensinar função do 2º grau: da tabela à parábola</h1><p class="sub">Quando a função do 2º grau chega, o aluno que já se perdia nas contas vê aparecer delta, Bhaskara e vértice de uma vez. Dá para ir por partes, começando pelo desenho.</p>
+<h2>1. Comece pela tabela e pelo gráfico de y = x<sup>2</sup></h2>
+<p>Antes de qualquer fórmula, monte com a turma a tabela de <b>f(x) = x<sup>2</sup></b>: para x = −2, −1, 0, 1 e 2, os valores são 4, 1, 0, 1 e 4. Marque os pontos e ligue com uma curva: surge a <b>parábola</b>, e o aluno nota a simetria (−2 e 2 dão o mesmo resultado).</p>
+<h2>2. O que cada letra faz</h2>
+<p>A forma geral é <b>f(x) = ax<sup>2</sup> + bx + c</b>, com a ≠ 0. Em que:</p>
+<ul><li><b>x</b> é o valor de entrada e <b>f(x)</b> é o valor de saída;</li><li><b>a</b> decide a abertura: se a &gt; 0, a parábola abre para cima (sorriso); se a &lt; 0, abre para baixo;</li><li><b>c</b> é onde a parábola corta o eixo y, porque f(0) = c;</li><li><b>b</b> mexe na posição do vértice para os lados.</li></ul>
+<h2>3. Exemplo resolvido: f(x) = x<sup>2</sup> − 6x + 8</h2>
+<p>Aqui a = 1, b = −6 e c = 8.</p>
+<ul><li><b>Passo 1, discriminante:</b> Δ = b<sup>2</sup> − 4ac = (−6)<sup>2</sup> − 4 · 1 · 8 = 36 − 32 = 4. Como Δ &gt; 0, há duas raízes.</li>
+<li><b>Passo 2, raízes:</b> x = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px"><span style="border-bottom:2px solid;padding:0 4px">−b ± √Δ</span><span>2a</span></span> = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px"><span style="border-bottom:2px solid;padding:0 4px">6 ± 2</span><span>2</span></span>, então x = 4 ou x = 2. São os pontos em que a parábola corta o eixo x.</li>
+<li><b>Passo 3, vértice:</b> x<sub>v</sub> = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px"><span style="border-bottom:2px solid;padding:0 4px">−b</span><span>2a</span></span> = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px"><span style="border-bottom:2px solid;padding:0 4px">6</span><span>2</span></span> = 3 e y<sub>v</sub> = f(3) = 9 − 18 + 8 = −1. O vértice é (3, −1), o ponto mais baixo.</li>
+<li><b>Passo 4, prova real:</b> f(2) = 4 − 12 + 8 = 0 e f(4) = 16 − 24 + 8 = 0. Confere.</li></ul>
+<h2>4. Uma situação do dia a dia</h2>
+<p>Uma bola é chutada para cima e sua altura, em metros, é <b>h(t) = −5t<sup>2</sup> + 20t</b>, em que <b>t</b> é o tempo em segundos. Como a = −5, a parábola abre para baixo e o vértice é a altura máxima: t<sub>v</sub> = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px"><span style="border-bottom:2px solid;padding:0 4px">−20</span><span>2 · (−5)</span></span> = 2 s e h(2) = −20 + 40 = 20 m. A bola volta ao chão quando h(t) = 0, ou seja, em t = 4 s.</p>
+<h2>5. O erro mais comum: o sinal do quadrado</h2>
+<p>Ao calcular f(−1) em f(x) = x<sup>2</sup> − 6x + 8, muitos escrevem −1<sup>2</sup> = −1 e chegam a 13. O certo é (−1)<sup>2</sup> = 1, e f(−1) = 1 + 6 + 8 = 15. No delta, o mesmo erro vira (−6)<sup>2</sup> = −36. Combine com a turma: <b>número negativo no lugar de x vai sempre entre parênteses</b>.</p>
+<h2>6. Para a próxima aula</h2>
+<p>Divida a turma em grupos e dê a cada um uma função diferente. Cada grupo monta a tabela com cinco valores de x em volta do vértice, desenha a parábola num cartaz quadriculado e marca raízes e vértice. Na parede, a turma compara: o que muda quando o a é negativo? E quando o c aumenta? Confira num dos simuladores abaixo.</p>
+<h2>Jogos e simuladores para praticar</h2><div class="grade"><a class="item" href="../catalogo/detetive-da-parabola.html" data-tipo="jogo" data-nivel="Ensino Médio|Superior" data-busca="detetive da parabola funcao do 2 grau funcao e trigonometria olhe o grafico e responda onde a parabola corta o eixo y c para onde abre a boca e quanto sobe no degrau do vertice a e quanto vale o b trocando um ponto na formula sao 6 grafico com 3 pergunta cada alternativa para clicar explicacao de cada erro e nota de 0 a 10 em13mat402 em13mat503 jogo"><div class="nota" style="background:#d8c9ff" aria-hidden="true"><img class="cap" loading="lazy" src="../catalogo/../capturas/detetive-da-parabola.webp" alt="Tela de Detetive da Parábola">🔎</div><div class="c"><span class="tema">Função do 2º grau</span><h3>Detetive da Parábola</h3><p>Olhe o gráfico e responda: onde a parábola corta o eixo y (c), para onde abre a boca e quanto sobe no degrau do vértice (a) e quanto vale o b trocando um ponto na fórmula. São 6 gráficos com 3 perguntas cada, alternativas para clicar, explicação de cada erro e nota de 0 a 10.</p><span class="mais">Ver detalhes →</span></div></a><a class="item" href="../catalogo/laboratorio-de-funcoes.html" data-tipo="jogo" data-nivel="Ensino Médio|Superior" data-busca="laboratorio de funcao funcao do 2 grau funcao e trigonometria desvende a parabola passo a passo descubra os coeficiente calcule o discriminante as raize e o vertice e construa o grafico cada acerto vale ponto e a turma disputa o ranking em13mat302 em13mat402 em13mat503 jogo"><div class="nota" style="background:#b9d4ff" aria-hidden="true"><img class="cap" loading="lazy" src="../catalogo/../capturas/laboratorio-de-funcoes.webp" alt="Tela de Laboratório de Funções">📈</div><div class="c"><span class="tema">Função do 2º grau</span><h3>Laboratório de Funções</h3><p>Desvende a parábola passo a passo: descubra os coeficientes, calcule o discriminante, as raízes e o vértice e construa o gráfico. Cada acerto vale pontos, e a turma disputa o ranking.</p><span class="mais">Ver detalhes →</span></div></a><a class="item" href="../catalogo/missao-bhaskara.html" data-tipo="jogo" data-nivel="Fundamental 2|Ensino Médio" data-busca="missao bhaskara os 3 cofre equacao do 2 grau algebra cada equacao do 2 grau tranca um cofre com 4 trava achar a b e c calcular o delta ver quanta raize existem e usar a formula de bhaskara sao 3 cofre do facil ao dificil com dica segunda chance resolucao passo a passo e laboratorio da parabola ef09ma09 jogo"><div class="nota" style="background:#ffc88a" aria-hidden="true"><img class="cap" loading="lazy" src="../catalogo/../capturas/missao-bhaskara.webp" alt="Tela de Missão Bhaskara: os 3 cofres">🔐</div><div class="c"><span class="tema">Equação do 2º grau</span><h3>Missão Bhaskara: os 3 cofres</h3><p>Cada equação do 2º grau tranca um cofre com 4 travas: achar a, b e c, calcular o delta, ver quantas raízes existem e usar a fórmula de Bhaskara. São 3 cofres, do fácil ao difícil, com dica, segunda chance, resolução passo a passo e laboratório da parábola.</p><span class="mais">Ver detalhes →</span></div></a><a class="item" href="../catalogo/calculadora-grafica.html" data-tipo="simulador" data-nivel="Fundamental 2|Ensino Médio|Superior" data-busca="calculadora grafica funcao funcao e trigonometria digite qualquer funcao e mexa nos controle deslizante a b c para ver o grafico mudar modelo de afim quadratica cubica exponencial logaritmica modular seno cosseno tangente raiz e hiperbole com raize vertice e tabela de valore ef09ma06 em13mat302 em13mat402 em13mat306 simulador"><div class="nota" style="background:#b9d4ff" aria-hidden="true"><img class="cap" loading="lazy" src="../catalogo/../capturas/calculadora-grafica.webp" alt="Tela de Calculadora Gráfica">📈</div><div class="c"><span class="tema">Funções</span><h3>Calculadora Gráfica</h3><p>Digite qualquer função e mexa nos controles deslizantes (a, b, c…) para ver o gráfico mudar. Modelos de afim, quadrática, cúbica, exponencial, logarítmica, modular, seno, cosseno, tangente, raiz e hipérbole, com raízes, vértice e tabela de valores.</p><span class="mais">Ver detalhes →</span></div></a></div><p><a class="bt" href="../catalogo/">Ver o catálogo completo</a><a class="bt sec" href="../#degustacao">⏱️ Degustação grátis</a></p><p class="sub" style="font-size:15px">Por Prof. Dr. Haroldo Aleixo de Lima Junior, professor de Matemática da rede estadual de São Paulo e do Ensino Superior.</p></article>
+</main>
+<footer>Desenvolvido por <i>Prof. Dr. Haroldo Aleixo de Lima Junior</i><br>
+<a href="../catalogo/">Catálogo</a>·<a href="../mural/">Mural Eletrônico</a>·<a href="../novidades.html">Novidades</a>·<a href="../como-funciona.html">Como funciona</a>·<a href="../sobre.html">Sobre</a>·<a href="../dicas/">Dicas para professores</a>·<a href="../privacidade.html">Privacidade</a>·<a href="../termos.html">Termos de uso</a>·<a href="https://wa.me/5515988026805" target="_blank" rel="noopener">Contato</a></footer>
+<script>document.addEventListener('click',function(ev){var b=ev.target.closest('[data-copiar]');if(!b)return;var u=b.getAttribute('data-copiar'),ok=(b.closest('.compartilhar')||b.parentNode).querySelector('.ok');function f(){if(ok){ok.textContent='✅ Link copiado!';setTimeout(function(){ok.textContent='';},2500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(f).catch(f);}else{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);f();}});</script>
+<script>document.addEventListener('click',function(ev){var q=ev.target.closest('[data-copiar-quieto]');if(q){ev.preventDefault();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q.getAttribute('data-copiar-quieto')).catch(function(){});return;}var b=ev.target.closest('[data-share]');if(!b)return;ev.preventDefault();var box=b.parentNode,menu=box.querySelector('.share-menu'),ok=box.querySelector('.ok');var dados={title:b.getAttribute('data-titulo'),text:b.getAttribute('data-texto'),url:b.getAttribute('data-share')};if(navigator.share){navigator.share(dados).catch(function(err){if(err&&err.name!=='AbortError'&&menu)menu.hidden=false;});return;}if(menu){menu.hidden=!menu.hidden;if(ok)ok.textContent='';}});</script>
+<script src="../site.js" defer></script>
+<script src="../estat.js" defer></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+</body>
+</html>
