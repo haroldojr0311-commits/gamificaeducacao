@@ -157,6 +157,16 @@ window.JOGOS = {
     emoji: "📗", cor: "verde", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-da-media-ao-cuidado": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: Da Média ao Cuidado — Bioestatística Descritiva para a Área da Saúde",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Bioestatística Descritiva para os cursos da área da saúde, com 168 páginas: 18 capítulos que começam pela base (frações, porcentagem e taxas) e passam por coleta de dados e ética, tabelas de frequência, gráficos, média, mediana, moda, quartis, percentis, boxplot, desvio padrão, coeficiente de variação, tabelas cruzadas, risco relativo, correlação, reta de tendência, indicadores de saúde (prevalência, incidência, mortalidade e letalidade) e testes diagnósticos (sensibilidade e especificidade). Cálculos à mão e depois no Excel, muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações de Enfermagem, Fisioterapia, Educação Física, Farmácia, Nutrição, Biomedicina, Medicina Veterinária e Ciências Biológicas, formulário, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🧬", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
