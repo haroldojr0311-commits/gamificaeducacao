@@ -203,7 +203,7 @@ window.JOGOS = {
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Doces da Tabuada",
     tema: "Tabuada",
-    desc: "Treine a tabuada juntando doces: aparece uma conta, como 3 × 4, e o aluno junta 3 doces com o resultado, 12. Uma regra só, sem tempo e sem limite de jogadas. Dá para escolher a tabuada do 1 ao 10 ou todas misturadas. São 16 contas em 3 fases, com dica desenhada, explicação de cada erro e um desafio final com as contas que o aluno errou.",
+    desc: "Jogo de juntar doces para treinar a tabuada: aparece uma conta, como 3 × 4, e o aluno junta 3 doces com o resultado, 12. São 44 fases em um mapa colorido, 4 para cada tabuada do 1 ao 10 e 4 com todas misturadas, com contador de jogadas, estrelas, doces especiais, dica desenhada e explicação de cada erro.",
     emoji: "🍬", cor: "coral", ferramenta: false
   },
   "leitor-qrcode": {
