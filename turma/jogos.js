@@ -199,11 +199,11 @@ window.JOGOS = {
   },
   "doces-da-tabuada": {
     conteudo: "Números e operações",
-    bncc: ["EF06MA03", "EF04MA04"],
-    nivel: ["Fundamental 2", "Ensino Médio"],
+    bncc: ["EF03MA07", "EF04MA06", "EF06MA03"],
+    nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Doces da Tabuada",
     tema: "Tabuada",
-    desc: "Jogo de combinar doces no estilo dos jogos de trio: troque os doces e junte 3 ou mais com o mesmo resultado (3×8, 24 e 4×6 valem 24). São 12 fases em 3 mundos, com metas, doces especiais (listrado, bomba e arco-íris), dicas, tabuada de bolso e um modo desafio em que as cores não ajudam e é preciso calcular.",
+    desc: "Treine a tabuada juntando doces: aparece uma conta, como 3 × 4, e o aluno junta 3 doces com o resultado, 12. Uma regra só, sem tempo e sem limite de jogadas. Dá para escolher a tabuada do 1 ao 10 ou todas misturadas. São 16 contas em 3 fases, com dica desenhada, explicação de cada erro e um desafio final com as contas que o aluno errou.",
     emoji: "🍬", cor: "coral", ferramenta: false
   },
   "leitor-qrcode": {
