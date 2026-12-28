@@ -167,6 +167,16 @@ window.JOGOS = {
     emoji: "🧬", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-dez-dedos-mil-ideias": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: Dez Dedos, Mil Ideias — Matemática para o Curso de Pedagogia",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Matemática para o curso de Pedagogia, com 172 páginas e 18 capítulos. Cada capítulo tem duas partes: na primeira, o futuro professor aprende a matemática e entende o porquê das regras; na segunda, aprende a ensiná-la às crianças da Educação Infantil e do 1º ao 5º ano. Construção do número, sistema decimal, quatro operações, resolução de problemas, frações, decimais, porcentagem, medidas, tempo e dinheiro, geometria, perímetro e área, padrões, gráficos e probabilidade, educação financeira, jogos, inclusão e avaliação. Traz exemplos resolvidos, exercícios em 4 níveis, análise de erros das crianças, oficinas, quadros para planejar, mapa da BNCC, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🖐️", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
