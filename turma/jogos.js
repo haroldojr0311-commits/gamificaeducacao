@@ -197,6 +197,16 @@ window.JOGOS = {
     emoji: "🧾", cor: "coral", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-a-curva-que-sustenta": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: A Curva que Sustenta — Estatística para as Engenharias",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Estatística para os cursos de Engenharia, com 168 páginas e 18 capítulos. Começa com tabelas, gráficos, média e desvio padrão. Depois, vêm probabilidade, Bayes, confiabilidade de sistemas, binomial, Poisson, curva normal, exponencial e Weibull. Termina com intervalo de confiança, testes de hipóteses, ANOVA, regressão, cartas de controle e capacidade. As contas são feitas à mão e depois no Excel e no RStudio. Traz exemplos resolvidos, exercícios em 4 níveis, problemas de sete Engenharias, projetos, tabelas z e t, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🌉", cor: "lilas", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

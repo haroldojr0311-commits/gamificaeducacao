@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-29",
+    "hora": "12:47",
+    "titulo": "Novo: livro digital de Estatística para Engenharia",
+    "texto": "Chegou mais um livro do Prof. Haroldo para o Ensino Superior: A Curva que Sustenta, com estatística do básico ao controle de qualidade, à mão, no Excel e no RStudio. São 168 páginas e 18 capítulos, com gráficos, exercícios em 4 níveis, problemas de sete Engenharias, tabelas e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-a-curva-que-sustenta",
+    "jogo": "livro-a-curva-que-sustenta"
+  },
+  {
+    "data": "2026-12-29",
     "hora": "11:24",
     "titulo": "Novo: livro digital de Cálculo para negócios",
     "texto": "Chegou mais um livro do Prof. Haroldo para o Ensino Superior: No Limite do Lucro, com limite, derivada e integral aplicados a custo, receita e lucro. São 160 páginas e 17 capítulos, com gráficos, exercícios em 4 níveis, laboratórios de Excel, problemas de dez cursos e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
