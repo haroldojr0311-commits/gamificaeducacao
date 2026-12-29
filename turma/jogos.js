@@ -187,6 +187,16 @@ window.JOGOS = {
     emoji: "🧩", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-no-limite-do-lucro": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: No Limite do Lucro — Cálculo para Ciências Sociais Aplicadas",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de Cálculo para os cursos de Ciências Sociais Aplicadas, com 160 páginas e 17 capítulos. Começa com custo, receita e lucro do 1º e do 2º grau, oferta, demanda, ponto de equilíbrio e juros. Depois, vêm limites, derivadas e integrais, sempre com problemas de negócios: custo marginal, lucro máximo, lote ideal, elasticidade, excedentes e valor do dinheiro no tempo. Traz exemplos resolvidos, exercícios em 4 níveis, gráficos, laboratórios de Excel, projetos, quadros de consulta, glossário e respostas comentadas. Para Administração, Ciências Contábeis, Economia, Marketing, Logística e outros cursos. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🧾", cor: "coral", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

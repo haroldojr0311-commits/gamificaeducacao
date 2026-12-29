@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-29",
+    "hora": "11:24",
+    "titulo": "Novo: livro digital de Cálculo para negócios",
+    "texto": "Chegou mais um livro do Prof. Haroldo para o Ensino Superior: No Limite do Lucro, com limite, derivada e integral aplicados a custo, receita e lucro. São 160 páginas e 17 capítulos, com gráficos, exercícios em 4 níveis, laboratórios de Excel, problemas de dez cursos e respostas comentadas. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-no-limite-do-lucro",
+    "jogo": "livro-no-limite-do-lucro"
+  },
+  {
     "data": "2026-12-28",
     "hora": "22:47",
     "titulo": "Novo: livro digital de nivelamento em Matemática",
