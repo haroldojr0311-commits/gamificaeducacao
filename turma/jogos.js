@@ -177,6 +177,16 @@ window.JOGOS = {
     emoji: "🖐️", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-a-peca-que-faltava": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: A Peça que Faltava — Nivelamento em Matemática",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de nivelamento em Matemática para o Ensino Superior, com 148 páginas e 15 capítulos, pensado para 15 encontros de 2 horas. Serve para qualquer curso: Engenharias, Ciências Sociais Aplicadas, Saúde, Licenciaturas e Computação. Começa com um teste de entrada, que mostra quais capítulos estudar, e termina com um teste de saída, que mede o avanço. Operações e sinais, frações, decimais, potências, notação científica, raízes, regra de três, porcentagem, unidades de medida, expressões, produtos notáveis e fatoração, equações, sistemas, gráficos, funções, áreas, volumes e Pitágoras. Traz exemplos resolvidos, exercícios em 4 níveis, problemas de todas as áreas, Excel, quadros de consulta, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🧩", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
