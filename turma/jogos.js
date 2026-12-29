@@ -207,6 +207,16 @@ window.JOGOS = {
     emoji: "🌉", cor: "lilas", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-antes-de-ligar-a-tela": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Superior"],
+    nome: "Livro: Antes de Ligar a Tela — Tecnologia na Educação",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de tecnologia na educação para estudantes de todas as licenciaturas, com 168 páginas e 16 capítulos. Explica o que é tecnologia e como se aprende com ela, a BNCC e a BNCC Computação, as leis da educação digital e do celular e as regras para a inteligência artificial na escola. Depois, ensina a planejar aulas, criar slides e vídeos, usar metodologias ativas, jogos e simuladores, incluir todos os alunos, proteger dados e avaliar. Traz quadros com 41 autores, casos comentados, questões em 4 níveis, atividades prontas, fichas, glossário, respostas comentadas e um simulado de concurso com 40 questões. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "💡", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
