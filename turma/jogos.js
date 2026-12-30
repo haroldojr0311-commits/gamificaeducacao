@@ -217,6 +217,16 @@ window.JOGOS = {
     emoji: "💡", cor: "azul", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-a-primeira-carteira": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Ensino Médio"],
+    nome: "Livro: A Primeira Carteira — Educação Financeira",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo de educação financeira para o Ensino Médio, com 140 páginas e 16 capítulos. Bia e Caio ganham o primeiro dinheiro, se enrolam com o cartão, desconfiam de um golpe e montam uma carteira de investimentos. O estudante resolve cada problema com eles: orçamento, metas, juros simples e compostos, reserva, inflação, Selic, PIB, contas da casa, financiamentos, seguros, impostos, holerite, previdência, renda fixa, ações, apostas e criptomoedas. Traz exemplos passo a passo, 132 exercícios em três níveis, 66 questões inéditas no estilo das olimpíadas de educação financeira, simulado comentado, glossário e respostas. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "👛", cor: "laranja", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

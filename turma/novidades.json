@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-30",
+    "hora": "00:02",
+    "titulo": "Novo: livro digital de Educação Financeira",
+    "texto": "Chegou mais um livro do Prof. Haroldo: A Primeira Carteira, para o Ensino Médio. São 140 páginas e 16 capítulos sobre orçamento, trabalho, juros, cartão, investimentos, apostas, holerite, previdência, golpes e criptomoedas. Traz 132 exercícios em três níveis, 66 questões no estilo das olimpíadas de educação financeira e um simulado comentado. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-a-primeira-carteira",
+    "jogo": "livro-a-primeira-carteira"
+  },
+  {
     "data": "2026-12-29",
     "hora": "20:24",
     "titulo": "Novo: livro digital de Tecnologia na Educação",
