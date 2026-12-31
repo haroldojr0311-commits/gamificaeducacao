@@ -227,6 +227,16 @@ window.JOGOS = {
     emoji: "👛", cor: "laranja", ferramenta: true,
     tipo: "ferramenta"
   },
+  "livro-papelao-barbante-e-pi": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Fundamental 2", "Ensino Médio"],
+    nome: "Livro: Papelão, Barbante e Pi — 30 experimentos",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "Trinta experimentos de Matemática para fazer com papelão, barbante, canudo, feijão e garrafa, em 144 páginas ilustradas. Cada experimento traz a lista de materiais, o custo, os cuidados, o passo a passo com desenho em cada etapa, a Matemática por trás e um exemplo resolvido. Há Torre de Hanói, cartas que adivinham, balança de cabide, pêndulo, Pitágoras com areia, tangram, elipse, caleidoscópio, cones, ponte de macarrão, fita de Möbius, relógio de sol, tábua de Galton, π com palitos e muito mais. Para o professor, há dicas e as habilidades da BNCC. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "🧵", cor: "azul", ferramenta: true,
+    tipo: "ferramenta"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

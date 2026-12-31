@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-31",
+    "hora": "00:17",
+    "titulo": "Novo: livro digital de experimentos de Matemática",
+    "texto": "Chegou mais um livro do Prof. Haroldo: Papelão, Barbante e Pi. São 30 experimentos de Matemática com materiais simples e baratos, do 6º ano ao Ensino Médio, em 144 páginas com passo a passo ilustrado, a explicação matemática e dicas para o professor. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-papelao-barbante-e-pi",
+    "jogo": "livro-papelao-barbante-e-pi"
+  },
+  {
     "data": "2026-12-30",
     "hora": "21:00",
     "titulo": "Novo jogo: Cruza-Contas",
