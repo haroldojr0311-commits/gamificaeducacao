@@ -19,12 +19,25 @@ OCULTOS_PUBLICO = ['soap-express-esf']
 for _k in OCULTOS_PUBLICO: J.pop(_k, None)
 e = lambda s: html.escape(str(s or ''), quote=True)
 def tipo(v): return v.get('tipo') or ('ferramenta' if v.get('ferramenta') else 'jogo')
-NOME_TIPO = {'jogo': 'Jogo', 'simulador': 'Simulador', 'ferramenta': 'Ferramenta do professor'}
-ICONE_TIPO = {'jogo': '🎮', 'simulador': '🔬', 'ferramenta': '🧰'}
+NOME_TIPO = {'jogo': 'Jogo', 'simulador': 'Simulador', 'ferramenta': 'Ferramenta do professor', 'livro': 'Livro digital'}
+ICONE_TIPO = {'jogo': '🎮', 'simulador': '🔬', 'ferramenta': '🧰', 'livro': '📖'}
 COR = {'amarelo': '#ffe27a', 'coral': '#ffb4a6', 'verde': '#a6e4c6', 'azul': '#b9d4ff', 'lilas': '#d8c9ff', 'laranja': '#ffc88a'}
 NIVEIS = ['Fundamental 1', 'Fundamental 2', 'Ensino Médio', 'Superior']
-cont = {t: sum(1 for v in J.values() if tipo(v) == t) for t in NOME_TIPO}
-TOTAL = len(J)
+# grupos: itens parecidos aparecem em um cartão só (window.GRUPOS em turma/jogos.js); as páginas dos itens continuam existindo
+_node = lambda arq, var: json.loads(subprocess.run(['node', '-e', f"global.window={{}};require(process.argv[1]);console.log(JSON.stringify(window.{var}))",
+                               os.path.join(RAIZ, 'turma', arq)], capture_output=True, text=True, check=True).stdout)
+GRUPOS = _node('jogos.js', 'GRUPOS'); TRILHAS = _node('trilhas.js', 'TRILHAS')
+EM_GRUPO = {i: g for g, v in GRUPOS.items() for i in v['itens']}
+for _g, _v in GRUPOS.items():
+    assert _g not in J, 'grupo com id de item: ' + _g
+    _its = [J[i] for i in _v['itens']]
+    _v['nivel'] = [n for n in NIVEIS if any(n in i.get('nivel', []) for i in _its)]
+    _v['bncc'] = sorted({c for i in _its for c in i.get('bncc', []) or []})
+    _v['extra'] = ' '.join(i['nome'] + ' ' + i.get('tema', '') for i in _its)
+VIS = {**{k: v for k, v in J.items() if k not in EM_GRUPO}, **GRUPOS}   # o que o visitante vê no catálogo
+cont = {t: sum(1 for v in VIS.values() if tipo(v) == t) for t in NOME_TIPO}
+LIVROS = cont['livro']
+TOTAL = len(VIS) - LIVROS
 
 # fontes próprias (pasta fontes/): sem depender do Google, mais rápido e sem enviar dados do visitante
 CSS = open(os.path.join(RAIZ, 'fontes', 'fontes.css'), encoding='utf-8').read() + """
@@ -114,7 +127,7 @@ button.bt{font:inherit;cursor:pointer}
 .novi{display:grid;gap:12px}.novi article{border:2px solid var(--linha);border-radius:16px;padding:14px 16px;background:#fff}
 .novi time{font-size:.85rem;font-weight:800;color:var(--tinta2)}.novi h3{margin:4px 0}.novi p{margin:6px 0 0}
 @media(max-width:600px){.card .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -22px 12px;padding:2px 22px}.card .filtros::-webkit-scrollbar{display:none}.filtros button{white-space:nowrap;flex:none}
-.hero{padding:22px 16px}.numeros{grid-template-columns:repeat(4,1fr);gap:6px}.numeros div{padding:8px 2px;font-size:12px;line-height:1.25}.numeros b{font-size:1.5rem}
+.hero{padding:22px 16px}.numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.numeros div{flex:1 1 88px;padding:8px 2px;font-size:12px;line-height:1.25}.numeros b{font-size:1.5rem}
 #demos p:last-child{display:flex;overflow-x:auto;scrollbar-width:none}#demos .bt{white-space:nowrap;flex:none;padding:10px 14px}}
 a.tag{color:inherit;text-decoration:none}a.tag:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -157,7 +170,7 @@ def pagina(titulo, desc, corpo, caminho, extra_head='', absoluto=False):
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="in"><a class="marca" href="{prefixo}">Gamifica <span>Educação</span></a>
-<nav><a href="{prefixo}catalogo/">Catálogo</a><a href="{prefixo}mural/">Mural</a><a href="{prefixo}como-funciona.html">Como funciona</a><a href="{prefixo}sobre.html">Sobre</a><a class="cta" href="{prefixo}">Entrar · degustação grátis</a></nav></div></header>
+<nav><a href="{prefixo}comece-aqui.html">Comece aqui</a><a href="{prefixo}catalogo/">Catálogo</a><a href="{prefixo}mural/">Mural</a><a href="{prefixo}como-funciona.html">Como funciona</a><a href="{prefixo}sobre.html">Sobre</a><a class="cta" href="{prefixo}">Entrar · degustação grátis</a></nav></div></header>
 <main id="conteudo">
 {corpo}
 </main>
@@ -180,7 +193,7 @@ def gerar_og(k, v):
     except ImportError:
         return False
     W, H = 1200, 630
-    c1, c2 = {'jogo': ((90, 45, 191), (45, 107, 222)), 'simulador': ((0, 183, 148), (8, 132, 226)), 'ferramenta': ((29, 45, 80), (0, 169, 129))}[tipo(v)]
+    c1, c2 = {'jogo': ((90, 45, 191), (45, 107, 222)), 'simulador': ((0, 183, 148), (8, 132, 226)), 'ferramenta': ((29, 45, 80), (0, 169, 129)), 'livro': ((29, 45, 80), (47, 99, 214))}[tipo(v)]
     im = Image.new('RGB', (W, H)); px = im.load()
     for y in range(H):
         for x in range(0, W, 4):
@@ -189,7 +202,7 @@ def gerar_og(k, v):
             for dx in range(4): px[x + dx, y] = cor
     d = ImageDraw.Draw(im)
     fonte = lambda t: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', t)
-    rot = {'jogo': 'JOGO', 'simulador': 'SIMULADOR', 'ferramenta': 'FERRAMENTA'}[tipo(v)]
+    rot = {'jogo': 'JOGO', 'simulador': 'SIMULADOR', 'ferramenta': 'FERRAMENTA', 'livro': 'LIVRO DIGITAL'}[tipo(v)]
     fr = fonte(28); w = d.textlength(rot, font=fr)
     d.rounded_rectangle((60, 60, 60 + w + 60, 120), radius=18, fill='white'); d.text((90, 72), rot, font=fr, fill=c1)
     tam = 84
@@ -219,13 +232,13 @@ def raiz(w):
     for x, y in (('oes', 'ao'), ('aes', 'ao'), ('ais', 'al'), ('eis', 'el'), ('ns', 'm')):
         if w.endswith(x) and len(w) > 4: return w[:-len(x)] + y
     return w[:-1] if len(w) > 3 and w.endswith('s') else w
-def busca_txt(v): return ' '.join(raiz(w) for w in re.findall(r'[a-z0-9]+', sem_acento(' '.join([v.get('nome', ''), v.get('tema', ''), v.get('conteudo', '') or '', v.get('desc', ''), ' '.join(v.get('bncc', []) or []), NOME_TIPO[tipo(v)]]))))
+def busca_txt(v): return ' '.join(raiz(w) for w in re.findall(r'[a-z0-9]+', sem_acento(' '.join([v.get('nome', ''), v.get('tema', ''), v.get('conteudo', '') or '', v.get('desc', ''), v.get('extra', ''), ' '.join(v.get('bncc', []) or []), NOME_TIPO[tipo(v)]]))))
 def cartao(k, v, pref=''):
     selo = '<span class="selo-demo">▶️ Demo grátis</span>' if k in DEMOS_SET else ''
     cap = f'<img class="cap" loading="lazy" src="{pref}../capturas/{e(k)}.webp" alt="Tela de {e(v["nome"])}">' if tem_captura(k) else ''
     return (f'<a class="item" href="{pref}{e(k)}.html" data-tipo="{tipo(v)}" data-nivel="{e("|".join(v.get("nivel", [])))}" data-busca="{e(busca_txt(v))}">{selo}'
             f'<div class="nota" style="background:{COR.get(v.get("cor"), "#ffe27a")}" aria-hidden="true">{cap}{e(v.get("emoji", "🎲"))}</div>'
-            f'<div class="c"><span class="tema">{e(v.get("tema", ""))}</span><h3>{e(v["nome"])}</h3><p>{e(v.get("desc", ""))}</p><span class="mais">Ver detalhes →</span></div></a>')
+            f'<div class="c"><span class="tema">{e(v.get("tema", ""))}</span><h3>{e(v["nome"])}</h3><p>{e(v.get("desc", ""))}</p><span class="mais">{"Ver as " + str(len(v["itens"])) + " opções" if v.get("itens") else "Ver detalhes"} →</span></div></a>')
 
 SHARE_JS = """<script>document.addEventListener('click',function(ev){var q=ev.target.closest('[data-copiar-quieto]');if(q){ev.preventDefault();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q.getAttribute('data-copiar-quieto')).catch(function(){});return;}var b=ev.target.closest('[data-share]');if(!b)return;ev.preventDefault();var box=b.parentNode,menu=box.querySelector('.share-menu'),ok=box.querySelector('.ok');var dados={title:b.getAttribute('data-titulo'),text:b.getAttribute('data-texto'),url:b.getAttribute('data-share')};if(navigator.share){navigator.share(dados).catch(function(err){if(err&&err.name!=='AbortError'&&menu)menu.hidden=false;});return;}if(menu){menu.hidden=!menu.hidden;if(ok)ok.textContent='';}});</script>"""
 COPIAR_JS = """<script>document.addEventListener('click',function(ev){var b=ev.target.closest('[data-copiar]');if(!b)return;var u=b.getAttribute('data-copiar'),ok=(b.closest('.compartilhar')||b.parentNode).querySelector('.ok');function f(){if(ok){ok.textContent='✅ Link copiado!';setTimeout(function(){ok.textContent='';},2500);}}
@@ -233,19 +246,20 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 
 DEMOS = json.load(open(os.path.join(RAIZ, 'turma', 'demos.json'), encoding='utf-8'))
 for _d in DEMOS: assert _d in J and os.path.exists(os.path.join(RAIZ, 'demo', _d + '.html')), 'demo inexistente: ' + _d
-ordenados = sorted(J.items(), key=lambda kv: kv[1]['nome'].lower())
+ordenados = sorted(J.items(), key=lambda kv: kv[1]['nome'].lower())          # todos os itens (páginas)
+visiveis = sorted(VIS.items(), key=lambda kv: kv[1]['nome'].lower())           # cartões do catálogo
 os.makedirs(os.path.join(RAIZ, 'catalogo'), exist_ok=True)
 numeros = (f'<div class="numeros"><div><b>{TOTAL}</b>aplicações</div><div><b>{cont["jogo"]}</b>jogos</div>'
-           f'<div><b>{cont["simulador"]}</b>simuladores</div><div><b>{cont["ferramenta"]}</b>ferramentas</div></div>')
+           f'<div><b>{cont["simulador"]}</b>simuladores</div><div><b>{cont["ferramenta"]}</b>ferramentas</div><div><b>{LIVROS}</b>livros digitais</div></div>')
 
 # ---------- catálogo ----------
 filtros = ('<div class="filtros" id="fTipo">' + ''.join(f'<button type="button" data-t="{t}" aria-pressed="{"true" if t == "todos" else "false"}">{n}</button>'
-           for t, n in [('todos', 'Todos'), ('jogo', '🎮 Jogos'), ('simulador', '🔬 Simuladores'), ('ferramenta', '🧰 Ferramentas')]) + '</div>'
+           for t, n in [('todos', 'Todos'), ('jogo', '🎮 Jogos'), ('simulador', '🔬 Simuladores'), ('ferramenta', '🧰 Ferramentas'), ('livro', '📖 Livros')]) + '</div>'
            '<div class="filtros" id="fNivel">' + ''.join(f'<button type="button" data-n="{n}" aria-pressed="{"true" if n == "todos" else "false"}">{"Todos os níveis" if n == "todos" else n}</button>'
            for n in ['todos'] + NIVEIS) + '</div>')
-corpo = (f'<div class="card hero"><h1>Catálogo de aplicações</h1><p class="sub">Jogos, simuladores e ferramentas para usar em sala de aula, no projetor ou no celular dos alunos.</p>{numeros}<p style="margin-top:16px"><a class="bt" href="../#degustacao">⏱️ Degustação grátis · 10 min</a><a class="bt sec" href="../novidades.html">🆕 Novidades</a></p></div>'
+corpo = (f'<div class="card hero"><h1>Catálogo de aplicações</h1><p class="sub">Jogos, simuladores e ferramentas para usar em sala de aula, no projetor ou no celular dos alunos.</p>{numeros}<p style="margin-top:16px"><a class="bt" href="../#degustacao">⏱️ Degustação grátis · 10 min</a><a class="bt sec" href="../comece-aqui.html">🧭 Comece aqui</a><a class="bt sec" href="../novidades.html">🆕 Novidades</a></p></div>'
          '<div class="card" id="demos"><h2>▶️ Demonstrações grátis</h2><p class="sub">Sem cadastro: jogue até 5 minutos por dia em cada um destes jogos. Quer conhecer tudo? A <a href="../#degustacao">degustação grátis</a> libera todas as atividades por 10 minutos.</p><p>' + ''.join(f'<a class="bt" href="../demo/{d}.html">▶️ {e(J[d]["nome"])}</a>' for d in DEMOS) + '</p></div>'
-         f'<div class="card"><form class="busca" role="search" onsubmit="return false"><label for="q" class="sr">Buscar atividade</label><input id="q" type="search" placeholder="Buscar: frações, porcentagem, quiz, EF06MA…" autocomplete="off" enterkeyhint="search"><button type="button" id="limpar" hidden>Limpar</button></form>{filtros}<p class="contagem" id="contagem" role="status" aria-live="polite">{TOTAL} atividades</p><div class="grade" id="grade">{"".join(cartao(k, v) for k, v in ordenados)}</div><div class="vazio" id="vazio" hidden><b>🔍</b>Nenhuma atividade encontrada. Tente outra palavra ou limpe os filtros.<p><button type="button" class="bt sec" id="limpar2">Limpar busca e filtros</button></p></div></div>'
+         f'<div class="card"><form class="busca" role="search" onsubmit="return false"><label for="q" class="sr">Buscar atividade</label><input id="q" type="search" placeholder="Buscar: frações, porcentagem, quiz, EF06MA…" autocomplete="off" enterkeyhint="search"><button type="button" id="limpar" hidden>Limpar</button></form>{filtros}<p class="contagem" id="contagem" role="status" aria-live="polite">{TOTAL + LIVROS} atividades</p><div class="grade" id="grade">{"".join(cartao(k, v) for k, v in visiveis)}</div><div class="vazio" id="vazio" hidden><b>🔍</b>Nenhuma atividade encontrada. Tente outra palavra ou limpe os filtros.<p><button type="button" class="bt sec" id="limpar2">Limpar busca e filtros</button></p></div></div>'
          """<script>
 (function(){var t='todos',n='todos',q='',inp=document.getElementById('q'),lim=document.getElementById('limpar'),cont=document.getElementById('contagem'),vaz=document.getElementById('vazio'),itens=[].slice.call(document.querySelectorAll('#grade .item'));
 function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();}
@@ -265,11 +279,12 @@ var p=new URLSearchParams(location.search).get('q');if(p){inp.value=p;q=p;}f();}
 window.addEventListener('DOMContentLoaded',function(){GamificaDep.mostrar('listaDepCat','depCat',6,'../depoimentos.json');});
 </script>""")
 open(os.path.join(RAIZ, 'catalogo', 'index.html'), 'w').write(pagina(f'Catálogo: {TOTAL} jogos, simuladores e ferramentas educacionais · Gamifica Educação',
-    f'{TOTAL} aplicações educacionais: {cont["jogo"]} jogos, {cont["simulador"]} simuladores e {cont["ferramenta"]} ferramentas para o professor, do Fundamental ao Superior.', corpo, 'catalogo/'))
+    f'{TOTAL} aplicações educacionais: {cont["jogo"]} jogos, {cont["simulador"]} simuladores {cont["ferramenta"]} ferramentas para o professor e {LIVROS} livros digitais, do Fundamental ao Superior.', corpo, 'catalogo/'))
 
 USO = {'jogo': ['Jogue no projetor com a turma toda ou deixe cada aluno jogar no celular.', 'Em “Atribuir tarefas”, gere um link: os alunos jogam sem login e a nota chega para você em “Atividades desenvolvidas”.'],
        'simulador': ['Projete e explore com a turma: mude os valores e peça que os alunos façam previsões antes de ver o resultado.', 'Use como laboratório em duplas, no computador ou no celular.'],
-       'ferramenta': ['Ferramenta para o dia a dia do professor: abra no computador da sala ou no celular.', 'Funciona direto no navegador, sem instalar nada.']}
+       'ferramenta': ['Ferramenta para o dia a dia do professor: abra no computador da sala ou no celular.', 'Funciona direto no navegador, sem instalar nada.'],
+       'livro': ['Leia na tela do computador, do tablet ou do celular, com zoom e tela cheia.', 'Use os exemplos resolvidos e os exercícios para preparar a aula. Leitura exclusiva para assinantes.']}
 for k, v in ordenados:
     t = tipo(v)
     rel = [kv for kv in ordenados if kv[0] != k and (kv[1].get('conteudo') == v.get('conteudo') or kv[1].get('tema') == v.get('tema')) and tipo(kv[1]) == t][:4]
@@ -277,14 +292,14 @@ for k, v in ordenados:
     niveis = ''.join(f'<a class="tag" href="etapa/{slug(n)}.html">{e(n)}</a>' for n in v.get('nivel', []))
     nivs = v.get('nivel', [])
     nivel_txt = (' e '.join(nivs) if len(nivs) <= 2 else ', '.join(nivs[:-1]) + ' e ' + nivs[-1]) or 'todos os níveis'
-    tipo_min = {'jogo': 'jogo educativo', 'simulador': 'simulador educativo', 'ferramenta': 'ferramenta para professores'}[t]
-    art, indic = {'jogo': ('um', 'indicado'), 'simulador': ('um', 'indicado'), 'ferramenta': ('uma', 'indicada')}[t]
+    tipo_min = {'jogo': 'jogo educativo', 'simulador': 'simulador educativo', 'ferramenta': 'ferramenta para professores', 'livro': 'livro digital'}[t]
+    art, indic = {'jogo': ('um', 'indicado'), 'simulador': ('um', 'indicado'), 'ferramenta': ('uma', 'indicada'), 'livro': ('um', 'indicado')}[t]
     tema_ok = v.get('tema') and 'ferramenta' not in v['tema'].lower()
-    base_t = f'{v["nome"]}: {tipo_min}' + ((f' de {v["tema"]}' if t != 'ferramenta' else f' · {v["tema"]}') if tema_ok else '')
+    base_t = f'{v["nome"]}: {tipo_min}' + ((f' de {v["tema"]}' if t not in ('ferramenta', 'livro') else f' · {v["tema"]}') if tema_ok else '')
     titulo_pag = base_t + ' · Gamifica Educação' if len(base_t) <= 48 else base_t
     cauda = f' {tipo_min.capitalize()} {indic} para {nivel_txt}. Funciona no celular, tablet e computador.'
     desc_pag = (v.get('desc', '') + cauda) if len(v.get('desc', '') + cauda) <= 300 else v.get('desc', '')[:300]
-    tema_txt = ((f' de {e(v["tema"])}' if t != 'ferramenta' else f' ({e(v["tema"])})') if tema_ok else '')
+    tema_txt = ((f' de {e(v["tema"])}' if t not in ('ferramenta', 'livro') else f' ({e(v["tema"])})') if tema_ok else '')
     url_pag = f'{SITE}/catalogo/{k}.html'
     zap_txt = urllib.parse.quote(f'{v["nome"]}: {v.get("desc", "")[:110]} {url_pag}')
     share_txt = f'{v["nome"]}: {v.get("desc", "")[:110]}'
@@ -305,7 +320,8 @@ for k, v in ordenados:
           "provider": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}}
     if v.get('tema'): ld["about"] = v['tema']
     if v.get('bncc'): ld["educationalAlignment"] = [{"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "BNCC", "targetName": c} for c in v['bncc']]
-    corpo = (f'<p><a href="./">← Voltar ao catálogo</a></p><div class="card"><div class="cab-app"><div class="nota" style="background:{COR.get(v.get("cor"), "#ffe27a")}">{e(v.get("emoji", "🎲"))}</div>'
+    grp = EM_GRUPO.get(k)
+    corpo = (f'<p><a href="./">← Voltar ao catálogo</a>{(" · Faz parte de <a href=" + chr(34) + grp + ".html" + chr(34) + ">" + e(GRUPOS[grp]["nome"]) + "</a>") if grp else ""}</p><div class="card"><div class="cab-app"><div class="nota" style="background:{COR.get(v.get("cor"), "#ffe27a")}">{e(v.get("emoji", "🎲"))}</div>'
              f'<div><div class="tags"><span class="tag">{ICONE_TIPO[t]} {NOME_TIPO[t]}</span>{"<span class=tag>" + e(v["tema"]) + "</span>" if v.get("tema") else ""}</div><h1>{e(v["nome"])}</h1><p>{e(v.get("desc", ""))}</p>'
              f'<div class="tags">{niveis}</div>'
              + (f'<p style="margin:8px 0 0;font-size:15px"><b>Habilidades da BNCC:</b> {", ".join(e(c) for c in v["bncc"])}</p>' if v.get('bncc') else '') +
@@ -322,7 +338,7 @@ for k, v in ordenados:
 
 # ---------- como funciona ----------
 FAQ = [
-    ('O que é o Gamifica Educação?', f'Um portal com {TOTAL} aplicações educacionais: jogos, simuladores e ferramentas para o professor. Tudo funciona direto no navegador, no computador, no tablet ou no celular, sem instalar nada.'),
+    ('O que é o Gamifica Educação?', f'Um portal com {TOTAL} aplicações educacionais (jogos, simuladores e ferramentas para o professor) e {LIVROS} livros digitais. Tudo funciona direto no navegador, no computador, no tablet ou no celular, sem instalar nada.'),
     ('Para quais séries serve?', 'Há aplicações para o Fundamental 1, o Fundamental 2, o Ensino Médio e o Superior. No portal, use o filtro “Nível” para ver as recomendadas para cada etapa.'),
     ('Só tem Matemática?', 'A maior parte das aplicações é de Matemática, mas muitas servem para qualquer disciplina: Gamifica Live (Quiz ao vivo), Enquete e Nuvem de Palavras, Bingo, Caça-palavras, Sorteador, Cronômetro, Mapa da sala, Leitor de gabaritos e os jogos com editor (como o “Crie o seu” do Ligar e Classificar).'),
     ('Como funciona a degustação grátis?', 'Na tela de entrada, toque em “Degustação grátis”: você navega pelo portal por alguns minutos para conhecer as aplicações. Na degustação não é possível atribuir tarefas e nada fica salvo.'),
@@ -504,7 +520,7 @@ def hub(caminho, h1, intro, itens, desc, links_extra=''):
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(itens),
           "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{SITE}/catalogo/{k}.html", "name": v['nome']} for n, (k, v) in enumerate(itens)]}
     ct = {t: sum(1 for _, v in itens if tipo(v) == t) for t in NOME_TIPO}
-    partes = [f'{ct[t]} {NOME_TIPO[t].split()[0].lower()}{"s" if ct[t] != 1 else ""}'.replace('ferramentas', 'ferramentas').replace('simuladors', 'simuladores') for t in NOME_TIPO if ct[t]]
+    partes = [f'{ct[t]} {NOME_TIPO[t].split()[0].lower()}{"s" if ct[t] != 1 else ""}'.replace('simuladors', 'simuladores') for t in NOME_TIPO if ct[t]]
     corpo = (f'<p><a href="../">← Catálogo completo</a></p><div class="card hero"><h1>{e(h1)}</h1><p class="sub">{e(intro)}</p>'
              f'<p class="sub" style="font-size:15px">{len(itens)} atividades: {", ".join(partes)}. Funcionam no celular, no tablet e no computador, sem instalar nada.</p>'
              f'<p style="margin-top:12px"><a class="bt" href="../../#degustacao">⏱️ Degustação grátis</a></p></div>'
@@ -520,12 +536,12 @@ nav_cont = '<div class="card"><h2>Outros temas</h2><p>' + ' · '.join(f'<a href=
 nav_niv = '<div class="card"><h2>Por etapa de ensino</h2><p>' + ' · '.join(f'<a href="../etapa/{slug(n)}.html">{e(n)}</a>' for n in NIVEIS) + '</p></div>'
 paginas_hub = []
 for c in CONTS:
-    it = [kv for kv in ordenados if kv[1].get('conteudo') == c]
+    it = [kv for kv in visiveis if kv[1].get('conteudo') == c or (kv[0] in GRUPOS and any(J[i].get('conteudo') == c for i in kv[1]['itens']))]
     intro = INTRO_CONT.get(c, f'Jogos, simuladores e ferramentas de {c} para usar em sala de aula.')
     paginas_hub.append(hub(f'catalogo/conteudo/{slug(c)}.html', f'{c}: jogos e atividades interativas', intro, it,
         (intro[:150] + f' {len(it)} atividades online.')[:300], nav_cont + nav_niv))
 for n in NIVEIS:
-    it = [kv for kv in ordenados if n in kv[1].get('nivel', [])]
+    it = [kv for kv in visiveis if n in kv[1].get('nivel', [])]
     nome = {'Superior': 'Ensino Superior'}.get(n, n)
     paginas_hub.append(hub(f'catalogo/etapa/{slug(n)}.html', f'Jogos e simuladores para o {nome}', INTRO_NIVEL[n], it,
         (INTRO_NIVEL[n][:150] + f' {len(it)} atividades online.')[:300], nav_niv + nav_cont))
@@ -535,6 +551,29 @@ _nav = ('<div class="card" id="porTema"><h2>Navegue por tema</h2><p>' + ' · '.j
         '</p><h2 style="margin-top:16px">Por etapa de ensino</h2><p>' + ' · '.join(f'<a href="etapa/{slug(n)}.html">{e(n)}</a>' for n in NIVEIS) + '</p></div>')
 _cat = _cat.replace('<div class="card" id="depCat"', _nav + '<div class="card" id="depCat"', 1); open(_ci, 'w', encoding='utf-8').write(_cat)
 
+
+# ---------- páginas dos grupos ----------
+for g, v in GRUPOS.items():
+    hub(f'catalogo/{g}.html', v['nome'], v['desc'], [(i, J[i]) for i in v['itens']], v['desc'][:300])
+    _pg = os.path.join(RAIZ, 'catalogo', g + '.html'); _t = open(_pg, encoding='utf-8').read()
+    # a página do grupo fica uma pasta acima das páginas de tema: ajusta os caminhos relativos dos cartões
+    _m = re.search(r'<main id="conteudo">.*?</main>', _t, re.S).group(0)
+    _m2 = _m.replace('href="../../', 'href="@@/').replace('href="../"', 'href="./"').replace('href="../', 'href="').replace('@@/', '../').replace('src="../../', 'src="../').replace('atividades: ', 'opções: ')
+    open(_pg, 'w', encoding='utf-8').write(_t.replace(_m, _m2))
+    paginas_hub.append(f'catalogo/{g}.html')
+
+# ---------- Comece aqui: trilhas por ano e bimestre ----------
+_PASSO = ['Comece por', 'Depois', 'Para fechar', 'Desafio extra']
+def _trilha(t):
+    bs = ''.join(f'<h3 style="margin-top:18px">{n + 1}º bimestre: {e(b["foco"])}</h3><div class="grade">' +
+                 ''.join(f'<div><p style="margin:0 0 6px;font-weight:800">{m + 1}. {_PASSO[m]}</p>{cartao(i, J[i], "catalogo/").replace("catalogo/../", "")}</div>' for m, i in enumerate(b['itens'])) + '</div>'
+                 for n, b in enumerate(t['bimestres']))
+    return f'<section class="card" id="{slug(t["ano"])}"><h2>{e(t["ano"])}</h2>{bs}</section>'
+_corpo = ('<div class="card hero"><h1>Comece aqui</h1><p class="sub">Encontre o ano da sua turma e siga a sequência do bimestre: do mais simples ao desafio.</p>'
+          '<nav aria-label="Anos" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0">' + ''.join(f'<a class="tag" style="padding:8px 14px;white-space:nowrap" href="#{slug(t["ano"])}">{e(t["ano"])}</a>' for t in TRILHAS) + '</nav></div>'
+          + ''.join(_trilha(t) for t in TRILHAS) +
+          '<div class="card"><p>As trilhas são de Matemática. Do 6º ano ao Ensino Médio, a ordem dos conteúdos se apoia no Currículo Paulista; do 1º ao 5º ano, é uma sugestão do site com base na BNCC. Mude a ordem conforme a sua turma.</p><p><a class="bt" href="./#degustacao">⏱️ Fazer a degustação grátis</a><a class="bt sec" href="catalogo/">📚 Ver o catálogo</a></p></div>')
+open(os.path.join(RAIZ, 'comece-aqui.html'), 'w').write(pagina('Comece aqui: atividades por ano e bimestre · Gamifica Educação', 'Sequências prontas de jogos e simuladores de Matemática para cada ano e bimestre, do 1º ano do Fundamental à 3ª série do Ensino Médio.', _corpo, 'comece-aqui.html'))
 
 # ---------- dicas para professores (artigos) ----------
 os.makedirs(os.path.join(RAIZ, 'dicas'), exist_ok=True)
@@ -697,7 +736,7 @@ open(os.path.join(RAIZ, 'dicas', 'index.html'), 'w').write(pagina('Dicas para pr
 paginas_hub += ['dicas/', 'dicas/jogos-nas-aulas-de-matematica.html']
 
 # ---------- sitemap e robots ----------
-urls = ['', 'catalogo/', 'mural/', 'novidades.html', 'como-funciona.html', 'sobre.html', 'privacidade.html', 'termos.html', 'vivo/', 'enquete/'] + [p for p in paginas_hub] + [f'catalogo/{k}.html' for k, _ in ordenados]
+urls = ['', 'comece-aqui.html', 'catalogo/', 'mural/', 'novidades.html', 'como-funciona.html', 'sobre.html', 'privacidade.html', 'termos.html', 'vivo/', 'enquete/'] + [p for p in paginas_hub] + [f'catalogo/{k}.html' for k, _ in ordenados]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}/{u}</loc><lastmod>{HOJE}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 open(os.path.join(RAIZ, 'sitemap.xml'), 'w').write(sm)
@@ -711,7 +750,7 @@ if _n != _h: open(os.path.join(RAIZ, 'index.html'), 'w', encoding='utf-8').write
 # ---------- apresentação da página inicial já pronta no HTML (aparece antes do JavaScript; o site a troca pela versão com botões ativos) ----------
 _ih = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 _caps = re.findall(r"'([a-z0-9-]+)':1", re.search(r'var CAPTURAS = \{(.*?)\};', _ih, re.S).group(1))
-_top = [k for k in _caps if k in J and tipo(J[k]) != 'ferramenta' and J[k].get('conteudo') != 'Formação docente e concursos'][:6]
+_top = [k for k in _caps if k in J and tipo(J[k]) not in ('ferramenta', 'livro') and J[k].get('conteudo') != 'Formação docente e concursos'][:6]
 _hero = ('<div class="lp lp-pre"><section class="lp-hero" aria-label="Apresentação"><div class="lp-esq"><span class="lp-pill">🎓 Feito por professor, para a sala de aula</span>'
  '<h2>Jogos e simuladores para a turma aprender de forma <em>lúdica</em></h2>'
  f'<p>{TOTAL} atividades prontas para a sua aula. A turma joga pelo celular, por um link, e as notas já chegam prontas para você, sem corrigir nada à mão.</p>'

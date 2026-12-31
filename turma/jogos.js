@@ -6,6 +6,14 @@
 // bncc: códigos de habilidade da BNCC (Matemática) atendidos.
 // tipo: "simulador" | "ferramenta" (aba onde aparece; sem tipo = Jogos). conteudo: agrupa os jogos na aba Jogos.
 window.JOGOS = {
+  "crie-o-seu": {
+    nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
+    nome: "Crie o Seu: jogos com as suas perguntas",
+    tema: "Suas perguntas, qualquer matéria",
+    desc: "Escreva as suas perguntas, ou cole do Word e do Excel, e use em 4 jogos: Quiz, Corrida, Caixas surpresa e Ligar os pares. Frações, potências e raízes aparecem como no livro. Dá para atribuir à turma, com explicação de cada erro, revisão no final e nota.",
+    emoji: "✍️", cor: "amarelo",
+    conteudo: "Desafios"
+  },
   "missao-bhaskara": {
     conteudo: "Álgebra",
     bncc: ["EF09MA09"],
@@ -105,7 +113,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo do 6º ano do Ensino Fundamental, com 176 páginas: 19 capítulos sobre sistema de numeração, operações, potenciação, igualdade, múltiplos e divisores, frações, decimais, porcentagem, razão e partilha, ângulos, polígonos, plano cartesiano, prismas e pirâmides, medidas, área e volume, probabilidade, tabelas, gráficos e fluxogramas. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📙", cor: "laranja", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-7": {
     conteudo: "Livros digitais",
@@ -115,7 +123,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo do 7º ano do Ensino Fundamental, com 192 páginas: 22 capítulos sobre mmc e mdc, números inteiros, frações, números racionais, porcentagem, razão e proporção, regra de três, sequências, equações do 1º grau, fluxogramas, ângulos, triângulos, polígonos regulares, circunferência e o número π, simetria, área, volume, probabilidade, média, pesquisa e gráfico de setores. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📕", cor: "coral", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-8": {
     conteudo: "Livros digitais",
@@ -125,7 +133,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo do 8º ano do Ensino Fundamental, com 184 páginas: 24 capítulos sobre potências, notação científica, raízes, dízimas e fração geratriz, porcentagem, lucro e prejuízo, contagem, expressões algébricas, monômios e polinômios, equação com duas incógnitas, sistemas de equações, equações do tipo ax² = b, sequências, grandezas proporcionais, congruência de triângulos, quadriláteros, mediatriz e bissetriz, polígonos regulares, transformações geométricas, área, volume, probabilidade, média, moda e mediana, gráficos e pesquisa por amostra. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📗", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-9": {
     conteudo: "Livros digitais",
@@ -135,7 +143,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo do 9º ano do Ensino Fundamental, com 188 páginas: 26 capítulos sobre números irracionais e reais, potências e raízes, notação científica, porcentagens sucessivas e juros compostos, velocidade e densidade, proporção e escala, produtos notáveis, fatoração, equação do 2º grau, fórmula de Bhaskara, funções, função afim, função quadrática, retas paralelas, teorema de Tales, semelhança de triângulos, relações métricas, teorema de Pitágoras, distância e ponto médio, ângulos na circunferência, polígonos regulares, vistas e perspectiva, volume de prismas e cilindros, probabilidade, gráficos e pesquisa. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, questões no estilo SAEB, SARESP, Prova Paulista e OBMEP, simulado geral com 60 questões, formulário, tabuada e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📒", cor: "amarelo", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-calculo-da-teoria-a-pratica": {
     conteudo: "Livros digitais",
@@ -145,7 +153,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Cálculo Diferencial e Integral para cursos de Engenharia, com 160 páginas: 17 capítulos que começam pela base (frações, equações e funções) e chegam a limites, derivadas, máximos e mínimos, taxas relacionadas, integrais, substituição, integração por partes, áreas, volumes e trabalho. Explicações simples com muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações-problema das Engenharias Civil, Mecânica, de Produção, Elétrica, de Computação, Química e Ambiental, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📕", cor: "coral", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-da-media-a-decisao": {
     conteudo: "Livros digitais",
@@ -155,7 +163,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Estatística Descritiva para cursos de gestão, negócios e comunicação, com 160 páginas: 17 capítulos que começam pela base (frações, porcentagem e arredondamento) e passam por coleta de dados, tabelas de frequência, gráficos, média, mediana, moda, quartis, boxplot, desvio padrão, coeficiente de variação, tabelas cruzadas, correlação, reta de tendência e números-índice. Cálculos à mão e depois no Excel, muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações de Administração, Contábeis, Economia, Relações Internacionais, Publicidade, Relações Públicas, Logística, Marketing e outros cursos, formulário, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📗", cor: "verde", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-da-media-ao-cuidado": {
     conteudo: "Livros digitais",
@@ -165,7 +173,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Bioestatística Descritiva para os cursos da área da saúde, com 168 páginas: 18 capítulos que começam pela base (frações, porcentagem e taxas) e passam por coleta de dados e ética, tabelas de frequência, gráficos, média, mediana, moda, quartis, percentis, boxplot, desvio padrão, coeficiente de variação, tabelas cruzadas, risco relativo, correlação, reta de tendência, indicadores de saúde (prevalência, incidência, mortalidade e letalidade) e testes diagnósticos (sensibilidade e especificidade). Cálculos à mão e depois no Excel, muitas figuras, exemplos resolvidos passo a passo, exercícios em 4 níveis, situações de Enfermagem, Fisioterapia, Educação Física, Farmácia, Nutrição, Biomedicina, Medicina Veterinária e Ciências Biológicas, formulário, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🧬", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-dez-dedos-mil-ideias": {
     conteudo: "Livros digitais",
@@ -175,7 +183,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Matemática para o curso de Pedagogia, com 172 páginas e 18 capítulos. Cada capítulo tem duas partes: na primeira, o futuro professor aprende a matemática e entende o porquê das regras; na segunda, aprende a ensiná-la às crianças da Educação Infantil e do 1º ao 5º ano. Construção do número, sistema decimal, quatro operações, resolução de problemas, frações, decimais, porcentagem, medidas, tempo e dinheiro, geometria, perímetro e área, padrões, gráficos e probabilidade, educação financeira, jogos, inclusão e avaliação. Traz exemplos resolvidos, exercícios em 4 níveis, análise de erros das crianças, oficinas, quadros para planejar, mapa da BNCC, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🖐️", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-a-peca-que-faltava": {
     conteudo: "Livros digitais",
@@ -185,7 +193,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de nivelamento em Matemática para o Ensino Superior, com 148 páginas e 15 capítulos, pensado para 15 encontros de 2 horas. Serve para qualquer curso: Engenharias, Ciências Sociais Aplicadas, Saúde, Licenciaturas e Computação. Começa com um teste de entrada, que mostra quais capítulos estudar, e termina com um teste de saída, que mede o avanço. Operações e sinais, frações, decimais, potências, notação científica, raízes, regra de três, porcentagem, unidades de medida, expressões, produtos notáveis e fatoração, equações, sistemas, gráficos, funções, áreas, volumes e Pitágoras. Traz exemplos resolvidos, exercícios em 4 níveis, problemas de todas as áreas, Excel, quadros de consulta, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🧩", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-no-limite-do-lucro": {
     conteudo: "Livros digitais",
@@ -195,7 +203,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Cálculo para os cursos de Ciências Sociais Aplicadas, com 160 páginas e 17 capítulos. Começa com custo, receita e lucro do 1º e do 2º grau, oferta, demanda, ponto de equilíbrio e juros. Depois, vêm limites, derivadas e integrais, sempre com problemas de negócios: custo marginal, lucro máximo, lote ideal, elasticidade, excedentes e valor do dinheiro no tempo. Traz exemplos resolvidos, exercícios em 4 níveis, gráficos, laboratórios de Excel, projetos, quadros de consulta, glossário e respostas comentadas. Para Administração, Ciências Contábeis, Economia, Marketing, Logística e outros cursos. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🧾", cor: "coral", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-a-curva-que-sustenta": {
     conteudo: "Livros digitais",
@@ -205,7 +213,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de Estatística para os cursos de Engenharia, com 168 páginas e 18 capítulos. Começa com tabelas, gráficos, média e desvio padrão. Depois, vêm probabilidade, Bayes, confiabilidade de sistemas, binomial, Poisson, curva normal, exponencial e Weibull. Termina com intervalo de confiança, testes de hipóteses, ANOVA, regressão, cartas de controle e capacidade. As contas são feitas à mão e depois no Excel e no RStudio. Traz exemplos resolvidos, exercícios em 4 níveis, problemas de sete Engenharias, projetos, tabelas z e t, glossário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🌉", cor: "lilas", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-antes-de-ligar-a-tela": {
     conteudo: "Livros digitais",
@@ -215,7 +223,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de tecnologia na educação para estudantes de todas as licenciaturas, com 168 páginas e 16 capítulos. Explica o que é tecnologia e como se aprende com ela, a BNCC e a BNCC Computação, as leis da educação digital e do celular e as regras para a inteligência artificial na escola. Depois, ensina a planejar aulas, criar slides e vídeos, usar metodologias ativas, jogos e simuladores, incluir todos os alunos, proteger dados e avaliar. Traz quadros com 41 autores, casos comentados, questões em 4 níveis, atividades prontas, fichas, glossário, respostas comentadas e um simulado de concurso com 40 questões. Leitura exclusiva para assinantes, direto no site.",
     emoji: "💡", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-a-primeira-carteira": {
     conteudo: "Livros digitais",
@@ -225,7 +233,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo de educação financeira para o Ensino Médio, com 140 páginas e 16 capítulos. Bia e Caio ganham o primeiro dinheiro, se enrolam com o cartão, desconfiam de um golpe e montam uma carteira de investimentos. O estudante resolve cada problema com eles: orçamento, metas, juros simples e compostos, reserva, inflação, Selic, PIB, contas da casa, financiamentos, seguros, impostos, holerite, previdência, renda fixa, ações, apostas e criptomoedas. Traz exemplos passo a passo, 132 exercícios em três níveis, 66 questões inéditas no estilo das olimpíadas de educação financeira, simulado comentado, glossário e respostas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "👛", cor: "laranja", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-papelao-barbante-e-pi": {
     conteudo: "Livros digitais",
@@ -235,7 +243,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "Trinta experimentos de Matemática para fazer com papelão, barbante, canudo, feijão e garrafa, em 144 páginas ilustradas. Cada experimento traz a lista de materiais, o custo, os cuidados, o passo a passo com desenho em cada etapa, a Matemática por trás e um exemplo resolvido. Há Torre de Hanói, cartas que adivinham, balança de cabide, pêndulo, Pitágoras com areia, tangram, elipse, caleidoscópio, cones, ponte de macarrão, fita de Möbius, relógio de sol, tábua de Galton, π com palitos e muito mais. Para o professor, há dicas e as habilidades da BNCC. Leitura exclusiva para assinantes, direto no site.",
     emoji: "🧵", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
@@ -245,7 +253,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo da 1ª série do Ensino Médio, com 116 páginas: 16 capítulos sobre números reais, intervalos e fração geratriz, potenciação e radiciação, razão e proporção, porcentagem e medidas, equações do 1º e do 2º grau, Teorema de Pitágoras, áreas, função afim, função quadrática, gráficos e tabelas. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, situações-problema no padrão SAEB, SARESP, Prova Paulista e ENEM, simulado geral com 50 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📘", cor: "lilas", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-2": {
     conteudo: "Livros digitais",
@@ -255,7 +263,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo da 2ª série do Ensino Médio, com 112 páginas: 16 capítulos sobre potências e notação científica, equações, produtos notáveis e fatoração, função exponencial, logaritmo, PA, PG, juros simples e compostos, semelhança, áreas, poliedros e vistas, área de superfície e volumes. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, situações-problema no padrão SAEB, SARESP, Prova Paulista e ENEM, simulado geral com 44 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📗", cor: "verde", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "livro-matematica-em-niveis-3": {
     conteudo: "Livros digitais",
@@ -265,7 +273,7 @@ window.JOGOS = {
     tema: "Livro digital do Prof. Haroldo",
     desc: "O livro completo da 3ª série do Ensino Médio, com 124 páginas: 15 capítulos sobre equações, sistemas lineares, contagem, probabilidade, trigonometria, proporcionalidade, estatística e áreas, com 2 capítulos de revisão para o Provão Paulista. Explicações simples, exemplos resolvidos, exercícios em 4 níveis, situações-problema no padrão SAEB, SARESP, Prova Paulista e ENEM, simulado geral com 30 questões, formulário e respostas comentadas. Leitura exclusiva para assinantes, direto no site.",
     emoji: "📖", cor: "azul", ferramenta: true,
-    tipo: "ferramenta"
+    tipo: "livro"
   },
   "doces-da-tabuada": {
     conteudo: "Números e operações",
@@ -287,33 +295,33 @@ window.JOGOS = {
   },
   "missao-pefm-lingua-inglesa": {
     nivel: ["Superior"],
-    nome: "Missão PEFM-SP: Desafio FGV Língua Inglesa",
+    nome: "Missão PEFM-SP: Língua Inglesa",
     tema: "Concurso SEDUC-SP 2026 · PEFM Língua Inglesa",
-    desc: "Game para professores de Inglês estudarem as 20 questões específicas e a discursiva do concurso SEDUC-SP (Edital 01/2026, banca FGV): 209 questões inéditas nos 6 eixos do edital mais BNCC e autores (Krashen, Vygotsky, Canale & Swain, Kachru, Jenkins, Kumaravadivelu, Willis), com 12 textos-base, Raio-X de cada alternativa, marca-texto e lupa. Questões e alternativas sorteadas a cada rodada, simulado de 20 questões com cronômetro, trilha com mini-aulas e selos, Desafio Relâmpago com combo, Laboratório do Erro, 10 discursivas com resposta-modelo e painel com CSV.",
+    desc: "Game para professores de Inglês estudarem as 20 questões específicas e a discursiva do concurso SEDUC-SP (Edital 01/2026, banca FGV): 209 questões inéditas nos 6 eixos do edital mais BNCC e autores (Krashen, Vygotsky, Canale & Swain, Kachru, Jenkins, Kumaravadivelu, Willis), com 12 textos-base, Raio-X de cada alternativa, marca-texto e lupa. Questões e alternativas sorteadas a cada rodada, simulado de 20 questões com cronômetro, trilha com mini-aulas e selos, Desafio Relâmpago com combo, Laboratório do Erro, 10 discursivas com resposta-modelo e painel com CSV. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "🌐", cor: "verde",
     conteudo: "Formação docente e concursos"
   },
   "missao-pefm-arte": {
     nivel: ["Superior"],
-    nome: "Missão PEFM-SP: Desafio FGV Arte",
+    nome: "Missão PEFM-SP: Arte",
     tema: "Concurso SEDUC-SP 2026 · PEFM Arte",
-    desc: "Game para professores de Arte estudarem as 20 questões específicas (Bloco II) do concurso SEDUC-SP (Edital 01/2026, banca FGV): 55 questões inéditas nos 5 eixos do edital (Artes Visuais, Dança, Música, Teatro e Sistema das Artes/Pedagogia), com diagramas (círculo cromático, kinesfera, palcos, ondas sonoras, partitura gráfica, Abordagem Triangular) e Autópsia do Distrator. Simulado de 20 questões com cronômetro e marcação de revisão, Ateliê com 5 selos, Laboratório Cultura do Erro, Desafio Relâmpago com combo e painel com radar e relatório CSV.",
+    desc: "Game para professores de Arte estudarem as 20 questões específicas (Bloco II) do concurso SEDUC-SP (Edital 01/2026, banca FGV): 55 questões inéditas nos 5 eixos do edital (Artes Visuais, Dança, Música, Teatro e Sistema das Artes/Pedagogia), com diagramas (círculo cromático, kinesfera, palcos, ondas sonoras, partitura gráfica, Abordagem Triangular) e Autópsia do Distrator. Simulado de 20 questões com cronômetro e marcação de revisão, Ateliê com 5 selos, Laboratório Cultura do Erro, Desafio Relâmpago com combo e painel com radar e relatório CSV. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "🎨", cor: "laranja",
     conteudo: "Formação docente e concursos"
   },
   "missao-fgv-ciencias-see-sp": {
     nivel: ["Superior"],
-    nome: "Missão FGV Ciências: Trilha SEE-SP 2026",
+    nome: "Missão Ciências: Trilha SEE-SP 2026",
     tema: "Concurso SEDUC-SP 2026 · Professor de Ciências",
-    desc: "Game completo para o concurso SEE-SP (Edital 01/2026, Professor de Ensino Fundamental e Médio – Ciências, banca FGV), agora unindo os dois games de Ciências: 193 questões inéditas estilo FGV com gabarito comentado, pegadinhas, dicas e gráficos, em 8 planetas que cobrem toda a apostila (Gestão, Metodologias e Inclusão, Bibliografia obrigatória, Matéria, Energia, Vida e Saúde, Ecologia, Terra e Universo). Visual espacial com XP, patentes, ofensiva e medalhas, Desafio Relâmpago de 60 s, Revisão Turbo com repetição espaçada, diagnóstico com alerta de foco, simulado de 30 questões em 90 min com nota de corte e relatório exportável.",
+    desc: "Game completo para o concurso SEE-SP (Edital 01/2026, Professor de Ensino Fundamental e Médio – Ciências, banca FGV), agora unindo os dois games de Ciências: 193 questões inéditas estilo FGV com gabarito comentado, pegadinhas, dicas e gráficos, em 8 planetas que cobrem toda a apostila (Gestão, Metodologias e Inclusão, Bibliografia obrigatória, Matéria, Energia, Vida e Saúde, Ecologia, Terra e Universo). Visual espacial com XP, patentes, ofensiva e medalhas, Desafio Relâmpago de 60 s, Revisão Turbo com repetição espaçada, diagnóstico com alerta de foco, simulado de 30 questões em 90 min com nota de corte e relatório exportável. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "🧪", cor: "azul",
     conteudo: "Formação docente e concursos"
   },
   "missao-pefm-lingua-portuguesa": {
     nivel: ["Superior"],
-    nome: "Missão PEFM-SP: Desafio FGV Língua Portuguesa",
+    nome: "Missão PEFM-SP: Língua Portuguesa",
     tema: "Concurso SEDUC-SP 2026 · Bloco II e discursiva",
-    desc: "Game para professores de Língua Portuguesa estudarem as 20 questões específicas e a prova discursiva do concurso SEDUC-SP (edital 01/2026, banca FGV). São 151 questões inéditas com textos-base, tirinhas e gráficos, Raio-X de cada alternativa, marca-texto e lupa, simulado de 20 questões com cronômetro, trilha por eixos com selos, Laboratório do Erro, Desafio Relâmpago, 12 propostas de discursiva com resposta-modelo e painel de desempenho com exportação CSV.",
+    desc: "Game para professores de Língua Portuguesa estudarem as 20 questões específicas e a prova discursiva do concurso SEDUC-SP (edital 01/2026, banca FGV). São 151 questões inéditas com textos-base, tirinhas e gráficos, Raio-X de cada alternativa, marca-texto e lupa, simulado de 20 questões com cronômetro, trilha por eixos com selos, Laboratório do Erro, Desafio Relâmpago, 12 propostas de discursiva com resposta-modelo e painel de desempenho com exportação CSV. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "✍️", cor: "coral",
     conteudo: "Formação docente e concursos"
   },
@@ -321,15 +329,15 @@ window.JOGOS = {
     nivel: ["Superior"],
     nome: "Missão Aprovação SEDUC-SP: Gestão de Sala de Aula",
     tema: "Concurso SEDUC-SP 2026 · Bloco I",
-    desc: "Game para professores estudarem a parte comum do concurso SEDUC-SP (edital 01/2026, banca FGV): Lemov (Aula nota 10 3.0), Willingham, Wiggins & McTighe e Weinstein. Trilha com mini-aulas e macetes, 227 questões no estilo FGV (o game prioriza as que você ainda não viu), simulado cronometrado com relatório por autor, 44 cenas para identificar a técnica e 56 flashcards.",
+    desc: "Game para professores estudarem a parte comum do concurso SEDUC-SP (edital 01/2026, banca FGV): Lemov (Aula nota 10 3.0), Willingham, Wiggins & McTighe e Weinstein. Trilha com mini-aulas e macetes, 227 questões no estilo FGV (o game prioriza as que você ainda não viu), simulado cronometrado com relatório por autor, 44 cenas para identificar a técnica e 56 flashcards. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "🎓", cor: "lilas",
     conteudo: "Formação docente e concursos"
   },
   "missao-pefm-sp-matematica": {
     nivel: ["Superior"],
-    nome: "Missão PEFM-SP: Desafio FGV Matemática",
+    nome: "Missão PEFM-SP: Matemática",
     tema: "Concurso SEDUC-SP 2026 · PEFM Matemática",
-    desc: "Game para o concurso SEDUC-SP (Edital 01/2026, PEFM – Matemática, banca FGV): 50 questões inéditas em 4 eixos do Bloco II (números, álgebra e funções, geometria e medidas, dados e combinatória), com figuras, gráficos e modelagem no estilo FGV. Simulado oficial de 20 questões com cronômetro, nota de corte e desempate, Trilha de domínio com selos, Cultura do Erro, Sprint FGV, rascunho digital, calculadora, autópsia do distrator e relatório de estudo.",
+    desc: "Game para o concurso SEDUC-SP (Edital 01/2026, PEFM – Matemática, banca FGV): 50 questões inéditas em 4 eixos do Bloco II (números, álgebra e funções, geometria e medidas, dados e combinatória), com figuras, gráficos e modelagem no estilo FGV. Simulado oficial de 20 questões com cronômetro, nota de corte e desempate, Trilha de domínio com selos, Cultura do Erro, Sprint FGV, rascunho digital, calculadora, autópsia do distrator e relatório de estudo. Material independente, sem vínculo com a banca nem com a SEDUC-SP.",
     emoji: "➗", cor: "azul",
     conteudo: "Formação docente e concursos"
   },
@@ -362,27 +370,27 @@ window.JOGOS = {
   "olitef-2026-nivel-3": {
     bncc: ["EM13MAT104", "EM13MAT203"],
     nivel: ["Ensino Médio"],
-    nome: "Caderno Digital Estudante Nível 3 · OLITEF 2026",
+    nome: "Treino para a OLITEF · Nível 3",
     tema: "Preparação para a OLITEF (Ensino Médio)",
-    desc: "Game baseado no Caderno do Estudante Nível 3 da OLITEF 2026 (\"pés no chão e cabeça nas estrelas\"): 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Pé-de-Meia, jovem aprendiz, CET, publicidade e cartão de crédito; laboratórios de plano de compra, à vista × parcelado, porcentagem e juros simples × compostos; mini-jogo Renda Fixa ou Variável. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    desc: "Game baseado no Caderno do Estudante Nível 3 da OLITEF 2026 (\"pés no chão e cabeça nas estrelas\"): 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Pé-de-Meia, jovem aprendiz, CET, publicidade e cartão de crédito; laboratórios de plano de compra, à vista × parcelado, porcentagem e juros simples × compostos; mini-jogo Renda Fixa ou Variável. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova. Material independente, sem vínculo com a organização da olimpíada.",
     emoji: "🌠", cor: "azul",
     conteudo: "Educação Financeira"
   },
   "olitef-2026-nivel-2": {
     bncc: ["EF08MA04", "EF09MA05"],
     nivel: ["Fundamental 2"],
-    nome: "Caderno Digital Estudante Nível 2 · OLITEF 2026",
+    nome: "Treino para a OLITEF · Nível 2",
     tema: "Preparação para a OLITEF (8º e 9º anos)",
-    desc: "Game baseado no Caderno do Estudante Nível 2 da OLITEF 2026, com os conselhos da Vó Sabina: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Laboratórios de plano de compra, porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    desc: "Game baseado no Caderno do Estudante Nível 2 da OLITEF 2026, com os conselhos da Vó Sabina: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável). Laboratórios de plano de compra, porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova. Material independente, sem vínculo com a organização da olimpíada.",
     emoji: "🎮", cor: "lilas",
     conteudo: "Educação Financeira"
   },
   "olitef-2026-nivel-1": {
     bncc: ["EF06MA13", "EF07MA02"],
     nivel: ["Fundamental 2"],
-    nome: "Caderno Digital Estudante Nível 1 · OLITEF 2026",
+    nome: "Treino para a OLITEF · Nível 1",
     tema: "Preparação para a OLITEF (6º e 7º anos)",
-    desc: "Mapa do tesouro baseado no Caderno do Estudante Nível 1 da OLITEF 2026: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável) com pistas, laboratórios de porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, o Baú Final: simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova.",
+    desc: "Mapa do tesouro baseado no Caderno do Estudante Nível 1 da OLITEF 2026: 4 fases (Ganhar, Gastar e Guardar, Dívidas, Investir) e 3 missões (Educação Financeira Básica, Renda Fixa, Renda Variável) com pistas, laboratórios de porcentagem e juros simples × compostos, mini-jogo Renda Fixa ou Variável, moedas, estrelas e combo. No fim, o Baú Final: simulado de 20 questões com 5 alternativas, do fácil ao difícil, como na prova. Material independente, sem vínculo com a organização da olimpíada.",
     emoji: "🧰", cor: "amarelo",
     conteudo: "Educação Financeira"
   },
@@ -578,7 +586,7 @@ window.JOGOS = {
   "uno-potenciacao": {
     bncc: ["EF08MA01"],
     nivel: ["Fundamental 2", "Ensino Médio"],
-    nome: "UNO da Potenciação",
+    nome: "Última Carta: Potências",
     tema: "Potências",
     desc: "Jogo de cartas contra o Prof. Robô ou com um colega: jogue pela cor ou pelo valor, como 2⁴ sobre 16. Colocar a potência sobre o seu resultado vale o dobro. Tem dicas e tabela de consulta.",
     emoji: "🃏", cor: "coral",
@@ -587,18 +595,18 @@ window.JOGOS = {
   "uno-radiciacao": {
     bncc: ["EF08MA02"],
     nivel: ["Fundamental 2", "Ensino Médio"],
-    nome: "UNO da Radiciação",
+    nome: "Última Carta: Raízes",
     tema: "Raízes",
-    desc: "UNO contra o Prof. Robô com perguntas relâmpago de raízes.",
+    desc: "Jogo de cartas contra o Prof. Robô ou com um colega: jogue pela cor ou pelo valor, como √49 sobre 7. Colocar a raiz sobre o seu resultado vale o dobro. Tem perguntas relâmpago, dicas e tabela de consulta.",
     emoji: "🃏", cor: "verde",
     conteudo: "Números e operações"
   },
   "uno-fracoes-decimais": {
     bncc: ["EF06MA08"],
     nivel: ["Fundamental 1", "Fundamental 2"],
-    nome: "UNO de Frações e Decimais",
+    nome: "Última Carta: Frações e Decimais",
     tema: "Frações",
-    desc: "UNO contra o Prof. Robô: transforme frações em decimais.",
+    desc: "Jogo de cartas contra o Prof. Robô ou com um colega: jogue pela cor ou pelo valor, como ½ sobre 0,5. Colocar a fração sobre o seu decimal vale o dobro. Tem dicas e tabela de consulta.",
     emoji: "🃏", cor: "laranja",
     conteudo: "Números e operações"
   },
@@ -1428,4 +1436,112 @@ window.JOGOS = {
     emoji: "🧩", cor: "azul",
     conteudo: "Números e operações"
   },
+};
+/* Itens parecidos aparecem em UM cartão só; o professor escolhe dentro dele. Os ids continuam valendo (tarefas e links antigos). */
+window.GRUPOS = {
+ "jogo-da-memoria": {
+  "nome": "Jogo da Memória da Matemática",
+  "tema": "7 conteúdos para escolher",
+  "desc": "Encontre os pares e revise o conteúdo que você escolher: áreas, equações do 1º grau, frações equivalentes, fração com decimal e porcentagem, horas, potências ou raízes.",
+  "emoji": "🧠",
+  "cor": "lilas",
+  "conteudo": "Números e operações",
+  "itens": [
+   "memoria-horas",
+   "memoria-fracoes-equivalentes",
+   "memoria-fracao-decimal-porcentagem",
+   "memoria-potencia-valor",
+   "memoria-raiz-valor",
+   "memoria-equacao-solucao",
+   "memoria-areas"
+  ],
+  "capa": "memoria-horas"
+ },
+ "ultima-carta": {
+  "nome": "Última Carta",
+  "tema": "3 baralhos: frações, potências e raízes",
+  "desc": "Jogo de cartas contra o Prof. Robô ou com um colega. Jogue pela cor ou pelo valor e fique sem cartas primeiro. Escolha o baralho: frações e decimais, potências ou raízes.",
+  "emoji": "🃏",
+  "cor": "coral",
+  "conteudo": "Números e operações",
+  "itens": [
+   "uno-fracoes-decimais",
+   "uno-potenciacao",
+   "uno-radiciacao"
+  ],
+  "capa": "uno-potenciacao"
+ },
+ "trilha-jornada-financeira": {
+  "nome": "Jornada Financeira",
+  "tema": "3 partes ou o jogo completo",
+  "desc": "Metas, inflação, investimentos e juros compostos em uma jornada com fases. Atribua uma parte por aula, cada uma com a sua nota, ou use o jogo completo.",
+  "emoji": "🚀",
+  "cor": "amarelo",
+  "conteudo": "Educação Financeira",
+  "itens": [
+   "jornada-financeira-parte-1",
+   "jornada-financeira-parte-2",
+   "jornada-financeira-parte-3",
+   "jornada-financeira"
+  ],
+  "capa": "jornada-financeira"
+ },
+ "trilha-cidadao-consciente": {
+  "nome": "Missão Cidadão Consciente",
+  "tema": "3 partes ou o jogo completo",
+  "desc": "Golpes, CET, dados pessoais, consumo e apostas: decisões do dia a dia com ética e segurança. Atribua uma parte por aula, cada uma com a sua nota, ou use o jogo completo.",
+  "emoji": "🛡️",
+  "cor": "verde",
+  "conteudo": "Educação Financeira",
+  "itens": [
+   "missao-cidadao-consciente-parte-1",
+   "missao-cidadao-consciente-parte-2",
+   "missao-cidadao-consciente-parte-3",
+   "missao-cidadao-consciente"
+  ],
+  "capa": "missao-cidadao-consciente"
+ },
+ "treino-olitef": {
+  "nome": "Treino para a OLITEF",
+  "tema": "Níveis 1, 2 e 3",
+  "desc": "Preparação para a olimpíada de educação financeira: fases com pistas e laboratórios e, no fim, um simulado de 20 questões. Escolha o nível da sua turma. Material independente, sem vínculo com a organização da olimpíada.",
+  "emoji": "🗺️",
+  "cor": "azul",
+  "conteudo": "Educação Financeira",
+  "itens": [
+   "olitef-2026-nivel-1",
+   "olitef-2026-nivel-2",
+   "olitef-2026-nivel-3"
+  ],
+  "capa": "olitef-2026-nivel-1"
+ },
+ "laboratorio-de-saude": {
+  "nome": "Laboratório de Saúde",
+  "tema": "IMC, proteína e hidratação",
+  "desc": "Três simuladores que ligam contas simples à saúde e à Educação Física. Escolha entre IMC, proteína diária e hidratação.",
+  "emoji": "🍎",
+  "cor": "coral",
+  "conteudo": "Saúde e bem-estar",
+  "tipo": "simulador",
+  "itens": [
+   "calculadora-imc",
+   "calculo-proteina",
+   "calculo-agua"
+  ],
+  "capa": "calculadora-imc"
+ },
+ "qr-code": {
+  "nome": "QR Code: criar e ler",
+  "tema": "Ferramenta do professor",
+  "desc": "Crie um QR Code com link ou texto para os alunos ou leia um código pela câmera.",
+  "emoji": "🔳",
+  "cor": "azul",
+  "conteudo": "Gerar materiais",
+  "tipo": "ferramenta",
+  "itens": [
+   "gerador-qrcode",
+   "leitor-qrcode"
+  ],
+  "capa": "leitor-qrcode"
+ }
 };

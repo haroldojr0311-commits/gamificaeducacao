@@ -67,3 +67,11 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
   O `index.html` (função `prepararLivro`) embute esse arquivo sozinho em todo item com id `livro-...`. Livro novo não precisa de nada a mais,
   desde que use o mesmo leitor (precisa ter `function largura(){`, `desenhar()`, `ir()`, `atual`, `#palco`, `#folha`, `#cv`, `#barra`).
 - As partes das páginas seguem `livro-mnN-XX` (N de 1 a 99; 4 = Cálculo, 5 = Da Média à Decisão, 10 = Da Média ao Cuidado, 11 = Dez Dedos, Mil Ideias, 12 = A Peça que Faltava, 13 = No Limite do Lucro, 14 = A Curva que Sustenta, 15 = Antes de Ligar a Tela, 16 = A Primeira Carteira, 17 = Papelão, Barbante e Pi; próximo livro: 18). Ao mudar o `livro-leitor.js`, aumente o `?v=` em `prepararLivro`.
+
+## Grupos, livros, trilhas e Crie o Seu (31/12/2026)
+- `window.GRUPOS` (fim de `turma/jogos.js`): itens parecidos em UM cartão (memória, Última Carta, Jornada, Cidadão, OLITEF, Saúde, QR Code). Os ids dos itens continuam em `JOGOS` e nas tarefas; nunca apagar. Capa do grupo: `capturas/<grupo>.webp`.
+- Livros usam `tipo: "livro"` (aba própria) e não entram no total de atividades.
+- `turma/trilhas.js`: sequências por ano e bimestre; alimenta a aba "Comece aqui" e `comece-aqui.html`. Trocar o `?v=` junto com o do jogos.js.
+- `crie-o-seu`: as perguntas vão em `atividades.perguntas` (jsonb) e o aluno recebe pela função `perguntas_da_atividade(codigo)`. `turma/jogar.html` injeta em `window.__QUIZ_TAREFA`.
+- Relatório por habilidade: `habilidadesDaTurma` no `index.html`; usa o campo `bncc` de cada item, por isso mantenha os códigos em dia.
+- Nomes: não usar marcas de terceiros (UNO, OLITEF como título, FGV) em itens novos.

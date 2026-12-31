@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="icone-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2b53">
-<meta name="description" content="159 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
+<meta name="description" content="124 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gamifica Educação">
 <meta property="og:title" content="Gamifica Educação: jogos e ferramentas para sala de aula">
-<meta property="og:description" content="159 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
+<meta property="og:description" content="124 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
 <meta property="og:url" content="https://gamificaeducacao.com.br/">
 <meta property="og:image" content="https://gamificaeducacao.com.br/capa.png?v=4">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gamifica Educação: jogos e ferramentas para sala de aula">
-<meta name="twitter:description" content="159 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
+<meta name="twitter:description" content="124 jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico, com ranking, pódio e tabelas para imprimir. Para professores e alunos.">
 <meta name="twitter:image" content="https://gamificaeducacao.com.br/capa.png?v=4">
 <link rel="canonical" href="https://gamificaeducacao.com.br/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gamificaeducacao.com.br/#site", "name": "Gamifica Educação", "url": "https://gamificaeducacao.com.br/", "inLanguage": "pt-BR", "description": "Jogos, simuladores e ferramentas educacionais para aprender de um jeito lúdico."}, {"@type": "Organization", "@id": "https://gamificaeducacao.com.br/#org", "name": "Gamifica Educação", "url": "https://gamificaeducacao.com.br/", "logo": "https://gamificaeducacao.com.br/icone-512.png", "founder": {"@type": "Person", "name": "Prof. Dr. Haroldo Aleixo de Lima Junior"}}]}</script>
@@ -419,6 +419,10 @@ try{ var k = Object.keys(localStorage); if(/[?&](convite|pagamento|jogo)=/.test(
   .aviso-saida{background:#fff4d6;border:2px solid #f0c75e;color:#6b4a00;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:14px}
 
   /* Player do jogo */
+  .escolha-grupo{position:fixed;inset:0;z-index:45;background:rgba(15,23,42,.62);overflow:auto;padding:20px 12px}
+  .escolha-grupo .card{max-width:960px;margin:0 auto}
+  .opcoes-grupo{align-self:flex-start;font-weight:800;font-size:.9rem;color:var(--azul)}
+  .passo-trilha{display:flex;flex-direction:column;gap:6px}.passo-trilha>b{font-family:var(--f-display)}.passo-trilha .cartao-jogo{flex:1}
   .player{position:fixed;inset:0;z-index:50;background:#0b1430;display:flex;flex-direction:column}
   .player-barra{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--hero-bg);color:#fff;padding-top:max(8px,env(safe-area-inset-top))}
   .player-barra h2{font-size:1.05rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -612,13 +616,14 @@ try{ var k = Object.keys(localStorage); if(/[?&](convite|pagamento|jogo)=/.test(
   <div id="usuario"></div>
 </div></header>
 <nav class="abas" id="abas" hidden></nav>
-<main id="app"><!--apresentacao--><div class="lp lp-pre"><section class="lp-hero" aria-label="Apresentação"><div class="lp-esq"><span class="lp-pill">🎓 Feito por professor, para a sala de aula</span><h2>Jogos e simuladores para a turma aprender de forma <em>lúdica</em></h2><p>159 atividades prontas para a sua aula. A turma joga pelo celular, por um link, e as notas já chegam prontas para você, sem corrigir nada à mão.</p><div class="lp-cta"><button type="button" class="grande">⏱️ Experimentar grátis · 10 min</button><button type="button" class="sec">💳 Assinar por R$ 14,90 ao mês</button><a href="catalogo/" class="sec">📚 Ver o catálogo</a></div><ul class="lp-chips"><li>✔ Sem instalar nada</li><li>✔ Celular, tablet e computador</li><li>✔ Habilidades da BNCC indicadas</li></ul><p class="lp-micro"><b>Menos de R$ 0,34 por dia no plano anual</b> · Pix ou cartão · 7 dias para desistir</p></div><div class="lp-telas"><a href="catalogo/cruza-contas.html"><img src="capturas/cruza-contas.webp" alt="Tela do jogo Cruza-Contas: o Mural de Azulejos" width="640" height="400"></a><a href="catalogo/missao-bhaskara.html"><img src="capturas/missao-bhaskara.webp" alt="Tela do jogo Missão Bhaskara: os 3 cofres" width="640" height="400"></a><a href="catalogo/corrida-taxi-funcao-afim.html"><img src="capturas/corrida-taxi-funcao-afim.webp" alt="Tela do jogo Corrida de Táxi: Função Afim" width="640" height="400"></a><a href="catalogo/brasil-em-blocos.html"><img src="capturas/brasil-em-blocos.webp" alt="Tela do jogo Brasil em Blocos" width="640" height="400"></a><a href="catalogo/balanca-quimica.html"><img src="capturas/balanca-quimica.webp" alt="Tela do jogo Balança Química" width="640" height="400"></a><a href="catalogo/my-day-in-english.html"><img src="capturas/my-day-in-english.webp" alt="Tela do jogo My Day in English" width="640" height="400"></a><p>✨ Últimos lançamentos: clique para conhecer cada um</p></div></section></div><!--/apresentacao--><div class="card pre-texto"><h2 style="margin:0 0 8px">Jogos, simuladores e ferramentas para a sala de aula</h2><p style="margin:0 0 10px">O Gamifica Educação reúne 159 jogos, simuladores e ferramentas educacionais para professores do Fundamental 1, do Fundamental 2, do Ensino Médio e do Superior. Funciona no navegador do computador, do tablet e do celular, com ranking, pódio, tarefas com nota para a turma e tabelas para imprimir.</p><p style="margin:0"><a href="catalogo/">Ver o catálogo completo</a> · <a href="como-funciona.html">Como funciona</a> · <a href="dicas/">Dicas para professores</a> · <span aria-live="polite">Carregando o portal…</span></p></div></main>
-<footer>Desenvolvido por <i>Prof. Dr. Haroldo Aleixo de Lima Junior</i><br><span class="links-rodape"><a href="catalogo/">Catálogo (<span id="totalApps">159</span> aplicações)</a> · <a href="mural/">Mural Eletrônico</a> · <a href="novidades.html">Novidades</a> · <a href="como-funciona.html">Como funciona</a> · <a href="sobre.html">Sobre</a> · <a href="dicas/">Dicas para professores</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></span></footer>
+<main id="app"><!--apresentacao--><div class="lp lp-pre"><section class="lp-hero" aria-label="Apresentação"><div class="lp-esq"><span class="lp-pill">🎓 Feito por professor, para a sala de aula</span><h2>Jogos e simuladores para a turma aprender de forma <em>lúdica</em></h2><p>124 atividades prontas para a sua aula. A turma joga pelo celular, por um link, e as notas já chegam prontas para você, sem corrigir nada à mão.</p><div class="lp-cta"><button type="button" class="grande">⏱️ Experimentar grátis · 10 min</button><button type="button" class="sec">💳 Assinar por R$ 14,90 ao mês</button><a href="catalogo/" class="sec">📚 Ver o catálogo</a></div><ul class="lp-chips"><li>✔ Sem instalar nada</li><li>✔ Celular, tablet e computador</li><li>✔ Habilidades da BNCC indicadas</li></ul><p class="lp-micro"><b>Menos de R$ 0,34 por dia no plano anual</b> · Pix ou cartão · 7 dias para desistir</p></div><div class="lp-telas"><a href="catalogo/crie-o-seu.html"><img src="capturas/crie-o-seu.webp" alt="Tela do jogo Crie o Seu: jogos com as suas perguntas" width="640" height="400"></a><a href="catalogo/cruza-contas.html"><img src="capturas/cruza-contas.webp" alt="Tela do jogo Cruza-Contas: o Mural de Azulejos" width="640" height="400"></a><a href="catalogo/missao-bhaskara.html"><img src="capturas/missao-bhaskara.webp" alt="Tela do jogo Missão Bhaskara: os 3 cofres" width="640" height="400"></a><a href="catalogo/corrida-taxi-funcao-afim.html"><img src="capturas/corrida-taxi-funcao-afim.webp" alt="Tela do jogo Corrida de Táxi: Função Afim" width="640" height="400"></a><a href="catalogo/brasil-em-blocos.html"><img src="capturas/brasil-em-blocos.webp" alt="Tela do jogo Brasil em Blocos" width="640" height="400"></a><a href="catalogo/balanca-quimica.html"><img src="capturas/balanca-quimica.webp" alt="Tela do jogo Balança Química" width="640" height="400"></a><p>✨ Últimos lançamentos: clique para conhecer cada um</p></div></section></div><!--/apresentacao--><div class="card pre-texto"><h2 style="margin:0 0 8px">Jogos, simuladores e ferramentas para a sala de aula</h2><p style="margin:0 0 10px">O Gamifica Educação reúne 124 jogos, simuladores e ferramentas educacionais para professores do Fundamental 1, do Fundamental 2, do Ensino Médio e do Superior. Funciona no navegador do computador, do tablet e do celular, com ranking, pódio, tarefas com nota para a turma e tabelas para imprimir.</p><p style="margin:0"><a href="catalogo/">Ver o catálogo completo</a> · <a href="como-funciona.html">Como funciona</a> · <a href="dicas/">Dicas para professores</a> · <span aria-live="polite">Carregando o portal…</span></p></div></main>
+<footer>Desenvolvido por <i>Prof. Dr. Haroldo Aleixo de Lima Junior</i><br><span class="links-rodape"><a href="catalogo/">Catálogo (<span id="totalApps">124</span> aplicações)</a> · <a href="mural/">Mural Eletrônico</a> · <a href="novidades.html">Novidades</a> · <a href="como-funciona.html">Como funciona</a> · <a href="sobre.html">Sobre</a> · <a href="dicas/">Dicas para professores</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></span></footer>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="turma/supabase-config.js"></script>
-<script src="turma/jogos.js?v=20261231001754"></script>
+<script src="turma/jogos.js?v=20261231103301"></script>
+<script src="turma/trilhas.js?v=20261231103301"></script>
 <script src="turma/qr.js"></script>
 <script src="turma/resultado-jogo.js?v=20261208074326"></script>
 <script>ResultadoJogo.protegerPagina();</script>
@@ -646,6 +651,16 @@ var aba = 'jogos';
 var vigia = null;
 var cadTurmas = null, atividades = [], contagem = {}, turmasAtiv = {}, filtroTurma = '', abertaId = null, modo = 'melhor', resultadosBrutos = [], progressoBruto = [], tvAberta = null;
 var jogoEscolhido = null;
+/* "Crie o Seu": perguntas do professor que vão junto com a tarefa */
+var QUIZ_ID = 'crie-o-seu', quizPronto = null;
+window.addEventListener('message', function(ev){
+  var q = ev.data && ev.data.gmAtribuirQuiz, f = document.querySelector('#player iframe');
+  if(!q || ev.origin !== location.origin || !f || ev.source !== f.contentWindow || !Array.isArray(q.perguntas)) return;
+  if(visitante || !sessao){ avisoRapido('Para atribuir à turma, entre com o login do Plano Pró.', true); return; }
+  quizPronto = q; jogoEscolhido = QUIZ_ID; fecharPlayer(); aba = 'atribuir';
+  history.replaceState(null, '', '#atribuir'); desenharAbas(); desenharAtribuir();
+  setTimeout(function(){ var p2 = document.getElementById('atr-passo2'); if(p2) p2.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+});
 var atrFiltro = {busca:'', tipo:'todos', nivel:'todos', cont:'todos'};
 var contas = [], buscaContas = '';
 
@@ -779,7 +794,7 @@ function avisoRapido(texto, erro){
   setTimeout(function(){ t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function(){ t.remove(); }, 450); }, 3500);
 }
 function msg(tipo, texto){ return el('div', {class:'msg ' + tipo, role:'alert'}, texto); }
-function corDe(id){ var j = window.JOGOS[id]; return '--n:var(--n-' + ((j && j.cor) || 'amarelo') + ')'; }
+function corDe(id){ var j = ficha(id); return '--n:var(--n-' + ((j && j.cor) || 'amarelo') + ')'; }
 function baixar(blob, nome){
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = nome;
@@ -1312,7 +1327,7 @@ function entrarNoSite(){
     botaoMeuAcesso(),
     el('button', {class:'sec peq', onclick: sair}, 'Sair')].filter(function(x){ return x; }));
   var h = (location.hash || '').replace('#', '');
-  if(h === 'turmas' || h === 'cadastro' || h === 'jogos' || h === 'simuladores' || h === 'ferramentas' || (h === 'admin' && perfil.papel === 'admin')) aba = h;
+  if(h === 'turmas' || h === 'cadastro' || h === 'jogos' || h === 'simuladores' || h === 'ferramentas' || h === 'livros' || h === 'trilhas' || (h === 'admin' && perfil.papel === 'admin')) aba = h;
   else if(h === 'atribuir') aba = 'atribuir'; /* ainda aceita via botão dos cards */
   iniciarVigia();
   desenharAbas(); mostrarAba();
@@ -1402,15 +1417,17 @@ function desenharLogin(aviso){
 }
 
 /* ---------- apresentação do site (tela inicial sem login) ---------- */
-var CAPTURAS = {'livro-papelao-barbante-e-pi':1, 'cruza-contas':1, 'livro-a-primeira-carteira':1, 'livro-antes-de-ligar-a-tela':1, 'livro-a-curva-que-sustenta':1, 'livro-no-limite-do-lucro':1, 'livro-a-peca-que-faltava':1, 'livro-dez-dedos-mil-ideias':1, 'livro-da-media-ao-cuidado':1, 'livro-da-media-a-decisao':1, 'livro-calculo-da-teoria-a-pratica':1, 'livro-matematica-em-niveis-9':1, 'livro-matematica-em-niveis-8':1, 'livro-matematica-em-niveis-7':1, 'livro-matematica-em-niveis-6':1, 'livro-matematica-em-niveis-1':1, 'livro-matematica-em-niveis-2':1, 'missao-bhaskara':1, 'corrida-taxi-funcao-afim':1, 'brasil-em-blocos':1, 'balanca-quimica':1, 'my-day-in-english':1, 'redacao-em-apuros':1, 'central-encontros-mmc-mdc':1, 'escala-terremotos-logaritmo':1, 'painel-matrizes':1, 'gerador-listas':1, 'doces-da-tabuada':1, 'leitor-qrcode':1, 'missao-pefm-lingua-inglesa':1, 'calculadora-cientifica':1, 'desafio-provao-paulista-2026':1, 'math-runner':1, 'olitef-2026-nivel-3':1, 'olitef-2026-nivel-2':1, 'olitef-2026-nivel-1':1, 'laboratorio-medidas':1, 'sistemas-lineares':1, 'elevador-inteiros':1, 'investcity':1, 'tangram-3d':1, 'missao-pefm-arte':1, 'detetive-da-parabola':1, 'ilha-tesouros-matematicos':1, 'sete-leis-fundamentais':1, 'missao-fgv-ciencias-see-sp':1, 'encaixe-dos-angulos':1, 'missao-pefm-lingua-portuguesa':1,'missao-pefm-sp-matematica':1, 'missao-aprovacao-seduc-sp':1, 'jornada-financeira-parte-1':1, 'jornada-financeira-parte-2':1, 'jornada-financeira-parte-3':1, 'missao-cidadao-consciente-parte-1':1, 'missao-cidadao-consciente-parte-2':1, 'missao-cidadao-consciente-parte-3':1, 'missao-cidadao-consciente':1, 'jornada-financeira':1, 'missao-moda-media-mediana':1, 'corpo-humano-interativo':1, 'show-da-matematica':1, 'simulador-pitagoras-trigonometria':1, 'tabuada-turbo':1, 'invasao-alienigena':1, 'fracoes-visuais':1, 'jogo-hanoi':1, 'sistema-solar-3d':1, 'integral-na-gestao':1, 'operacao-blindagem-wald':1, 'armadilha-cartao':1, 'aventura-do-pi':1, 'balanca-equacoes':1, 'batalha-naval':1, 'bingo':1, 'bioar-biologia-ar':1, 'caca-palavras':1, 'calculadora-grafica':1, 'calculadora-imc':1, 'calculadora-notas':1, 'calculo-agua':1, 'calculo-proteina':1, 'campeonato-tarefas':1, 'cartesiano-desenhos':1, 'caso-1889-mesa-historiador':1, 'cidade-das-formas-explorador-3d':1, 'cofre-combinacoes':1, 'compasso-que-fecha':1, 'construtor-de-volumes':1, 'controle-universal':1, 'corrida-dezenas':1, 'cronometro':1, 'derivada-integral':1, 'domino-equivalencias':1, 'dossie-geometrico':1, 'enquete-ao-vivo':1, 'escada-progressoes':1, 'estatistica-agrupados':1, 'fazenda-contagem':1, 'fichas-tabuada':1, 'financiamento-sac-price':1, 'forca-financeira':1, 'gamifica-cards':1, 'geoar-solidos-ar':1, 'geometria-espacial-3d':1, 'geoplano':1, 'gerador-qrcode':1, 'gerador-sudoku':1, 'integral-em-passos':1, 'jogo-dama':1, 'jogo-xadrez':1, 'laboratorio-de-exponenciais':1, 'laboratorio-de-funcoes':1, 'laboratorio-probabilidade':1, 'leitor-gabaritos':1, 'ligar-classificar':1, 'linha-do-tempo-3d':1, 'lojinha-troco':1, 'lousa-geometria':1, 'mapa-da-sala':1, 'material-dourado':1, 'memoria-areas':1, 'memoria-equacao-solucao':1, 'memoria-fracao-decimal-porcentagem':1, 'memoria-fracoes-equivalentes':1, 'memoria-horas':1, 'memoria-potencia-valor':1, 'memoria-raiz-valor':1, 'mercadinho-3d-pro':1, 'missao-educatec':1, 'missao-trigonometria':1, 'montador-de-provas':1, 'monte-desenho':1, 'mural-eletronico':1, 'orcamento-em-familia':1, 'pitagoras-agua-3d':1, 'planificacao-solidos':1, 'potencia-raiz-turbo':1, 'projeto-omega':1, 'quebra-cabeca-soma':1, 'quiz-ao-vivo':1, 'quiz-halloween':1, 'relogio-horas':1, 'roda-gigante':1, 'roleta':1, 'rota-neon':1, 'semelhanca-piramide-3d':1, 'show-da-proporcao':1, 'simulador-optica':1, 'simulador-vetores':1, 'sorteador':1, 'supermercado-inteligente':1, 'tesouro-das-integrais':1, 'tradutor-libras':1, 'uno-fracoes-decimais':1, 'uno-potenciacao':1, 'uno-radiciacao':1, 'urna-eletronica':1, 'livro-matematica-em-niveis-3':1};   /* itens com imagem em capturas/<id>.webp */
-function capDe(id){ var j = window.JOGOS[id]; return CAPTURAS[id] ? el('img', {class:'cap', src:'capturas/' + id + '.webp', alt:'Tela de ' + (j ? j.nome : 'atividade'), loading:'lazy'}) : null; }
+var CAPTURAS = {'crie-o-seu':1, 'livro-papelao-barbante-e-pi':1, 'cruza-contas':1, 'livro-a-primeira-carteira':1, 'livro-antes-de-ligar-a-tela':1, 'livro-a-curva-que-sustenta':1, 'livro-no-limite-do-lucro':1, 'livro-a-peca-que-faltava':1, 'livro-dez-dedos-mil-ideias':1, 'livro-da-media-ao-cuidado':1, 'livro-da-media-a-decisao':1, 'livro-calculo-da-teoria-a-pratica':1, 'livro-matematica-em-niveis-9':1, 'livro-matematica-em-niveis-8':1, 'livro-matematica-em-niveis-7':1, 'livro-matematica-em-niveis-6':1, 'livro-matematica-em-niveis-1':1, 'livro-matematica-em-niveis-2':1, 'missao-bhaskara':1, 'corrida-taxi-funcao-afim':1, 'brasil-em-blocos':1, 'balanca-quimica':1, 'my-day-in-english':1, 'redacao-em-apuros':1, 'central-encontros-mmc-mdc':1, 'escala-terremotos-logaritmo':1, 'painel-matrizes':1, 'gerador-listas':1, 'doces-da-tabuada':1, 'leitor-qrcode':1, 'missao-pefm-lingua-inglesa':1, 'calculadora-cientifica':1, 'desafio-provao-paulista-2026':1, 'math-runner':1, 'olitef-2026-nivel-3':1, 'olitef-2026-nivel-2':1, 'olitef-2026-nivel-1':1, 'laboratorio-medidas':1, 'sistemas-lineares':1, 'elevador-inteiros':1, 'investcity':1, 'tangram-3d':1, 'missao-pefm-arte':1, 'detetive-da-parabola':1, 'ilha-tesouros-matematicos':1, 'sete-leis-fundamentais':1, 'missao-fgv-ciencias-see-sp':1, 'encaixe-dos-angulos':1, 'missao-pefm-lingua-portuguesa':1,'missao-pefm-sp-matematica':1, 'missao-aprovacao-seduc-sp':1, 'jornada-financeira-parte-1':1, 'jornada-financeira-parte-2':1, 'jornada-financeira-parte-3':1, 'missao-cidadao-consciente-parte-1':1, 'missao-cidadao-consciente-parte-2':1, 'missao-cidadao-consciente-parte-3':1, 'missao-cidadao-consciente':1, 'jornada-financeira':1, 'missao-moda-media-mediana':1, 'corpo-humano-interativo':1, 'show-da-matematica':1, 'simulador-pitagoras-trigonometria':1, 'tabuada-turbo':1, 'invasao-alienigena':1, 'fracoes-visuais':1, 'jogo-hanoi':1, 'sistema-solar-3d':1, 'integral-na-gestao':1, 'operacao-blindagem-wald':1, 'armadilha-cartao':1, 'aventura-do-pi':1, 'balanca-equacoes':1, 'batalha-naval':1, 'bingo':1, 'bioar-biologia-ar':1, 'caca-palavras':1, 'calculadora-grafica':1, 'calculadora-imc':1, 'calculadora-notas':1, 'calculo-agua':1, 'calculo-proteina':1, 'campeonato-tarefas':1, 'cartesiano-desenhos':1, 'caso-1889-mesa-historiador':1, 'cidade-das-formas-explorador-3d':1, 'cofre-combinacoes':1, 'compasso-que-fecha':1, 'construtor-de-volumes':1, 'controle-universal':1, 'corrida-dezenas':1, 'cronometro':1, 'derivada-integral':1, 'domino-equivalencias':1, 'dossie-geometrico':1, 'enquete-ao-vivo':1, 'escada-progressoes':1, 'estatistica-agrupados':1, 'fazenda-contagem':1, 'fichas-tabuada':1, 'financiamento-sac-price':1, 'forca-financeira':1, 'gamifica-cards':1, 'geoar-solidos-ar':1, 'geometria-espacial-3d':1, 'geoplano':1, 'gerador-qrcode':1, 'gerador-sudoku':1, 'integral-em-passos':1, 'jogo-dama':1, 'jogo-xadrez':1, 'laboratorio-de-exponenciais':1, 'laboratorio-de-funcoes':1, 'laboratorio-probabilidade':1, 'leitor-gabaritos':1, 'ligar-classificar':1, 'linha-do-tempo-3d':1, 'lojinha-troco':1, 'lousa-geometria':1, 'mapa-da-sala':1, 'material-dourado':1, 'memoria-areas':1, 'memoria-equacao-solucao':1, 'memoria-fracao-decimal-porcentagem':1, 'memoria-fracoes-equivalentes':1, 'memoria-horas':1, 'memoria-potencia-valor':1, 'memoria-raiz-valor':1, 'mercadinho-3d-pro':1, 'missao-educatec':1, 'missao-trigonometria':1, 'montador-de-provas':1, 'monte-desenho':1, 'mural-eletronico':1, 'orcamento-em-familia':1, 'pitagoras-agua-3d':1, 'planificacao-solidos':1, 'potencia-raiz-turbo':1, 'projeto-omega':1, 'quebra-cabeca-soma':1, 'quiz-ao-vivo':1, 'quiz-halloween':1, 'relogio-horas':1, 'roda-gigante':1, 'roleta':1, 'rota-neon':1, 'semelhanca-piramide-3d':1, 'show-da-proporcao':1, 'simulador-optica':1, 'simulador-vetores':1, 'sorteador':1, 'supermercado-inteligente':1, 'tesouro-das-integrais':1, 'tradutor-libras':1, 'uno-fracoes-decimais':1, 'uno-potenciacao':1, 'uno-radiciacao':1, 'urna-eletronica':1, 'livro-matematica-em-niveis-3':1};   /* itens com imagem em capturas/<id>.webp */
+function capDe(id){ var j = ficha(id); return CAPTURAS[id] || (window.GRUPOS || {})[id] ? el('img', {class:'cap', src:'capturas/' + id + '.webp', alt:'Tela de ' + (j ? j.nome : 'atividade'), loading:'lazy'}) : null; }
 function montarApresentacao(cartaoLogin, retorno, direto){
-  var ids = idsJogos().filter(function(k){ return k !== 'demo-porcentagem'; });
+  var todosIds = agrupar(idsJogos().filter(function(k){ return k !== 'demo-porcentagem'; }));
+  var totalLivros = todosIds.filter(function(id){ return tipoDe(id) === 'livro'; }).length;
+  var ids = todosIds.filter(function(id){ return tipoDe(id) !== 'livro'; });
   var tipos = {jogo:0, simulador:0, ferramenta:0};
   ids.forEach(function(id){ var t = tipoDe(id); tipos[t] = (tipos[t] || 0) + 1; });
   var destaque = ['corpo-humano-interativo','roda-gigante','projeto-omega','investcity','sistema-solar-3d','jogo-xadrez','linha-do-tempo-3d','aventura-do-pi']
     .filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
-  if(destaque.length < 8) ids.forEach(function(id){ if(destaque.length < 8 && destaque.indexOf(id) < 0 && tipoDe(id) === 'jogo') destaque.push(id); });
+  if(destaque.length < 8) ids.forEach(function(id){ if(destaque.length < 8 && destaque.indexOf(id) < 0 && window.JOGOS[id] && tipoDe(id) === 'jogo') destaque.push(id); });
   function num(n, rot){ return el('div', {}, el('b', {}, String(n)), el('span', {}, rot)); }
   function faq(p, r){ return el('details', {}, el('summary', {}, p), el('p', {}, r)); }
 
@@ -1427,7 +1444,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
         el('li', {}, '✔ Sem instalar nada'), el('li', {}, '✔ Celular, tablet e computador'), el('li', {}, '✔ Habilidades da BNCC indicadas')),
       el('p', {class:'lp-micro'}, el('b', {}, 'Menos de R$ 0,34 por dia no plano anual'), ' · Pix ou cartão · 7 dias para desistir')),
     direto ? el('div', {class:'lp-login'}, cartaoLogin)
-      : el('div', {class:'lp-telas'}, Object.keys(CAPTURAS).filter(function(id){ return window.JOGOS[id] && !OCULTOS[id] && tipoDe(id) !== 'ferramenta' && window.JOGOS[id].conteudo !== 'Formação docente e concursos'; }).slice(0, 6).map(function(id){
+      : el('div', {class:'lp-telas'}, Object.keys(CAPTURAS).filter(function(id){ return window.JOGOS[id] && !OCULTOS[id] && tipoDe(id) !== 'ferramenta' && tipoDe(id) !== 'livro' && window.JOGOS[id].conteudo !== 'Formação docente e concursos'; }).slice(0, 6).map(function(id){
           return el('a', {href:'catalogo/' + id + '.html', title:'Conhecer ' + window.JOGOS[id].nome}, el('img', {src:'capturas/' + id + '.webp', alt:'Tela do jogo ' + window.JOGOS[id].nome, width:'640', height:'400'}));
         }), el('p', {}, '✨ Últimos lançamentos: clique para conhecer cada um')));
   var dlg = null;
@@ -1438,7 +1455,7 @@ function montarApresentacao(cartaoLogin, retorno, direto){
   }
 
   var numeros = el('section', {class:'lp-numeros', 'aria-label':'O site em números'},
-    num(ids.length, 'atividades'), num(tipos.jogo || 0, 'jogos'), num(tipos.simulador || 0, 'simuladores'), num(tipos.ferramenta || 0, 'ferramentas'));
+    num(ids.length, 'atividades'), num(tipos.jogo || 0, 'jogos'), num(tipos.simulador || 0, 'simuladores'), num(tipos.ferramenta || 0, 'ferramentas'), num(totalLivros, 'livros digitais'));
 
   var vitrine = el('section', {class:'lp-sec'},
     el('h2', {}, '🎮 Conheça algumas atividades'),
@@ -1549,8 +1566,8 @@ function montarApresentacao(cartaoLogin, retorno, direto){
 
 /* ---------- abas ---------- */
 function desenharAbas(){
-  var itens = [['jogos', '🎮 Jogos'], ['simuladores', '🔬 Simuladores'], ['ferramentas', '🧰 Ferramentas'], ['turmas', '👩‍🏫 Atividades desenvolvidas'], ['consolidado', '📈 Consolidado & Ranking'], ['cadastro', '🏫 Cadastrar turmas']];
-  if(visitante) itens = itens.slice(0, 3);
+  var itens = [['trilhas', '🧭 Comece aqui'], ['jogos', '🎮 Jogos'], ['simuladores', '🔬 Simuladores'], ['ferramentas', '🧰 Ferramentas'], ['livros', '📖 Livros'], ['turmas', '👩‍🏫 Atividades desenvolvidas'], ['consolidado', '📈 Consolidado & Ranking'], ['cadastro', '🏫 Cadastrar turmas']];
+  if(visitante) itens = itens.slice(0, 5);
   else if(perfil.papel === 'admin') itens.push(['admin', '🛡️ Administração']);
   abasBox.replaceChildren.apply(abasBox, itens.map(function(it){
     return el('button', {'aria-current': aba === it[0] ? 'page' : 'false', onclick: function(){ aba = it[0]; busca = ''; history.replaceState(null, '', '#' + aba); desenharAbas(); mostrarAba(); }}, it[1]);
@@ -1562,7 +1579,8 @@ function mostrarAba(){
   else if(aba === 'consolidado'){ cons.dados = null; app.replaceChildren(el('div', {class:'card'}, el('p', {class:'vazio'}, '⏳ Carregando turmas e tarefas…'))); Promise.all([carregarAtividades(), carregarCadTurmas()]).then(desenharConsolidado); }
   else if(aba === 'atribuir') desenharAtribuir();
   else if(aba === 'cadastro') carregarCadTurmas().then(desenharCadastro);
-  else if(aba === 'simuladores' || aba === 'ferramentas') desenharJogos(aba);
+  else if(aba === 'simuladores' || aba === 'ferramentas' || aba === 'livros') desenharJogos(aba);
+  else if(aba === 'trilhas') desenharTrilhas();
   else if(aba === 'admin') carregarContas().then(desenharAdmin);
   else desenharJogos();
   window.scrollTo(0, 0);
@@ -1645,7 +1663,7 @@ function botaoAtribuir(id){
   if(visitante || window.JOGOS[id].ferramenta || tipoDe(id) === 'ferramenta' || id === 'demo-porcentagem') return null;
   var b = el('span', {class:'atr-cartao', role:'button', tabindex:'0', title:'Atribuir este jogo à turma', 'aria-label':'Atribuir ' + window.JOGOS[id].nome + ' à turma'}, '📝 Atribuir');
   function ir(ev){
-    ev.preventDefault(); ev.stopPropagation();
+    ev.preventDefault(); ev.stopPropagation(); fecharEscolha();
     jogoEscolhido = id; aba = 'atribuir'; busca = '';
     history.replaceState(null, '', '#atribuir'); desenharAbas(); desenharAtribuir();
     setTimeout(function(){
@@ -1663,10 +1681,10 @@ function cartaoMural(){
     el('div', {class:'corpo'}, el('h3', {}, 'Mural Eletrônico'), el('p', {}, 'Mural para a turma: texto, imagem, áudio, vídeo, links e arquivos, com comentários, reações, código de acesso, QR Code e modo apresentação. Os alunos postam pelo celular, sem criar conta.')));
 }
 function cartaoJogo(id, aoClicar, marcado){
-  var j = window.JOGOS[id];
+  var j = ficha(id), grupo = !window.JOGOS[id];
   return el('button', {type:'button', class:'cartao-jogo', style: corDe(id), 'aria-pressed': marcado === undefined ? null : String(!!marcado), onclick: aoClicar},
-    el('div', {class:'nota'}, capDe(id), j.tema ? el('span', {class:'tema'}, j.tema) : null, el('span', {class:'emoji', 'aria-hidden':'true'}, j.emoji), el('span', {class:'marcado', 'aria-hidden':'true'}, '✓'), marcado === undefined ? botaoFav(id) : null),
-    el('div', {class:'corpo'}, el('h3', {}, j.nome), j.desc ? el('p', {}, j.desc) : null, j.bncc && j.bncc.length ? el('div', {class:'bncc', title:'Habilidades da BNCC: ' + j.bncc.join(', ')}, 'BNCC ' + j.bncc.slice(0, 3).join(' · ') + (j.bncc.length > 3 ? ' +' + (j.bncc.length - 3) : '')) : null, marcado === undefined ? botaoAtribuir(id) : null));
+    el('div', {class:'nota'}, capDe(id), j.tema ? el('span', {class:'tema'}, j.tema) : null, el('span', {class:'emoji', 'aria-hidden':'true'}, j.emoji), el('span', {class:'marcado', 'aria-hidden':'true'}, '✓'), marcado === undefined && !grupo ? botaoFav(id) : null),
+    el('div', {class:'corpo'}, el('h3', {}, j.nome), j.desc ? el('p', {}, j.desc) : null, j.bncc && j.bncc.length ? el('div', {class:'bncc', title:'Habilidades da BNCC: ' + j.bncc.join(', ')}, 'BNCC ' + j.bncc.slice(0, 3).join(' · ') + (j.bncc.length > 3 ? ' +' + (j.bncc.length - 3) : '')) : null, grupo ? el('div', {class:'opcoes-grupo'}, '▾ ' + j.itens.length + ' opções') : marcado === undefined ? botaoAtribuir(id) : null));
 }
 var ORDEM_CONTEUDOS = ['Números e operações', 'Álgebra', 'Proporção e porcentagem', 'Grandezas e medidas', 'Geometria plana', 'Geometria espacial', 'Geometria analítica', 'Física', 'Química', 'Astronomia', 'Funções e trigonometria', 'Estatística e probabilidade', 'Cálculo', 'Educação Financeira', 'Biologia celular', 'Corpo humano', 'Saúde e bem-estar', 'Língua Portuguesa', 'Língua Inglesa', 'Geografia', 'História', 'Educação e Tecnologia', 'Inclusão', 'Formação docente e concursos', 'Jogos de tabuleiro', 'Desafios', 'Ao vivo com a turma', 'Avaliação e notas', 'Gerar materiais', 'Livros digitais', 'Sorteios e dinâmicas', 'Organização da sala'];
 var ICONE_CONTEUDO = {'Números e operações':'🔢', 'Álgebra':'🧮', 'Proporção e porcentagem':'💯', 'Geometria plana':'📐', 'Funções e trigonometria':'📈', 'Estatística e probabilidade':'📊', 'Educação Financeira':'💰', 'Desafios':'🧩', 'Jogos de tabuleiro':'♟️', 'Anos iniciais':'🧒', 'Grandezas e medidas':'📏', 'Geometria espacial':'🧊', 'Geometria analítica':'🧭', 'Física':'🔭', 'Química':'⚗️', 'Língua Portuguesa':'📰', 'Língua Inglesa':'🗣️', 'Geografia':'🗺️', 'Astronomia':'🪐', 'Cálculo':'∫', 'Biologia celular':'🧬', 'Corpo humano':'🫀', 'Saúde e bem-estar':'🍎', 'História':'🏛️', 'Educação e Tecnologia':'💻', 'Inclusão':'🤟', 'Formação docente e concursos':'🎓', 'Ao vivo com a turma':'📡', 'Avaliação e notas':'📝', 'Gerar materiais':'🖨️', 'Livros digitais':'📖', 'Sorteios e dinâmicas':'🎲', 'Organização da sala':'🗂️', 'Outros':'🎲'};
@@ -1678,7 +1696,7 @@ var NIVEIS = ['Fundamental 1','Fundamental 2','Ensino Médio','Superior'];
 function nivelDe(id){ var n = window.JOGOS[id].nivel; return n ? [].concat(n) : []; }
 /* Barra de filtros: Etapa e Conteúdo como menus rotulados, com contagem e botão para limpar. */
 function barraFiltros(qual){
-  var tipoAba = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta'}[qual];
+  var tipoAba = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta', livros:'livro'}[qual];
   var base = idsJogos().filter(function(id){ return id !== 'demo-porcentagem' && tipoDe(id) === tipoAba; });
   var selEtapa = el('select', {id:'selEtapa', 'aria-label':'Etapa de ensino'}, ['todos'].concat(NIVEIS).map(function(n){
     return el('option', {value:n}, n === 'todos' ? 'Todas as etapas' : n);
@@ -1689,7 +1707,7 @@ function barraFiltros(qual){
   if(true){
     var dentro = base.filter(function(id){ return filtroNivel === 'todos' || nivelDe(id).indexOf(filtroNivel) >= 0; });
     var conts = {};
-    dentro.forEach(function(id){ var c = window.JOGOS[id].conteudo || 'Outros'; conts[c] = (conts[c] || 0) + 1; });
+    agrupar(dentro).forEach(function(id){ var c = ficha(id).conteudo || 'Outros'; conts[c] = (conts[c] || 0) + 1; });
     var nomes = Object.keys(conts).sort(function(a, b){
       var ia = ORDEM_CONTEUDOS.indexOf(a), ib = ORDEM_CONTEUDOS.indexOf(b);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'pt-BR');
@@ -1711,14 +1729,64 @@ function barraNiveis(qual){
     return el('button', {type:'button', class:'filtro', 'aria-pressed': String(filtroNivel === f[0]), onclick: function(){ filtroNivel = f[0]; filtroConteudo = 'todos'; desenharJogos(qual); }}, f[1]);
   })));
 }
-function tipoDe(id){ var j = window.JOGOS[id]; return j.tipo || (j.ferramenta ? 'ferramenta' : 'jogo'); }
+/* ---------- cartões que reúnem atividades parecidas (window.GRUPOS em turma/jogos.js) ---------- */
+function ficha(id){ return window.JOGOS[id] || (window.GRUPOS || {})[id]; }
+function grupoDe(id){ var g = window.GRUPOS || {}; return Object.keys(g).filter(function(k){ return g[k].itens.indexOf(id) >= 0; })[0] || null; }
+/* Troca os itens de um grupo por um cartão só. Se restar um item (busca ou filtro), mostra o próprio item. */
+function agrupar(ids){
+  var vistos = {}, saida = [];
+  ids.forEach(function(id){
+    var g = grupoDe(id);
+    if(!g || ids.filter(function(x){ return grupoDe(x) === g; }).length < 2){ saida.push(id); return; }
+    if(!vistos[g]){ vistos[g] = 1; saida.push(g); }
+  });
+  return saida;
+}
+function fecharEscolha(){ var d = document.getElementById('escolha-grupo'); if(d){ d.remove(); document.body.style.overflow = document.getElementById('player') ? 'hidden' : ''; } }
+function escolherNoGrupo(gid, aoEscolher, semAtalhos){
+  fecharEscolha();
+  var g = window.GRUPOS[gid], volta = document.activeElement;
+  function sair(){ fecharEscolha(); if(volta && volta.isConnected) volta.focus(); }
+  var fechar = el('button', {type:'button', class:'sec peq', onclick: sair}, '✕ Fechar');
+  var itens = g.itens.filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
+  var caixa = el('div', {id:'escolha-grupo', class:'escolha-grupo', role:'dialog', 'aria-modal':'true', 'aria-label': g.nome,
+      onclick: function(ev){ if(ev.target === caixa) sair(); }, onkeydown: function(ev){ if(ev.key === 'Escape'){ ev.stopPropagation(); sair(); } }},
+    el('div', {class:'card'}, el('div', {class:'ola'}, el('h2', {}, g.emoji + ' ' + g.nome), fechar),
+      el('p', {class:'sub'}, 'Escolha uma opção:'),
+      el('div', {class:'grade-jogos'}, itens.map(function(id){ return cartaoJogo(id, function(){ fecharEscolha(); aoEscolher(id); }, semAtalhos ? false : undefined); }))));
+  document.body.append(caixa); document.body.style.overflow = 'hidden'; fechar.focus();
+}
+/* ---------- aba "Comece aqui": trilhas por ano e bimestre (turma/trilhas.js) ---------- */
+function bimestreAtual(){ var m = new Date().getMonth() + 1; return m <= 4 ? 0 : m <= 7 ? 1 : m <= 9 ? 2 : 3; }
+function desenharTrilhas(){
+  var T = window.TRILHAS || [], ano = ler('gm-trilha-ano') || '6º ano', bi = ler('gm-trilha-bim');
+  var t = T.filter(function(x){ return x.ano === ano; })[0] || T[0];
+  bi = bi === null || !t.bimestres[Number(bi)] ? bimestreAtual() : Number(bi);
+  var b = t.bimestres[bi];
+  function escolha(rot, opcoes, atual, chave){
+    return el('div', {class:'filtros', role:'group', 'aria-label':rot}, el('span', {class:'filtros-rot'}, rot), opcoes.map(function(o){
+      return el('button', {type:'button', class:'filtro', 'aria-pressed': String(o[0] === atual), onclick: function(){ guardar(chave, String(o[0])); desenharTrilhas(); }}, o[1]); }));
+  }
+  var passos = ['Comece por', 'Depois', 'Para fechar', 'Desafio extra'];
+  var itens = b.itens.filter(function(id){ return window.JOGOS[id] && !OCULTOS[id]; });
+  app.replaceChildren(el('div', {class:'card'},
+    el('h2', {}, '🧭 Comece aqui'),
+    el('p', {class:'sub'}, 'Diga o ano da sua turma e o bimestre. O site sugere uma sequência curta, do mais simples ao desafio.'),
+    escolha('Ano', T.map(function(x){ return [x.ano, x.ano]; }), t.ano, 'gm-trilha-ano'),
+    escolha('Bimestre', [0, 1, 2, 3].map(function(i){ return [i, (i + 1) + 'º']; }), bi, 'gm-trilha-bim'),
+    el('div', {class:'secao-titulo conteudo'}, t.ano + ' · ' + (bi + 1) + 'º bimestre: ' + b.foco),
+    el('div', {class:'grade-jogos trilha'}, itens.map(function(id, i){
+      return el('div', {class:'passo-trilha'}, el('b', {}, (i + 1) + '. ' + (passos[i] || 'Continue')), cartaoJogo(id, function(){ abrirJogo(id); })); })),
+    el('p', {class:'sub', style:'margin-top:14px;font-size:15px'}, 'É uma sugestão: mude a ordem conforme a sua turma. ', visitante ? null : 'Toque em “📝 Atribuir” no cartão para mandar aos alunos.')));
+}
+function tipoDe(id){ var j = ficha(id); return j.tipo || (j.ferramenta ? 'ferramenta' : 'jogo'); }
 function gruposPorConteudo(ids){
   var g = {};
-  ids.forEach(function(id){ var c = window.JOGOS[id].conteudo || 'Outros'; (g[c] = g[c] || []).push(id); });
+  ids.forEach(function(id){ var c = ficha(id).conteudo || 'Outros'; (g[c] = g[c] || []).push(id); });
   return Object.keys(g).sort(function(a, b){
     var ia = ORDEM_CONTEUDOS.indexOf(a), ib = ORDEM_CONTEUDOS.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'pt-BR');
-  }).map(function(c){ return [c, g[c].sort(function(a, b){ return window.JOGOS[a].nome.localeCompare(window.JOGOS[b].nome, 'pt-BR'); })]; });
+  }).map(function(c){ return [c, g[c].sort(function(a, b){ return ficha(a).nome.localeCompare(ficha(b).nome, 'pt-BR'); })]; });
 }
 function desenharJogos(qual){
   qual = qual || 'jogos'; qualAtual = qual;
@@ -1732,16 +1800,17 @@ function desenharJogos(qual){
   var cabecalho = {
     jogos: ['🎮 Jogos', 'Toque em um jogo para jogar ou envie para a turma em “Atribuir tarefas”.'],
     simuladores: ['🔬 Simuladores', 'Laboratórios para explorar e projetar em aula.'],
-    ferramentas: ['🧰 Ferramentas do professor', 'Ferramentas para o dia a dia da sala de aula.']
+    ferramentas: ['🧰 Ferramentas do professor', 'Ferramentas para o dia a dia da sala de aula.'],
+    livros: ['📖 Livros digitais', 'Livros completos do Prof. Haroldo para ler direto no site. Exclusivos para assinantes.']
   }[qual];
   var corpo = [];
-  var campoBusca = el('input', {type:'search', id:'busca', value:busca, placeholder:{jogos:'Buscar jogo, conteúdo, série ou código BNCC…', simuladores:'Buscar simulador…', ferramentas:'Buscar ferramenta…'}[qual], 'aria-label':'Buscar', autocomplete:'off'});
+  var campoBusca = el('input', {type:'search', id:'busca', value:busca, placeholder:{jogos:'Buscar jogo, conteúdo, série ou código BNCC…', simuladores:'Buscar simulador…', ferramentas:'Buscar ferramenta…', livros:'Buscar livro…'}[qual], 'aria-label':'Buscar', autocomplete:'off'});
   campoBusca.oninput = function(){ busca = campoBusca.value; var pos = campoBusca.selectionStart; desenharJogos(qual); var n = document.getElementById('busca'); if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} } };
   corpo.push(el('div', {class:'busca'}, campoBusca));
   corpo.push(barraFiltros(qual));
   var emFaixa = [];
   if(!busca.trim() && filtroConteudo === 'todos'){
-    var tipoAba = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta'}[qual];
+    var tipoAba = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta', livros:'livro'}[qual];
     var doTipo = function(l){ return l.filter(function(id){ return tipoDe(id) === tipoAba && id !== 'demo-porcentagem'; }); };
     var favs = doTipo(favoritos()), recs = doTipo(recentes()).filter(function(id){ return favs.indexOf(id) < 0; }).slice(0, 4);
     emFaixa = favs.concat(recs);
@@ -1750,21 +1819,21 @@ function desenharJogos(qual){
     if(!favs.length && qual === 'jogos') corpo.push(el('p', {class:'sub', style:'margin:4px 0 0;font-size:14px'}, '💡 Dica: toque na ☆ de um cartão para guardar nos favoritos.'));
   }
   var idsLista = ids.filter(function(id){ return emFaixa.indexOf(id) < 0; });
-  var tipoG = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta'}[qual];
-  var palavra = {jogos:['jogo', 'jogos'], simuladores:['simulador', 'simuladores'], ferramentas:['ferramenta', 'ferramentas']}[qual];
-  var grupos = gruposPorConteudo(idsLista.filter(function(id){ return tipoDe(id) === tipoG; }));
+  var tipoG = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta', livros:'livro'}[qual];
+  var palavra = {jogos:['jogo', 'jogos'], simuladores:['simulador', 'simuladores'], ferramentas:['ferramenta', 'ferramentas'], livros:['livro', 'livros']}[qual];
+  var grupos = gruposPorConteudo(agrupar(idsLista.filter(function(id){ return tipoDe(id) === tipoG; })));
   if(filtroConteudo !== 'todos' && !grupos.some(function(g){ return g[0] === filtroConteudo; })) filtroConteudo = 'todos';
   grupos.filter(function(g){ return filtroConteudo === 'todos' || g[0] === filtroConteudo; }).forEach(function(g){
     corpo.push(el('div', {class:'secao-titulo conteudo'}, (ICONE_CONTEUDO[g[0]] || '🎲') + ' ' + g[0], el('small', {}, g[1].length + ' ' + (g[1].length === 1 ? palavra[0] : palavra[1]))));
     corpo.push(el('div', {class:'grade-jogos'}, g[1].map(function(id){ return cartaoJogo(id, function(){ abrirJogo(id); }); })));
   });
   if(!grupos.length) corpo.push(el('p', {class:'vazio'}, busca.trim() ? 'Nada encontrado para “' + busca.trim() + '”.' : 'Nada nesta etapa ainda.'));
-  var tipoCont = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta'}[qual];
-  var totalAba = idsJogos().filter(function(id){ return id !== 'demo-porcentagem' && tipoDe(id) === tipoCont; }).length;
-  var mostrados = ids.filter(function(id){ return tipoDe(id) === tipoCont && (filtroConteudo === 'todos' || (window.JOGOS[id].conteudo || 'Outros') === filtroConteudo); }).length;
+  var tipoCont = {jogos:'jogo', simuladores:'simulador', ferramentas:'ferramenta', livros:'livro'}[qual];
+  var totalAba = agrupar(idsJogos().filter(function(id){ return id !== 'demo-porcentagem' && tipoDe(id) === tipoCont; })).length;
+  var mostrados = agrupar(ids.filter(function(id){ return tipoDe(id) === tipoCont; })).filter(function(id){ return filtroConteudo === 'todos' || (ficha(id).conteudo || 'Outros') === filtroConteudo; }).length;
   var filtrado = filtroNivel !== 'todos' || filtroConteudo !== 'todos' || busca.trim();
   corpo.push(el('p', {class:'resultado'}, 'Mostrando ' + mostrados + ' de ' + totalAba + (filtrado ? ' · com filtros ativos' : '')));
-  var oQue = {jogos:'um jogo', simuladores:'um simulador', ferramentas:'uma ferramenta'}[qual] || 'algo';
+  var oQue = {jogos:'um jogo', simuladores:'um simulador', ferramentas:'uma ferramenta', livros:'um livro'}[qual] || 'algo';
   var textoSugestao = 'Olá, professor! Tenho uma sugestão para o Gamifica Educação. Sugiro ' + oQue + ' (ou uma melhoria em algo que já existe): ';
   corpo.push(el('div', {class:'sugestao', style:'margin-top:18px'},
     el('b', {}, '💡 Tem uma sugestão?'),
@@ -1790,7 +1859,7 @@ function voltarDoJogo(){
   fecharPlayer();
   try{
     if(!perfil && !visitante) return;
-    if(['jogos', 'simuladores', 'ferramentas'].indexOf(aba) < 0 || !document.querySelector('.grade-jogos')) return;
+    if(['jogos', 'simuladores', 'ferramentas', 'livros'].indexOf(aba) < 0 || !document.querySelector('.grade-jogos')) return;
     var y = window.scrollY;
     desenharJogos(qualAtual);
     window.scrollTo(0, y);
@@ -1810,7 +1879,7 @@ async function compartilharJogo(id, caixa){
     caixa.innerHTML = '';
     caixa.append(el('p', {style:'margin:0 0 4px'}, '🔗 Link de teste: vale 1 hora a partir de quando a pessoa abrir. Nesse prazo ela não precisa de login.'));
     var j = (window.JOGOS || {})[id] || {};
-    var tipoNome = j.tipo === 'simulador' ? 'simulador' : (j.tipo === 'ferramenta' || j.ferramenta) ? 'ferramenta' : 'jogo';
+    var tipoNome = j.tipo === 'livro' ? 'livro' : j.tipo === 'simulador' ? 'simulador' : (j.tipo === 'ferramenta' || j.ferramenta) ? 'ferramenta' : 'jogo';
     var msg = (j.emoji ? j.emoji + ' ' : '') + '*' + (j.nome || 'Gamifica Educação') + '*' + (j.tema ? '\n' + j.tema : '') +
       (j.desc ? '\n\n' + j.desc : '') +
       '\n\n🔗 Link de teste do ' + tipoNome + ': vale 1 hora a partir da primeira vez que você abrir, sem precisar de login.' +
@@ -1906,6 +1975,7 @@ async function prepararLivro(html){
 }
 
 async function abrirJogo(id){
+  if((window.GRUPOS || {})[id]){ escolherNoGrupo(id, abrirJogo); return; }
   var j = window.JOGOS[id];
   marcarRecente(id);
   if(j.link){ window.open(j.link, '_blank', 'noopener'); return; }
@@ -2201,11 +2271,26 @@ function desenharAtribuir(){
   var botao   = el('button', {type:'submit', class:'grande'}, '🔗 Criar atividade e gerar link');
   var resumoEscolha = el('div');
   var tituloAuto = '';
+  var selQuiz = el('select', {id:'quiz-sel', 'aria-label':'Suas perguntas'}), meusQuizzes = [];
+  async function carregarQuizzes(){
+    var d = await carregarDadosFerramenta(QUIZ_ID);
+    try{ meusQuizzes = JSON.parse((d && d.criar_quizzes) || '[]') || []; }catch(e){ meusQuizzes = []; }
+    if(quizPronto) meusQuizzes = [quizPronto].concat(meusQuizzes.filter(function(q){ return q.id !== quizPronto.id; }));
+    selQuiz.replaceChildren.apply(selQuiz, meusQuizzes.length ? meusQuizzes.map(function(q, i){ return el('option', {value:String(i)}, q.titulo + ' (' + q.perguntas.length + ' perguntas)'); }) : [el('option', {value:''}, 'Você ainda não criou perguntas')]);
+    nomeDoQuiz();
+  }
+  function nomeDoQuiz(){ var q = meusQuizzes[Number(selQuiz.value)]; if(q && (!titulo.value.trim() || titulo.value === tituloAuto)){ tituloAuto = q.titulo; titulo.value = q.titulo; } }
+  selQuiz.onchange = nomeDoQuiz;
   function mostrarEscolha(){
     resumoEscolha.replaceChildren();
     if(!jogoEscolhido){ resumoEscolha.append(el('p', {class:'vazio'}, '👆 Toque em um jogo acima para escolher.')); return; }
     var j = window.JOGOS[jogoEscolhido];
     resumoEscolha.append(el('div', {class:'escolhido'}, el('span', {class:'mini', style: corDe(jogoEscolhido)}, j.emoji), el('span', {}, 'Jogo escolhido: ', el('b', {}, j.nome))));
+    if(jogoEscolhido === QUIZ_ID){
+      resumoEscolha.append(el('div', {style:'margin-top:8px'}, el('label', {'for':'quiz-sel'}, 'Quais perguntas?'), selQuiz,
+        el('button', {type:'button', class:'sec peq', style:'margin-top:6px', onclick: function(){ abrirJogo(QUIZ_ID); }}, '✏️ Criar ou editar perguntas')));
+      carregarQuizzes();
+    }
   }
   /* Escolha do jogo: busca + filtros (tipo, etapa, conteúdo), favoritos e recentes, agrupado por conteúdo */
   var cartoes = [];
@@ -2213,8 +2298,9 @@ function desenharAtribuir(){
   var contador = el('p', {class:'resultado', style:'margin:6px 0 10px'});
   var barraEscolha = el('div', {class:'barra-escolha', hidden:true});
   function escolher(id){
+    if((window.GRUPOS || {})[id]){ escolherNoGrupo(id, escolher, true); return; }
     jogoEscolhido = id;
-    cartoes.forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.id === id)); });
+    cartoes.forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.id === id || ((window.GRUPOS || {})[x.dataset.id] || {itens:[]}).itens.indexOf(id) >= 0)); });
     var j = window.JOGOS[id];
     if(!titulo.value.trim() || titulo.value === tituloAuto){ tituloAuto = j.nome; titulo.value = j.nome; }
     mostrarEscolha(); aviso.replaceChildren();
@@ -2223,7 +2309,7 @@ function desenharAtribuir(){
       el('button', {type:'button', onclick: function(){ var p2 = document.getElementById('atr-passo2'); if(p2) p2.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(function(){ titulo.focus({preventScroll:true}); }, 400); }}, 'Continuar ➜'));
   }
   function cartaoAtr(id){
-    var c = cartaoJogo(id, function(){ escolher(id); }, id === jogoEscolhido);
+    var c = cartaoJogo(id, function(){ escolher(id); }, id === jogoEscolhido || (!!jogoEscolhido && grupoDe(jogoEscolhido) === id));
     c.dataset.id = id; cartoes.push(c); return c;
   }
   var campoBuscaA = el('input', {type:'search', id:'atr-busca', value: atrFiltro.busca, placeholder:'Digite o nome, o conteúdo, a série ou o código BNCC…', 'aria-label':'Buscar jogo para atribuir', autocomplete:'off'});
@@ -2247,7 +2333,7 @@ function desenharAtribuir(){
   }
   function desenharFiltros(){
     var base = ids.filter(function(id){ return id !== 'demo-porcentagem' && (atrFiltro.tipo === 'todos' || tipoDe(id) === atrFiltro.tipo) && (atrFiltro.nivel === 'todos' || nivelDe(id).indexOf(atrFiltro.nivel) >= 0); });
-    var conts = {}; base.forEach(function(id){ var c = window.JOGOS[id].conteudo || 'Outros'; conts[c] = (conts[c] || 0) + 1; });
+    var conts = {}; agrupar(base).forEach(function(id){ var c = ficha(id).conteudo || 'Outros'; conts[c] = (conts[c] || 0) + 1; });
     var nomes = Object.keys(conts).sort(function(a, b){ var ia = ORDEM_CONTEUDOS.indexOf(a), ib = ORDEM_CONTEUDOS.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'pt-BR'); });
     if(atrFiltro.cont !== 'todos' && nomes.indexOf(atrFiltro.cont) < 0) atrFiltro.cont = 'todos';
     var linha = [].concat(
@@ -2271,15 +2357,15 @@ function desenharAtribuir(){
       if(recs.length) partes.push(el('div', {class:'secao-titulo conteudo'}, '🕘 Usados recentemente'), el('div', {class:'grade-jogos', style:'margin-bottom:8px'}, recs.map(cartaoAtr)));
       emFaixa = favs.concat(recs);
     }
-    var grupos = gruposPorConteudo(lista.filter(function(id){ return emFaixa.indexOf(id) < 0; }));
+    var grupos = gruposPorConteudo(agrupar(lista.filter(function(id){ return emFaixa.indexOf(id) < 0; })));
     grupos.forEach(function(g){
       partes.push(el('div', {class:'secao-titulo conteudo'}, (ICONE_CONTEUDO[g[0]] || '🎲') + ' ' + g[0], el('small', {}, g[1].length + (g[1].length === 1 ? ' opção' : ' opções'))));
       partes.push(el('div', {class:'grade-jogos'}, g[1].map(cartaoAtr)));
     });
     if(!lista.length) partes.push(el('p', {class:'vazio'}, 'Nada encontrado' + (atrFiltro.busca.trim() ? ' para “' + atrFiltro.busca.trim() + '”' : '') + '. Tente outra palavra ou limpe os filtros.'));
     grade.replaceChildren.apply(grade, partes);
-    var total = ids.filter(function(id){ return id !== 'demo-porcentagem'; }).length;
-    contador.textContent = 'Mostrando ' + lista.length + ' de ' + total + (semFiltro ? '' : ' · com filtros ativos');
+    var total = agrupar(ids.filter(function(id){ return id !== 'demo-porcentagem'; })).length;
+    contador.textContent = 'Mostrando ' + agrupar(lista).length + ' de ' + total + (semFiltro ? '' : ' · com filtros ativos');
   }
   campoBuscaA.oninput = function(){ atrFiltro.busca = campoBuscaA.value; atualizar(); };
   atualizar();
@@ -2287,16 +2373,18 @@ function desenharAtribuir(){
   var form = el('form', {onsubmit: async function(ev){
     ev.preventDefault(); aviso.replaceChildren();
     if(!jogoEscolhido){ aviso.append(msg('erro', 'Escolha um jogo tocando em um dos cartões.')); return; }
+    var quiz = jogoEscolhido === QUIZ_ID ? meusQuizzes[Number(selQuiz.value)] : null;
+    if(jogoEscolhido === QUIZ_ID && (!quiz || selQuiz.value === '')){ aviso.append(msg('erro', 'Crie as perguntas primeiro: toque em “Criar ou editar perguntas”.')); return; }
     var t = titulo.value.trim();
     if(!t){ aviso.append(msg('erro', 'Dê um nome à atividade.')); titulo.focus(); return; }
     botao.disabled = true;
     var abre  = abreEm.value  ? new Date(abreEm.value).toISOString()  : null;
     var fecha = fechaEm.value ? new Date(fechaEm.value).toISOString() : null;
     if(abre && fecha && new Date(fecha) <= new Date(abre)){ aviso.append(msg('erro', 'A data de encerramento deve ser depois da data de abertura.')); botao.disabled = false; return; }
-    var r = await sb.from('atividades').insert({jogo: jogoEscolhido, titulo: t, turma: (turmaSel.value === '__outra' ? turma.value.trim() : turmaSel.value) || null, abre_em: abre, fecha_em: fecha}).select().single();
+    var r = await sb.from('atividades').insert({jogo: jogoEscolhido, perguntas: quiz ? {titulo: quiz.titulo, modo: quiz.modo || 'quiz', perguntas: quiz.perguntas} : null, titulo: t, turma: (turmaSel.value === '__outra' ? turma.value.trim() : turmaSel.value) || null, abre_em: abre, fecha_em: fecha}).select().single();
     botao.disabled = false;
     if(r.error){ aviso.append(msg('erro', 'Não foi possível criar: ' + r.error.message)); return; }
-    jogoEscolhido = null; abertaId = null;
+    jogoEscolhido = null; quizPronto = null; abertaId = null;
     aba = 'turmas'; history.replaceState(null, '', '#turmas'); desenharAbas();
     await carregarAtividades(); desenharTurmas();
     var lista = document.getElementById('minhas'); if(lista) lista.scrollIntoView({behavior:'smooth', block:'start'});
@@ -2919,7 +3007,7 @@ function desenharConsolidado(){
   else if(!d) area.append(el('p', {class:'vazio'}, '⏳ Buscando tarefas e notas…'));
   else if(!d.tarefas.length) area.append(el('p', {class:'vazio'}, 'Nenhuma tarefa desta turma em “' + rotuloPeriodo() + '”. Troque o período ou o ano.'));
   else if(!d.linhas.length) area.append(el('p', {class:'vazio'}, 'Ainda não há alunos nesta turma. Cadastre a lista na aba “Cadastrar turmas” ou aguarde as primeiras entregas.'));
-  else area.append(blocoMatriz(d), blocoExtras(d), blocoAlerta(d), blocoRanking(d));
+  else area.append(blocoMatriz(d), blocoHabilidades(d), blocoExtras(d), blocoAlerta(d), blocoRanking(d));
 
   app.replaceChildren(el('div', {class:'card'},
     el('h2', {}, '📈 Consolidado Geral & Ranking'),
@@ -2983,6 +3071,45 @@ function blocoMatriz(d){
         var j = window.JOGOS[t.jogo];
         return el('li', {}, el('b', {}, t.titulo), ' · ' + (j ? j.nome + ' · ' : '') + 'atribuída em ' + diaCurto(dataTarefa(t)) + (t.fecha_em ? ' · prazo ' + diaCurto(t.fecha_em) : '') + (tarefaNoPrazo(t) ? ' · ainda no prazo' : ''));
       }))));
+}
+
+/* Desempenho por habilidade: junta as tarefas pela habilidade da BNCC da atividade. Só conta quem fez a tarefa. */
+function habilidadesDaTurma(d){
+  var h = {};
+  d.tarefas.forEach(function(t, i){
+    var j = window.JOGOS[t.jogo]; if(!j) return;
+    var cods = j.bncc && j.bncc.length ? j.bncc : ['Sem código: ' + (j.tema || j.nome)];
+    cods.forEach(function(c){
+      var x = h[c] = h[c] || {cod: c, bncc: !!(j.bncc && j.bncc.length), temas: [], tarefas: 0, porAluno: {}};
+      x.tarefas++; if(j.tema && x.temas.indexOf(j.tema) < 0) x.temas.push(j.tema);
+      d.linhas.forEach(function(l){ if(l.notas[i] !== null) (x.porAluno[l.nome] = x.porAluno[l.nome] || []).push(l.notas[i]); });
+    });
+  });
+  return Object.keys(h).map(function(c){
+    var x = h[c];
+    x.alunos = Object.keys(x.porAluno).map(function(n){ var v = x.porAluno[n]; return {nome: n, media: v.reduce(function(a, b){ return a + b; }, 0) / v.length}; });
+    x.media = x.alunos.length ? x.alunos.reduce(function(s, a){ return s + a.media; }, 0) / x.alunos.length : null;
+    x.abaixo = x.alunos.filter(function(a){ return a.media < 5; }).sort(function(a, b){ return a.media - b.media; });
+    var feitos = d.tarefas.map(function(t){ return t.jogo; });
+    x.sugestoes = x.bncc ? idsJogos().filter(function(id){ var j = window.JOGOS[id]; return !j.ferramenta && tipoDe(id) !== 'ferramenta' && (j.bncc || []).indexOf(c) >= 0 && feitos.indexOf(id) < 0; }).slice(0, 2) : [];
+    return x;
+  }).filter(function(x){ return x.media !== null; }).sort(function(a, b){ return a.media - b.media || a.cod.localeCompare(b.cod); });
+}
+function blocoHabilidades(d){
+  var hs = habilidadesDaTurma(d);
+  if(!hs.length) return null;
+  return el('section', {class:'cons-bloco', id:'cons-hab'},
+    el('h3', {}, '🎯 Desempenho por habilidade'),
+    el('p', {class:'sub', style:'margin:-4px 0 10px;font-size:.9rem'}, 'As habilidades com mais dificuldade vêm primeiro. A média usa a nota da atividade inteira e só conta quem fez a tarefa; quando a atividade trabalha mais de uma habilidade, a nota vale para todas.'),
+    el('div', {class:'tabela-wrap'}, el('table', {},
+      el('thead', {}, el('tr', {}, el('th', {}, 'Habilidade'), el('th', {class:'n'}, 'Média'), el('th', {class:'n'}, 'Fizeram'), el('th', {}, 'Precisam de reforço (abaixo de 5,0)'), el('th', {}, 'Para retomar'))),
+      el('tbody', {}, hs.map(function(x){
+        return el('tr', {}, el('td', {}, el('b', {}, x.bncc ? x.cod : x.cod.replace('Sem código: ', '')), el('br'), el('small', {}, x.bncc ? x.temas.join(' · ') : 'Atividade sem código da BNCC')),
+          el('td', {class:'n cons-media ' + faixaMedia(x.media).cls, title: faixaMedia(x.media).t}, fmtNota(x.media)),
+          el('td', {class:'n'}, x.alunos.length + '/' + d.linhas.length),
+          el('td', {}, x.abaixo.length ? el('details', {}, el('summary', {}, x.abaixo.length + (x.abaixo.length === 1 ? ' aluno' : ' alunos')), x.abaixo.map(function(a){ return a.nome + ' (' + fmtNota(a.media) + ')'; }).join('; ')) : '✅ Ninguém'),
+          el('td', {}, x.sugestoes.length ? x.sugestoes.map(function(id){ return el('button', {type:'button', class:'peq sec', style:'margin:2px', onclick: function(){ jogoEscolhido = id; aba = 'atribuir'; history.replaceState(null, '', '#atribuir'); desenharAbas(); desenharAtribuir(); }}, '📝 ' + window.JOGOS[id].nome); }) : '—'));
+      })))));
 }
 
 function whatsTexto(txt){

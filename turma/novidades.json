@@ -1,6 +1,35 @@
 [
   {
     "data": "2026-12-31",
+    "hora": "10:33",
+    "titulo": "Crie o Seu: jogos com as suas perguntas",
+    "texto": "Escreva as suas perguntas, ou cole do Word e do Excel, e use em 4 jogos: Quiz, Corrida, Caixas surpresa e Ligar os pares. Serve para qualquer matéria e dá para atribuir à turma, com nota.",
+    "link": "/catalogo/crie-o-seu.html",
+    "jogo": "crie-o-seu"
+  },
+  {
+    "data": "2026-12-31",
+    "hora": "10:33",
+    "titulo": "Comece aqui: atividades por ano e bimestre",
+    "texto": "Escolha o ano da turma e o bimestre e receba uma sequência pronta de Matemática, do 1º ano do Fundamental à 3ª série do Ensino Médio.",
+    "link": "/comece-aqui.html"
+  },
+  {
+    "data": "2026-12-31",
+    "hora": "10:33",
+    "titulo": "Desempenho por habilidade",
+    "texto": "No Consolidado & Ranking, veja em quais habilidades da BNCC a turma tem mais dificuldade, quem precisa de reforço e o que atribuir para retomar.",
+    "link": "/"
+  },
+  {
+    "data": "2026-12-31",
+    "hora": "10:33",
+    "titulo": "Catálogo mais organizado",
+    "texto": "Os livros digitais ganharam uma aba própria e as atividades parecidas ficaram juntas em um cartão só. O jogo de cartas agora se chama Última Carta, com visual novo. Os links já enviados aos alunos continuam funcionando.",
+    "link": "/catalogo/"
+  },
+  {
+    "data": "2026-12-31",
     "hora": "00:17",
     "titulo": "Novo: livro digital de experimentos de Matemática",
     "texto": "Chegou mais um livro do Prof. Haroldo: Papelão, Barbante e Pi. São 30 experimentos de Matemática com materiais simples e baratos, do 6º ano ao Ensino Médio, em 144 páginas com passo a passo ilustrado, a explicação matemática e dicas para o professor. Leitura exclusiva para assinantes, em Ferramentas.",
@@ -374,7 +403,7 @@
   {
     "data": "2026-12-07",
     "hora": "08:20",
-    "titulo": "Novo: Caderno Digital Estudante Nível 3 · OLITEF 2026",
+    "titulo": "Novo: Treino para a OLITEF · Nível 3",
     "texto": "Game para o Ensino Médio baseado no caderno oficial da OLITEF 2026: 4 fases e 3 missões com Pé-de-Meia, jovem aprendiz, CET e cartão de crédito, laboratórios de à vista × parcelado e juros, e simulado final de 20 questões no formato da prova.",
     "link": "/catalogo/olitef-2026-nivel-3.html",
     "jogo": "olitef-2026-nivel-3"
@@ -382,7 +411,7 @@
   {
     "data": "2026-12-07",
     "hora": "08:08",
-    "titulo": "Novo: Caderno Digital Estudante Nível 2 · OLITEF 2026",
+    "titulo": "Novo: Treino para a OLITEF · Nível 2",
     "texto": "Game para 8º e 9º anos baseado no caderno oficial da OLITEF 2026, com os conselhos da Vó Sabina: 4 fases, 3 missões, laboratórios de plano de compra e juros, mini-jogo de Renda Fixa ou Variável e simulado final de 20 questões no formato da prova.",
     "link": "/catalogo/olitef-2026-nivel-2.html",
     "jogo": "olitef-2026-nivel-2"
@@ -390,7 +419,7 @@
   {
     "data": "2026-12-07",
     "hora": "07:33",
-    "titulo": "Novo: Caderno Digital Estudante Nível 1 · OLITEF 2026",
+    "titulo": "Novo: Treino para a OLITEF · Nível 1",
     "texto": "Mapa do tesouro para 6º e 7º anos baseado no caderno oficial da OLITEF 2026: 4 fases, 3 missões, laboratórios de porcentagem e juros, mini-jogo de Renda Fixa ou Variável e um simulado final de 20 questões no formato da prova.",
     "link": "/catalogo/olitef-2026-nivel-1.html",
     "jogo": "olitef-2026-nivel-1"
@@ -1121,7 +1150,7 @@
     "data": "2026-11-13",
     "hora": "18:00",
     "titulo": "Jogos em mais de uma etapa",
-    "texto": "40 jogos e simuladores agora aparecem em todas as etapas em que podem ser usados (ex.: UNO das potências no Fundamental 2 e no Ensino Médio, Batalha Naval também no Fundamental 1). Use o filtro Etapa para encontrar.",
+    "texto": "40 jogos e simuladores agora aparecem em todas as etapas em que podem ser usados (ex.: Última Carta: Potências no Fundamental 2 e no Ensino Médio, Batalha Naval também no Fundamental 1). Use o filtro Etapa para encontrar.",
     "link": "./#jogos"
   },
   {

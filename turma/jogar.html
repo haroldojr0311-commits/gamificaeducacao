@@ -70,7 +70,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="jogos.js"></script>
+<script src="jogos.js?v=20261231"></script>
 <script src="resultado-jogo.js?v=20261208074326"></script>
 <script>ResultadoJogo.protegerPagina();</script>
 <script>
@@ -449,6 +449,12 @@ async function carregarJogo(){
       headers:{'Content-Type':'application/json', 'apikey': window.SUPABASE_KEY}, body: JSON.stringify({codigo: codigo})});
     if(!r.ok){ var e = await r.json().catch(function(){ return {}; }); throw new Error(e.erro || 'Erro ' + r.status); }
     var html = await r.text();
+    if(atividade.jogo === 'crie-o-seu'){ /* perguntas escritas pelo professor */
+      var pq = await sb.rpc('perguntas_da_atividade', {p_codigo: codigo});
+      if(pq.error) throw new Error('Não consegui buscar as perguntas');
+      var tagQ = '<script>window.__QUIZ_TAREFA=' + JSON.stringify(pq.data || null).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';<\/script>';
+      html = html.replace(/<head[^>]*>/i, function(m){ return m + tagQ; });
+    }
     if(urlJogo) URL.revokeObjectURL(urlJogo);
     urlJogo = URL.createObjectURL(new Blob([ResultadoJogo.preparar(html, (window.JOGOS[atividade.jogo] || {}).tema || '')], {type:'text/html'}));
     quadro.src = urlJogo;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gamificaeducacao.com.br/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/comece-aqui.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/mural/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/novidades.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -46,6 +47,13 @@
   <url><loc>https://gamificaeducacao.com.br/catalogo/etapa/fundamental-2.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/etapa/ensino-medio.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/etapa/superior.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/jogo-da-memoria.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/ultima-carta.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/trilha-jornada-financeira.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/trilha-cidadao-consciente.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/treino-olitef.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/laboratorio-de-saude.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/qr-code.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/dicas/como-ensinar-fracoes-de-forma-ludica.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/dicas/como-ensinar-porcentagem.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/dicas/educacao-financeira-na-escola.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -66,9 +74,6 @@
   <url><loc>https://gamificaeducacao.com.br/catalogo/bingo.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/bioar-biologia-ar.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/brasil-em-blocos.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-1.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-2.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-3.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/calculadora-notas.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/calculadora-grafica.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/calculadora-cientifica.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -83,6 +88,7 @@
   <url><loc>https://gamificaeducacao.com.br/catalogo/corpo-humano-interativo.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/corrida-dezenas.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/corrida-taxi-funcao-afim.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/crie-o-seu.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/cronometro.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/cruza-contas.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/jogo-dama.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -164,8 +170,8 @@
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-cidadao-consciente-parte-1.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-cidadao-consciente-parte-2.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-cidadao-consciente-parte-3.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/missao-educatec.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-fgv-ciencias-see-sp.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/missao-educatec.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/geometria-espacial-3d.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-moda-media-mediana.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/missao-pefm-arte.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -209,10 +215,13 @@
   <url><loc>https://gamificaeducacao.com.br/catalogo/tesouro-das-integrais.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/jogo-hanoi.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/tradutor-libras.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-potenciacao.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-radiciacao.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-fracoes-decimais.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-1.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-2.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/olitef-2026-nivel-3.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/urna-eletronica.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/simulador-vetores.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://gamificaeducacao.com.br/catalogo/jogo-xadrez.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-fracoes-decimais.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-potenciacao.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://gamificaeducacao.com.br/catalogo/uno-radiciacao.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
