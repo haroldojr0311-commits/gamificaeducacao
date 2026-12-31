@@ -1409,4 +1409,13 @@ window.JOGOS = {
     emoji: "🏆", cor: "amarelo",
     conteudo: "Desafios"
   },
+  "cruza-contas": {
+    bncc: ["EF04MA04", "EF04MA13", "EF04MA15", "EF05MA11"],
+    nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
+    nome: "Cruza-Contas: o Mural de Azulejos",
+    tema: "Quatro operações e número desconhecido",
+    desc: "Cruzadinha de contas: arraste ou toque na peça que completa cada conta, sabendo que o número do cruzamento serve para as duas. São 5 murais, da soma até 20 às quatro operações com sinais escondidos. A cada acerto o mural de azulejos ganha cor. Tem dica pela operação inversa, explicação do erro, treino sem nota com murais sempre novos e revisão no final.",
+    emoji: "🧩", cor: "azul",
+    conteudo: "Números e operações"
+  },
 };

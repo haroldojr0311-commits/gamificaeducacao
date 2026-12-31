@@ -1,6 +1,14 @@
 [
   {
     "data": "2026-12-30",
+    "hora": "21:00",
+    "titulo": "Novo jogo: Cruza-Contas",
+    "texto": "Uma cruzadinha de contas em que o número do cruzamento serve para as duas. São 5 murais de azulejos, da soma até 20 às quatro operações com sinais escondidos, com dica, explicação de cada erro e nota para o professor. No treino sem nota, os murais são sempre novos.",
+    "link": "/?jogo=cruza-contas",
+    "jogo": "cruza-contas"
+  },
+  {
+    "data": "2026-12-30",
     "hora": "00:02",
     "titulo": "Novo: livro digital de Educação Financeira",
     "texto": "Chegou mais um livro do Prof. Haroldo: A Primeira Carteira, para o Ensino Médio. São 140 páginas e 16 capítulos sobre orçamento, trabalho, juros, cartão, investimentos, apostas, holerite, previdência, golpes e criptomoedas. Traz 132 exercícios em três níveis, 66 questões no estilo das olimpíadas de educação financeira e um simulado comentado. Leitura exclusiva para assinantes, em Ferramentas.",
