@@ -777,6 +777,7 @@ m_or = re.search(r"var ORDEM_CONTEUDOS = \[(.*?)\];", idx)
 ORDEM = set(re.findall(r"'([^']+)'", m_or.group(1))) if m_or else set()
 prot = {f[:-5] for f in os.listdir(os.path.join(RAIZ, 'protegido')) if f.endswith('.json') and not f.startswith('chave')}
 SEM_ARQUIVO = {'mural-eletronico'}          # abre por página própria (mural/), não pelo cofre
+BNCC = json.load(open(os.path.join(RAIZ, '_ferramentas', 'bncc-codigos.json'), encoding='utf-8'))   # códigos e textos oficiais
 pend = []
 for k, v in J_TODOS.items():
     if k == 'demo-porcentagem': continue
@@ -792,6 +793,8 @@ for k, v in J_TODOS.items():
         c = v.get('conteudo')
         if not c: pend.append(f'{k}: falta o conteúdo ("conteudo") para os filtros')
         elif c not in ICONES or c not in ORDEM: pend.append(f'{k}: conteúdo "{c}" sem ícone/ordem no index.html (ICONE_CONTEUDO e ORDEM_CONTEUDOS)')
+    for c in v.get('bncc') or []:
+        if c not in BNCC: pend.append(f'{k}: código "{c}" não existe na BNCC')
     if v.get('tema') in NIVEIS: pend.append(f'{k}: o tema não pode ser a etapa ("{v["tema"]}")')
     if k not in prot and k not in SEM_ARQUIVO: pend.append(f'{k}: falta protegido/{k}.json (rode proteger.mjs)')
 # ids antigos mantidos só para links já compartilhados (o jogo foi incorporado a outro)

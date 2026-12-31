@@ -76,3 +76,4 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
 - `crie-o-seu`: as perguntas vão em `atividades.perguntas` (jsonb) e o aluno recebe pela função `perguntas_da_atividade(codigo)`. `turma/jogar.html` injeta em `window.__QUIZ_TAREFA`.
 - Relatório por habilidade: `habilidadesDaTurma` no `index.html`; usa o campo `bncc` de cada item, por isso mantenha os códigos em dia.
 - Nomes: não usar marcas de terceiros (UNO, OLITEF como título, FGV) em itens novos.
+- Códigos da BNCC: textos oficiais em `_ferramentas/bncc-codigos.json` (fonte: pacote @bncc/dados 0.7.0, extraído dos arquivos do MEC). Ler o texto antes de marcar; só marcar o que o jogo realmente trabalha. O gerador acusa código inexistente. Não há habilidade da BNCC para matrizes, vetores, derivada e integral.

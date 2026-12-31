@@ -25,7 +25,7 @@ window.JOGOS = {
   },
   "corrida-taxi-funcao-afim": {
     conteudo: "Funções e trigonometria",
-    bncc: ["EF09MA06", "EM13MAT302", "EM13MAT501"],
+    bncc: ["EF09MA06", "EM13MAT302", "EM13MAT401", "EM13MAT501"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Corrida de Táxi: Função Afim",
     tema: "Função do 1º grau",
@@ -277,7 +277,7 @@ window.JOGOS = {
   },
   "doces-da-tabuada": {
     conteudo: "Números e operações",
-    bncc: ["EF03MA07", "EF04MA06", "EF06MA03"],
+    bncc: ["EF03MA03", "EF03MA07", "EF04MA06", "EF06MA03"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Doces da Tabuada",
     tema: "Tabuada",
@@ -351,7 +351,7 @@ window.JOGOS = {
     conteudo: "Geometria plana"
   },
   "dossie-geometrico": {
-    bncc: ["EF06MA17"],
+    bncc: ["EF06MA17", "EF06MA18"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Dossiê Geométrico",
     tema: "Figuras e sólidos",
@@ -360,6 +360,7 @@ window.JOGOS = {
     conteudo: "Geometria plana"
   },
   "projeto-omega": {
+    bncc: ["EF07MA18", "EF07MA32", "EF08MA08", "EF08MA09", "EF09MA14"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Projeto Ômega",
     tema: "Escape room",
@@ -368,7 +369,7 @@ window.JOGOS = {
     conteudo: "Desafios"
   },
   "olitef-2026-nivel-3": {
-    bncc: ["EM13MAT104", "EM13MAT203"],
+    bncc: ["EM13MAT104", "EM13MAT203", "EM13MAT303"],
     nivel: ["Ensino Médio"],
     nome: "Treino para a OLITEF · Nível 3",
     tema: "Preparação para a OLITEF (Ensino Médio)",
@@ -403,7 +404,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "jornada-financeira-parte-1": {
-    bncc: ["EM13MAT104", "EM13MAT203"],
+    bncc: ["EF09MA05", "EM13MAT104", "EM13MAT203"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Jornada Financeira · Parte 1",
     tema: "Metas, inflação e proteção",
@@ -412,7 +413,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "jornada-financeira-parte-2": {
-    bncc: ["EM13MAT203", "EM13MAT303"],
+    bncc: ["EF09MA05", "EM13MAT203", "EM13MAT303"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Jornada Financeira · Parte 2",
     tema: "Investimentos e juros compostos",
@@ -430,7 +431,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "missao-cidadao-consciente-parte-1": {
-    bncc: ["EM13MAT104", "EM13MAT203"],
+    bncc: ["EF09MA05", "EM13MAT104", "EM13MAT203"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão Cidadão Consciente · Parte 1",
     tema: "Ética, CET, golpes e segurança",
@@ -439,7 +440,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "missao-cidadao-consciente-parte-2": {
-    bncc: ["EM13MAT104", "EM13MAT203"],
+    bncc: ["EM13MAT203"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão Cidadão Consciente · Parte 2",
     tema: "Dados, consumo e meio ambiente",
@@ -448,7 +449,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "missao-cidadao-consciente-parte-3": {
-    bncc: ["EM13MAT203", "EM13MAT311"],
+    bncc: ["EM13MAT106", "EM13MAT203", "EM13MAT311"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão Cidadão Consciente · Parte 3",
     tema: "Bets, cidadania e trilha final",
@@ -457,7 +458,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "missao-cidadao-consciente": {
-    bncc: ["EM13MAT104", "EM13MAT203", "EM13MAT311"],
+    bncc: ["EF09MA05", "EM13MAT104", "EM13MAT106", "EM13MAT203", "EM13MAT311"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão Cidadão Consciente (completo)",
     tema: "Ética, golpes e consumo consciente",
@@ -466,7 +467,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "jornada-financeira": {
-    bncc: ["EM13MAT104", "EM13MAT203", "EM13MAT303"],
+    bncc: ["EF09MA05", "EM13MAT104", "EM13MAT203", "EM13MAT303"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Jornada Financeira: Construindo o Futuro (completo)",
     tema: "Metas, inflação e investimentos",
@@ -484,7 +485,7 @@ window.JOGOS = {
     conteudo: "Educação Financeira"
   },
   "invasao-alienigena": {
-    bncc: ["EF06MA13", "EF07MA02"],
+    bncc: ["EF06MA13", "EF07MA02", "EF08MA04"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Invasão Alienígena",
     tema: "Porcentagem",
@@ -493,7 +494,7 @@ window.JOGOS = {
     conteudo: "Proporção e porcentagem"
   },
   "encaixe-dos-angulos": {
-    bncc: ["EF07MA24", "EF07MA27", "EF06MA17"],
+    bncc: ["EF06MA18", "EF07MA24", "EF07MA27"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Encaixe dos Ângulos",
     tema: "Ângulos de figuras planas e espaciais",
@@ -502,7 +503,7 @@ window.JOGOS = {
     conteudo: "Geometria plana"
   },
   "parque-das-formas-areas": {
-    bncc: ["EF07MA31", "EF07MA32", "EF07MA33", "EF08MA19"],
+    bncc: ["EF07MA31", "EF07MA32", "EF07MA33", "EF08MA19", "EM13MAT307"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Parque das Formas: Áreas de Figuras Planas",
     tema: "Áreas de figuras planas",
@@ -511,7 +512,7 @@ window.JOGOS = {
     conteudo: "Geometria plana"
   },
   "sete-leis-fundamentais": {
-    bncc: ["EF07MA04", "EF08MA02", "EF09MA03"],
+    bncc: ["EF07MA04", "EF08MA01", "EF08MA02", "EF09MA03"],
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "7 Leis Fundamentais da Matemática",
     tema: "Sinais, potências, raízes e ordem das operações",
@@ -521,7 +522,7 @@ window.JOGOS = {
     tipo: "simulador"
   },
   "missao-moda-media-mediana": {
-    bncc: ["EF08MA25", "EM13MAT316"],
+    bncc: ["EF07MA35", "EF08MA25", "EM13MAT316"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Missão MMM: Moda, Média e Mediana",
     tema: "Medidas de tendência central",
@@ -530,7 +531,7 @@ window.JOGOS = {
     conteudo: "Estatística e probabilidade"
   },
   "estatistica-agrupados": {
-    bncc: ["EF08MA25", "EM13MAT316", "EM13MAT406"],
+    bncc: ["EF08MA24", "EF08MA25", "EM13MAT316", "EM13MAT406"],
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Laboratório Estatístico",
     tema: "Estatística",
@@ -575,7 +576,7 @@ window.JOGOS = {
     conteudo: "Geometria espacial"
   },
   "show-da-proporcao": {
-    bncc: ["EF07MA17", "EF09MA08"],
+    bncc: ["EF07MA17", "EF08MA13", "EF09MA08", "EM13MAT314"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Show da Proporção",
     tema: "Proporcionalidade",
@@ -648,7 +649,7 @@ window.JOGOS = {
   },
   "laboratorio-probabilidade": {
     conteudo: "Estatística e probabilidade",
-    bncc: ["EF08MA22", "EM13MAT511"],
+    bncc: ["EF06MA30", "EF07MA34", "EF08MA22", "EM13MAT511"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Laboratório de Probabilidade",
     tema: "Probabilidade",
@@ -684,7 +685,7 @@ window.JOGOS = {
     tipo: "simulador"
   },
   "simulador-pitagoras-trigonometria": {
-    bncc: ["EF09MA13", "EF09MA14", "EM13MAT308", "EM13MAT309", "EM13MAT310"],
+    bncc: ["EF09MA14", "EM13MAT308"],
     conteudo: "Funções e trigonometria",
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Pitágoras e Trigonometria na Vida Real",
@@ -757,7 +758,7 @@ window.JOGOS = {
     tipo: "ferramenta"
   },
   "geoplano": {
-    bncc: ["EF07MA31", "EF08MA19", "EF09MA14"],
+    bncc: ["EF04MA19", "EF04MA21", "EF07MA31", "EF08MA19", "EF09MA14"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Geoplano Digital",
     tema: "Geometria plana",
@@ -775,7 +776,7 @@ window.JOGOS = {
     conteudo: "Números e operações"
   },
   "cofre-combinacoes": {
-    bncc: ["EM13MAT310"],
+    bncc: ["EF08MA03", "EM13MAT310"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Cofre das Combinações",
     tema: "Análise combinatória",
@@ -793,7 +794,7 @@ window.JOGOS = {
     conteudo: "Álgebra"
   },
   "batalha-naval": {
-    bncc: ["EF05MA15", "EF06MA16"],
+    bncc: ["EF05MA15", "EF06MA16", "EF09MA16"],
     nivel: ["Fundamental 1", "Fundamental 2"],
     nome: "Batalha Naval Cartesiana",
     tema: "Plano cartesiano",
@@ -802,7 +803,7 @@ window.JOGOS = {
     conteudo: "Geometria plana"
   },
   "balanca-equacoes": {
-    bncc: ["EF07MA18"],
+    bncc: ["EF06MA14", "EF07MA18"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Balança das Equações",
     tema: "Equações do 1º grau",
@@ -820,7 +821,7 @@ window.JOGOS = {
     conteudo: "Funções e trigonometria"
   },
   "supermercado-inteligente": {
-    bncc: ["EF06MA13", "EF07MA02"],
+    bncc: ["EF06MA13", "EF07MA02", "EF09MA07"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Supermercado Inteligente",
     tema: "Preço por unidade, desconto e troco",
@@ -848,6 +849,7 @@ window.JOGOS = {
     tipo: "simulador", conteudo: "Geometria espacial"
   },
   "bioar-biologia-ar": {
+    bncc: ["EF06CI05"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "BioAR · Biologia em Realidade Aumentada",
     tema: "Biologia celular",
@@ -856,7 +858,7 @@ window.JOGOS = {
     tipo: "simulador", conteudo: "Biologia celular"
   },
   "corpo-humano-interativo": {
-    bncc: ["EF05CI06", "EF05CI07"],
+    bncc: ["EF05CI06", "EF05CI07", "EF06CI09"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Corpo Humano 3D",
     tema: "Sistemas do corpo humano",
@@ -915,7 +917,7 @@ window.JOGOS = {
     emoji: "♞", cor: "azul", ferramenta: false, conteudo: "Jogos de tabuleiro"
   },
   "jogo-hanoi": {
-    bncc: ["EF08MA10"],
+    bncc: ["EF08MA11"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Torre de Hanói",
     tema: "Matemática",
@@ -923,7 +925,7 @@ window.JOGOS = {
     emoji: "🗼", cor: "verde", ferramenta: false, conteudo: "Desafios"
   },
   "laboratorio-medidas": {
-    bncc: ["EF05MA19", "EF06MA24"],
+    bncc: ["EF03MA19", "EF03MA20", "EF05MA19", "EF06MA24"],
     nivel: ["Fundamental 1", "Fundamental 2"],
     nome: "Laboratório das Medidas",
     tema: "Unidades de medida e conversões",
@@ -931,7 +933,7 @@ window.JOGOS = {
     emoji: "⚖️", cor: "verde", ferramenta: false, conteudo: "Grandezas e medidas"
   },
   "sistemas-lineares": {
-    bncc: ["EF08MA08", "EM13MAT301"],
+    bncc: ["EF08MA07", "EF08MA08", "EM13MAT301"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Ponto de Encontro: Sistemas Lineares",
     tema: "Sistemas lineares 2×2",
@@ -979,7 +981,7 @@ window.JOGOS = {
     emoji: "🏃", cor: "verde", ferramenta: false, conteudo: "Números e operações"
   },
   "monte-desenho": {
-    bncc: ["EF01MA14"],
+    bncc: ["EF01MA14", "EF02MA15"],
     nivel: ["Fundamental 1"],
     nome: "Monte o desenho",
     tema: "Figuras planas",
@@ -987,7 +989,7 @@ window.JOGOS = {
     emoji: "🔷", cor: "azul", ferramenta: false, conteudo: "Geometria plana"
   },
   "relogio-horas": {
-    bncc: ["EF02MA19", "EF03MA23"],
+    bncc: ["EF03MA23"],
     nivel: ["Fundamental 1"],
     nome: "Relógio das horas",
     tema: "Horas e relógio",
@@ -1107,7 +1109,7 @@ window.JOGOS = {
   },
   "calculadora-grafica": {
     conteudo: "Funções e trigonometria",
-    bncc: ["EF09MA06", "EM13MAT302", "EM13MAT402", "EM13MAT306"],
+    bncc: ["EF09MA06", "EM13MAT302", "EM13MAT306", "EM13MAT401", "EM13MAT402"],
     nivel: ["Fundamental 2", "Ensino Médio", "Superior"],
     nome: "Calculadora Gráfica",
     tema: "Funções",
@@ -1117,7 +1119,7 @@ window.JOGOS = {
   },
   "fracoes-visuais": {
     conteudo: "Números e operações",
-    bncc: ["EF05MA04", "EF05MA05", "EF06MA07", "EF06MA10"],
+    bncc: ["EF05MA03", "EF05MA04", "EF05MA05", "EF06MA07", "EF06MA10"],
     nivel: ["Fundamental 1", "Fundamental 2"],
     nome: "Frações Visuais",
     tema: "Frações",
@@ -1127,7 +1129,7 @@ window.JOGOS = {
   },
   "material-dourado": {
     conteudo: "Números e operações",
-    bncc: ["EF02MA04", "EF03MA01", "EF03MA05"],
+    bncc: ["EF02MA04", "EF03MA01", "EF03MA02", "EF03MA05", "EF06MA02"],
     nivel: ["Fundamental 1", "Fundamental 2"],
     nome: "Material Dourado e Ábaco",
     tema: "Sistema de numeração",
@@ -1179,7 +1181,7 @@ window.JOGOS = {
     tipo: "ferramenta", link: "/mural/"
   },
   "planificacao-solidos": {
-    bncc: ["EF04MA17", "EF05MA16", "EF06MA17", "EM13MAT309"],
+    bncc: ["EF03MA14", "EF04MA17", "EF05MA16", "EF06MA17", "EM13MAT309"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Planificação de Sólidos",
     tema: "Geometria espacial",
@@ -1197,7 +1199,7 @@ window.JOGOS = {
   },
   "lojinha-troco": {
     nivel: ["Fundamental 1", "Fundamental 2"],
-    bncc: ["EF02MA20", "EF03MA24", "EF05MA07"],
+    bncc: ["EF02MA20", "EF03MA24", "EF04MA25", "EF05MA07"],
     nome: "Lojinha do Troco",
     tema: "Sistema monetário",
     desc: "Dinheiro de brinquedo com cédulas e moedas: conte quanto tem no balcão, pague a conta certinha, dê o troco com o dinheiro do caixa e calcule o troco de várias compras. 4 níveis com dicas e estrelas.",
@@ -1240,6 +1242,7 @@ window.JOGOS = {
     tipo: "simulador"
   },
   "pitagoras-agua-3d": {
+    bncc: ["EF09MA13", "EF09MA14", "EM13MAT308"],
     conteudo: "Geometria plana",
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Pitágoras em 3D: encha os quadrados",
@@ -1282,7 +1285,7 @@ window.JOGOS = {
     conteudo: "Geometria espacial"
   },
   "cidade-das-formas-explorador-3d": {
-    bncc: ["EF06MA17"],
+    bncc: ["EF02MA14", "EF03MA13"],
     nivel: ["Fundamental 1", "Fundamental 2"],
     nome: "Cidade das Formas: Explorador 3D",
     tema: "Sólidos geométricos",
@@ -1300,7 +1303,7 @@ window.JOGOS = {
     conteudo: "Números e operações"
   },
   "semelhanca-piramide-3d": {
-    bncc: ["EF09MA12", "EF09MA14"],
+    bncc: ["EF09MA12", "EF09MA14", "EM13MAT308"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Teorema de Tales: a Altura da Pirâmide",
     tema: "Teorema de Tales e semelhança de triângulos",
@@ -1324,7 +1327,7 @@ window.JOGOS = {
     conteudo: "Cálculo"
   },
   "mercadinho-3d-pro": {
-    bncc: ["EF03MA24", "EF05MA06", "EF07MA02"],
+    bncc: ["EF03MA24", "EF04MA25", "EF05MA06", "EF07MA02"],
     nivel: ["Fundamental 1", "Fundamental 2", "Ensino Médio"],
     nome: "Mercadinho 3D PRO: Troco, Compras e Educação Financeira",
     tema: "Dinheiro e porcentagem",
@@ -1410,7 +1413,7 @@ window.JOGOS = {
     tipo: "simulador"
   },
   "math-runner": {
-    bncc: ["EF09MA05", "EM13MAT303"],
+    bncc: ["EF06MA05", "EF07MA02", "EF07MA18", "EF09MA05", "EM13MAT303"],
     nivel: ["Fundamental 2", "Ensino Médio"],
     nome: "Math Runner: Pista Infinita",
     tema: "Cálculo rápido e Educação Financeira",
@@ -1419,7 +1422,7 @@ window.JOGOS = {
     conteudo: "Números e operações"
   },
   "desafio-provao-paulista-2026": {
-    bncc: ["EM13MAT104", "EM13MAT302", "EM13MAT304", "EM13MAT308", "EM13MAT309", "EM13MAT310", "EM13MAT316"],
+    bncc: ["EM13MAT104", "EM13MAT301", "EM13MAT302", "EM13MAT304", "EM13MAT307", "EM13MAT308", "EM13MAT309", "EM13MAT310", "EM13MAT314", "EM13MAT316", "EM13MAT503", "EM13MAT507"],
     nivel: ["Ensino Médio"],
     nome: "Desafio Provão Paulista 2026: Arena Matemática",
     tema: "Simulado Provão Paulista e SARESP (3ª série)",
