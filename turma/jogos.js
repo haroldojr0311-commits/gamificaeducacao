@@ -245,6 +245,16 @@ window.JOGOS = {
     emoji: "🧵", cor: "azul", ferramenta: true,
     tipo: "livro"
   },
+  "livro-matematica-em-niveis-5ano": {
+    conteudo: "Livros digitais",
+    bncc: ["EF05MA01", "EF05MA02", "EF05MA03", "EF05MA04", "EF05MA05", "EF05MA06", "EF05MA07", "EF05MA08", "EF05MA09", "EF05MA10", "EF05MA11", "EF05MA12", "EF05MA13", "EF05MA14", "EF05MA15", "EF05MA16", "EF05MA17", "EF05MA18", "EF05MA19", "EF05MA20", "EF05MA21", "EF05MA22", "EF05MA23", "EF05MA24", "EF05MA25"],
+    nivel: ["Fundamental 1"],
+    nome: "Livro: Matemática em Níveis — 5º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 5º ano do Ensino Fundamental, com 240 páginas: 21 capítulos sobre números grandes, quatro operações, contagem de possibilidades, igualdade, frações, decimais, porcentagem, proporção, coordenadas, sólidos, polígonos e ângulos, ampliação, medidas, perímetro e área, volume, probabilidade, tabelas e gráficos. Cada capítulo começa com uma experiência com as mãos e traz explicação com desenhos, exemplos passo a passo, exercícios em 4 níveis, um jogo, treino nos estilos SAEB e SARESP e uma atividade para casa. Tem ainda simulado com 40 questões, respostas explicadas, tabuada, glossário e certificado. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "azul", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
