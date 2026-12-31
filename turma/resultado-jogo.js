@@ -546,7 +546,14 @@
     }catch(e){}
   }
 
+  /* Nomes de terceiros não aparecem como título: troca o texto ao abrir o jogo (vale para portal, tarefa e link de teste) */
+  function ajustarNomes(html){
+    return html.replace(/Caderno Digital(?: do)? Estudante/g, 'Treino para a OLITEF').replace(/CADERNO DIGITAL(?: DO)? ESTUDANTE/g, 'TREINO PARA A OLITEF')
+      .replace(/Desafio FGV/g, 'Desafio estilo FGV').replace(/DESAFIO FGV/g, 'DESAFIO ESTILO FGV').replace(/Simulado Oficial FGV/g, 'Simulado estilo FGV')
+      .replace(/(Miss[ãÃ]o|MISSÃO)((?:\s|<\/?(?:span|b|em|strong)[^>]*>)+)FGV\b/g, function(m, x, y){ return x + y + (x === 'MISSÃO' ? 'ESTILO FGV' : 'estilo FGV'); });
+  }
   window.ResultadoJogo.preparar = function(html, tema, seed){
+    html = ajustarNomes(html);
     var tag = '<script>window.__gamificaTema=' + JSON.stringify(String(tema || '')) + ';(' + jogoPatch.toString() + ')();(' + somTematico.toString() + ')();(' + protecaoTela.toString() + ')();(' + navegacaoTelas.toString() + ')();(' + sincronia.toString() + ')(' + JSON.stringify(seed || {ativo: false}).replace(/</g, '\\u003c') + ');</script>';
     /* Gamifica Cards: folha de impressão 1 mm menor que o A4 (com 297 mm exatos sobrava uma folha em branco entre os cartões) */
     if(html.indexOf('folhaC') > -1 && /<\/head>/i.test(html)) html = html.replace(/<\/head>/i, function(m){

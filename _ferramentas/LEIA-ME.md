@@ -23,6 +23,7 @@ Os alunos usam `turma/jogar.html?a=CÓDIGO` (link gerado na aba "Turmas e notas"
 
 ## Checklist a cada jogo, simulador ou ferramenta nova (sempre, sem esperar pedido)
 1. Cifrar: `node _ferramentas/proteger.mjs <id> <arquivo.html>`.
+   **Obrigatório, no mesmo momento:** salvar o HTML original no Drive do professor, em HTMLs > "Site - versões publicadas" (pasta 1nD-UoPJsIp9FTZlMKbfHyHO3qZvTplyO), com o nome `<id>.html`. Vale para item novo e para alteração. Sem isso o jogo não pode ser corrigido depois. Nunca pedir os arquivos ao professor.
 2. `turma/jogos.js`: nome, tema (assunto, nunca a etapa), desc, emoji, cor, nivel (Fundamental 1, Fundamental 2, Ensino Médio, Superior),
    conteudo (obrigatório para jogos e simuladores), bncc quando houver código claro, tipo/ferramenta.
 3. Conteúdo novo? Acrescentar em `ICONE_CONTEUDO` e `ORDEM_CONTEUDOS` no `index.html`.
