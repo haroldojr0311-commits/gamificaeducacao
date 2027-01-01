@@ -235,6 +235,16 @@ window.JOGOS = {
     emoji: "👛", cor: "laranja", ferramenta: true,
     tipo: "livro"
   },
+  "livro-a-primeira-carteira-guia-do-professor": {
+    conteudo: "Livros digitais",
+    bncc: [],
+    nivel: ["Ensino Médio"],
+    nome: "Guia do Professor: A Primeira Carteira",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O guia que acompanha o livro A Primeira Carteira, com 64 páginas. Para cada um dos 16 capítulos traz o plano de cada aula com os minutos, as ideias que não podem faltar, os erros que os alunos costumam cometer, uma atividade com movimento, adaptações para quem precisa de mais apoio e as respostas comentadas. Tem ainda o mapa das aulas, o mapa dos temas de olimpíada, comentários do simulado e critérios para avaliar os projetos. Use junto com o livro do aluno. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📒", cor: "laranja", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-papelao-barbante-e-pi": {
     conteudo: "Livros digitais",
     bncc: [],
