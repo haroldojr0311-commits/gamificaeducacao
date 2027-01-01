@@ -1,5 +1,13 @@
 [
   {
+    "data": "2027-01-01",
+    "hora": "12:31",
+    "titulo": "Novo: Matemática em Níveis, 4º ano",
+    "texto": "Chegou o livro do 4º ano: 212 páginas e 20 capítulos, com letra grande, muitos desenhos, um jogo em cada capítulo, exercícios em 4 níveis, simulado e respostas explicadas. Quem dá as dicas é a Pinta, uma onça-pintada. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-matematica-em-niveis-4ano",
+    "jogo": "livro-matematica-em-niveis-4ano"
+  },
+  {
     "data": "2026-12-31",
     "hora": "18:42",
     "titulo": "Novo: Matemática em Níveis, 5º ano",

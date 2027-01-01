@@ -255,6 +255,16 @@ window.JOGOS = {
     emoji: "📘", cor: "azul", ferramenta: true,
     tipo: "livro"
   },
+  "livro-matematica-em-niveis-4ano": {
+    conteudo: "Livros digitais",
+    bncc: ["EF04MA01", "EF04MA02", "EF04MA03", "EF04MA04", "EF04MA05", "EF04MA06", "EF04MA07", "EF04MA08", "EF04MA09", "EF04MA10", "EF04MA11", "EF04MA12", "EF04MA13", "EF04MA14", "EF04MA15", "EF04MA16", "EF04MA17", "EF04MA18", "EF04MA19", "EF04MA20", "EF04MA21", "EF04MA22", "EF04MA23", "EF04MA24", "EF04MA25", "EF04MA26", "EF04MA27", "EF04MA28"],
+    nivel: ["Fundamental 1"],
+    nome: "Livro: Matemática em Níveis — 4º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 4º ano do Ensino Fundamental, com 212 páginas: 20 capítulos sobre números até dezenas de milhar, quatro operações, tabuada, combinações, sequências, igualdade, frações, décimos e centésimos, dinheiro, caminhos, retas, sólidos, ângulos retos, simetria, medidas, horas, temperatura, área, chance, tabelas e gráficos. Cada capítulo começa com uma experiência com as mãos e traz explicação com desenhos, exemplos passo a passo, exercícios em 4 níveis, um jogo, treino nos estilos SAEB e SARESP e uma atividade para casa. Tem ainda simulado com 40 questões, respostas explicadas, tabuada, dinheiro para recortar, glossário e certificado. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "coral", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
