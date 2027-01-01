@@ -285,6 +285,16 @@ window.JOGOS = {
     emoji: "📘", cor: "azul", ferramenta: true,
     tipo: "livro"
   },
+  "livro-matematica-em-niveis-1ano": {
+    conteudo: "Livros digitais",
+    bncc: ["EF01MA01", "EF01MA02", "EF01MA03", "EF01MA04", "EF01MA05", "EF01MA06", "EF01MA07", "EF01MA08", "EF01MA09", "EF01MA10", "EF01MA11", "EF01MA12", "EF01MA13", "EF01MA14", "EF01MA15", "EF01MA16", "EF01MA17", "EF01MA18", "EF01MA19", "EF01MA20", "EF01MA21", "EF01MA22"],
+    nivel: ["Fundamental 1"],
+    nome: "Livro: Matemática em Níveis — 1º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 1º ano do Ensino Fundamental, com 116 páginas: 15 capítulos sobre números, contagem, comparação, juntar e tirar, números até 100, padrões, localização, sólidos, figuras planas, medidas, dias e meses, dinheiro, chance, tabelas e gráficos. As páginas da criança estão em letra maiúscula, com frases bem curtas e muitos desenhos para contar, ligar, pintar e traçar. Cada capítulo tem uma experiência com as mãos, exercícios em 4 níveis, um jogo e uma atividade para casa. Traz ainda respostas, cartões e dinheiro para recortar, treino de números, desafios de férias e certificado. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "verde", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

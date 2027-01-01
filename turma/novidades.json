@@ -1,6 +1,14 @@
 [
   {
     "data": "2027-01-01",
+    "hora": "13:11",
+    "titulo": "Novo: Matemática em Níveis, 1º ano",
+    "texto": "A coleção Matemática em Níveis está completa, do 1º ano do Fundamental à 3ª série do Ensino Médio! O livro do 1º ano tem 116 páginas e 15 capítulos, em letra maiúscula, com muitos desenhos para contar, ligar e pintar. Quem acompanha a criança é o Tatá, um tatu-bola. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-matematica-em-niveis-1ano",
+    "jogo": "livro-matematica-em-niveis-1ano"
+  },
+  {
+    "data": "2027-01-01",
     "hora": "13:01",
     "titulo": "Novo: Matemática em Níveis, 2º ano",
     "texto": "Chegou o livro do 2º ano: 152 páginas e 16 capítulos, com letra bem grande, frases curtas, um jogo em cada capítulo e muito espaço para desenhar. Quem dá as dicas é a Tuca, uma tucana curiosa. Leitura exclusiva para assinantes, em Ferramentas.",
