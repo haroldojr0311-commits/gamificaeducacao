@@ -265,6 +265,16 @@ window.JOGOS = {
     emoji: "📘", cor: "coral", ferramenta: true,
     tipo: "livro"
   },
+  "livro-matematica-em-niveis-3ano": {
+    conteudo: "Livros digitais",
+    bncc: ["EF03MA01", "EF03MA02", "EF03MA03", "EF03MA04", "EF03MA05", "EF03MA06", "EF03MA07", "EF03MA08", "EF03MA09", "EF03MA10", "EF03MA11", "EF03MA12", "EF03MA13", "EF03MA14", "EF03MA15", "EF03MA16", "EF03MA17", "EF03MA18", "EF03MA19", "EF03MA20", "EF03MA21", "EF03MA22", "EF03MA23", "EF03MA24", "EF03MA25", "EF03MA26", "EF03MA27", "EF03MA28"],
+    nivel: ["Fundamental 1"],
+    nome: "Livro: Matemática em Níveis — 3º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 3º ano do Ensino Fundamental, com 192 páginas: 19 capítulos sobre números até 9.999, reta numérica, adição, subtração, multiplicação, tabuadas, divisão, metade e terça parte, sequências, igualdade, mapas, sólidos, figuras planas, medidas, área, horas, dinheiro, chance, tabelas e gráficos. Cada capítulo começa com uma experiência com as mãos e traz explicação com desenhos, exemplos passo a passo, exercícios em 4 níveis, um jogo, treino para as avaliações e uma atividade para casa. Tem ainda simulado com 30 questões, respostas, tabuada, dinheiro para recortar, glossário e certificado. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "lilas", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],
