@@ -275,6 +275,16 @@ window.JOGOS = {
     emoji: "📘", cor: "lilas", ferramenta: true,
     tipo: "livro"
   },
+  "livro-matematica-em-niveis-2ano": {
+    conteudo: "Livros digitais",
+    bncc: ["EF02MA01", "EF02MA02", "EF02MA03", "EF02MA04", "EF02MA05", "EF02MA06", "EF02MA07", "EF02MA08", "EF02MA09", "EF02MA10", "EF02MA11", "EF02MA12", "EF02MA13", "EF02MA14", "EF02MA15", "EF02MA16", "EF02MA17", "EF02MA18", "EF02MA19", "EF02MA20", "EF02MA21", "EF02MA22", "EF02MA23"],
+    nivel: ["Fundamental 1"],
+    nome: "Livro: Matemática em Níveis — 2º ano",
+    tema: "Livro digital do Prof. Haroldo",
+    desc: "O livro completo do 2º ano do Ensino Fundamental, com 152 páginas: 16 capítulos sobre números até 999, comparação, adição, subtração, contas com troca, grupos iguais, dobro e metade, sequências, caminhos e plantas, sólidos, figuras planas, medidas, calendário e relógio, dinheiro, chance, tabelas e gráficos. Letra bem grande, frases curtas, muitos desenhos e espaço para escrever e desenhar. Cada capítulo tem uma experiência com as mãos, exemplos, exercícios em 4 níveis, um jogo, questões de marcar X e uma atividade para casa. Traz ainda respostas, cartões, dominó e dinheiro para recortar, glossário e certificado. Leitura exclusiva para assinantes, direto no site.",
+    emoji: "📘", cor: "azul", ferramenta: true,
+    tipo: "livro"
+  },
   "livro-matematica-em-niveis-1": {
     conteudo: "Livros digitais",
     bncc: ["EM13MAT101", "EM13MAT102", "EM13MAT103", "EM13MAT307", "EM13MAT308", "EM13MAT401", "EM13MAT402", "EM13MAT503"],

@@ -1,6 +1,14 @@
 [
   {
     "data": "2027-01-01",
+    "hora": "13:01",
+    "titulo": "Novo: Matemática em Níveis, 2º ano",
+    "texto": "Chegou o livro do 2º ano: 152 páginas e 16 capítulos, com letra bem grande, frases curtas, um jogo em cada capítulo e muito espaço para desenhar. Quem dá as dicas é a Tuca, uma tucana curiosa. Leitura exclusiva para assinantes, em Ferramentas.",
+    "link": "/?jogo=livro-matematica-em-niveis-2ano",
+    "jogo": "livro-matematica-em-niveis-2ano"
+  },
+  {
+    "data": "2027-01-01",
     "hora": "12:48",
     "titulo": "Novo: Matemática em Níveis, 3º ano",
     "texto": "Chegou o livro do 3º ano: 192 páginas e 19 capítulos, com letra grande, muitos desenhos, um jogo em cada capítulo, exercícios em 4 níveis, simulado e respostas. Quem dá as dicas é a Capi, uma capivara tranquila. Leitura exclusiva para assinantes, em Ferramentas.",
